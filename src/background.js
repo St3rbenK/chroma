@@ -56,7 +56,6 @@ function createMenus() {
 async function applyAction() {
   const settings = await getSettings();
   try {
-    await chrome.action.setPopup({ popup: '' });
     await chrome.action.setTitle({
       title: chrome.i18n.getMessage(settings.iconAction === 'panel' ? 'actionTitlePanel' : 'actionTitlePick'),
     });
