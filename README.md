@@ -22,7 +22,7 @@
 ## Features
 
 **Eyedropper with magnifier**
-- Clicking the toolbar icon starts the eyedropper and opens the Chroma side panel beside the page (or you can set the icon to open the panel only)
+- Clicking the toolbar icon opens the compact panel at the top and starts the eyedropper on the page right away (or you can set the icon to open the panel only)
 - Zoom magnifier adjustable with the scroll wheel (12× by default, 4×–24×)
 - Live preview of HEX, RGB, HSL, OKLCH and CMYK
 - Keys `1`–`5` copy the matching format; a click copies your default format
@@ -88,7 +88,7 @@ The panel can also be opened with `Alt+Shift+C` or from the page's context menu.
 
 | Shortcut | Action |
 | --- | --- |
-| Click the icon | Starts the eyedropper and opens the side panel (default), or opens the panel only |
+| Click the icon | Opens the panel and starts the eyedropper (default), or opens the panel only |
 | `Alt+Shift+C` | Open the Chroma panel |
 | `Alt+Shift+P` | Start the eyedropper |
 | `Alt+Shift+I` | Start the element inspector |
@@ -108,7 +108,7 @@ Right-click any page for **Pick color with Chroma**, **Inspect element colors** 
 
 Open them from the gear icon in the panel or via `chrome://extensions` → **Details** → **Extension options**.
 
-- **Icon click action:** eyedropper + side panel (default) or panel only
+- **Icon click action:** eyedropper + panel (default) or panel only
 - **Theme:** dark, light or system
 - **Default format:** HEX, RGB, HSL, OKLCH or CMYK
 - **Initial zoom:** 4× to 24×
@@ -126,7 +126,6 @@ Chroma runs entirely in your browser. **No data is sent to any server** — no a
 | Permission | Why |
 | --- | --- |
 | `activeTab` | Access the current page only when you trigger the extension |
-| `sidePanel` | Show the Chroma panel docked beside the page when the icon is clicked |
 | `scripting` | Inject the eyedropper/inspector overlay on demand |
 | `storage` | Keep settings, palette and recents locally |
 | `contextMenus` | Add the Chroma items to the context menu |
@@ -147,7 +146,6 @@ chroma/
 │   ├── background.js          # Service worker: capture, storage, menus, commands
 │   ├── content/content.js     # Overlay: eyedropper, inspector, page analysis
 │   ├── popup/                 # Panel UI (popup.html/.css/.js)
-│   ├── sidepanel/             # Side panel wrapper (loads the panel in the side panel)
 │   ├── options/               # Settings page
 │   └── shared/
 │       ├── color.js           # Conversions, parsing, contrast and formats

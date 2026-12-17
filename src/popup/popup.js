@@ -233,6 +233,30 @@ async function init() {
   requestPageInfo();
   watchStorage();
   watchSystemTheme();
+
+  // Toolbar icon opens this popup; when the icon action is "Eyedropper + panel",
+  // start the eyedropper on the active page while the popup stays visible.
+  if (!PANEL && HAS_CHROME && state.settings.iconAction !== 'panel') {
+    setTimeout(() => startFromIcon(), 40);
+  }
+}
+
+async function startFromIcon() {
+  const tab = await getActiveTab();
+  if (!tab || isRestricted(tab.url)) return;
+  try {
+    await ensureContent(tab.id);
+    await chrome.tabs.sendMessage(tab.id, {
+      type: 'CHROMA_PICK',
+      options: {
+        format: state.format,
+        zoom: state.settings.initialZoom,
+        autoCopy: state.settings.autoCopy,
+      },
+    });
+  } catch {
+    /* restricted page */
+  }
 }
 
 function watchSystemTheme() {

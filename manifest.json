@@ -6,12 +6,8 @@
   "description": "__MSG_extDescription__",
   "default_locale": "en",
   "minimum_chrome_version": "111",
-  "side_panel": {
-    "default_path": "src/sidepanel/sidepanel.html"
-  },
   "permissions": [
     "activeTab",
-    "sidePanel",
     "scripting",
     "storage",
     "contextMenus",
@@ -22,6 +18,7 @@
   },
   "action": {
     "default_title": "__MSG_actionTitlePick__",
+    "default_popup": "src/popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

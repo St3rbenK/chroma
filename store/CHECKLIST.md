@@ -13,7 +13,7 @@ Step by step to publish the extension on the Chrome Web Store. Ready-to-paste te
 - [x] **Website:** https://st3rbenk.github.io/chroma/ (EN) · https://st3rbenk.github.io/chroma/pt-br/ (PT)
 - [ ] **Build the package:** run `tools/package.sh` and make sure `manifest.json` is at the root of the ZIP, with `_locales/`, `icons/` and `src/` only.
 - [ ] **Test the unpacked extension** (`chrome://extensions` → Developer mode → Load unpacked → the `chroma/` folder):
-  - Clicking the icon (default setting) starts the eyedropper and opens the side panel beside the page.
+  - Clicking the icon (default setting) opens the panel and starts the eyedropper on the page.
   - `Alt+Shift+C` opens the panel; `Alt+Shift+P` starts the eyedropper; `Alt+Shift+I` starts the inspector.
   - The context menu shows the three Chroma items.
   - Settings → "Icon click action" switches between Eyedropper and Panel and persists after reload.
@@ -48,7 +48,7 @@ Step by step to publish the extension on the Chrome Web Store. Ready-to-paste te
 ## 4. Privacy practices tab
 
 - [ ] **Single purpose:** paste the sentence from `listing.md`.
-- [ ] **Permission justifications:** one per permission (`activeTab`, `sidePanel`, `scripting`, `storage`, `contextMenus`, `clipboardWrite`).
+- [ ] **Permission justifications:** one per permission (`activeTab`, `scripting`, `storage`, `contextMenus`, `clipboardWrite`).
 - [ ] **Remote code:** "No, I am not using remote code".
 - [ ] **Data usage:** leave **every category unchecked** — the extension collects no data.
 - [ ] **Certifications:** check all three required statements.

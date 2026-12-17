@@ -519,7 +519,7 @@
     "message": "Icon click action"
   },
   "iconActionBody": {
-    "message": "What happens when you click the Chroma icon. With Eyedropper + panel, the panel opens beside the page."
+    "message": "What happens when you click the Chroma icon. With Eyedropper + panel, the panel opens and the eyedropper starts on the page."
   },
   "defaultFormat": {
     "message": "Default format"

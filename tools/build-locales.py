@@ -195,8 +195,8 @@ M = {
     ),
     "iconActionTitle": ("Icon click action", "Ação ao clicar no ícone"),
     "iconActionBody": (
-        "What happens when you click the Chroma icon. With Eyedropper + panel, the panel opens beside the page.",
-        "O que acontece ao clicar no ícone do Chroma. Com Conta-gotas + painel, o painel abre ao lado da página.",
+        "What happens when you click the Chroma icon. With Eyedropper + panel, the panel opens and the eyedropper starts on the page.",
+        "O que acontece ao clicar no ícone do Chroma. Com Conta-gotas + painel, o painel abre e o conta-gotas inicia na página.",
     ),
     "defaultFormat": ("Default format", "Formato padrão"),
     "defaultFormatBody": ("Value copied when you click with the eyedropper.", "Valor copiado ao clicar no conta-gotas."),

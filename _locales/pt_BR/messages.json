@@ -519,7 +519,7 @@
     "message": "Ação ao clicar no ícone"
   },
   "iconActionBody": {
-    "message": "O que acontece ao clicar no ícone do Chroma. Com Conta-gotas + painel, o painel abre ao lado da página."
+    "message": "O que acontece ao clicar no ícone do Chroma. Com Conta-gotas + painel, o painel abre e o conta-gotas inicia na página."
   },
   "defaultFormat": {
     "message": "Formato padrão"
