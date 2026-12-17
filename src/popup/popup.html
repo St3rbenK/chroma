@@ -48,7 +48,7 @@
         <section class="pane is-active" id="pane-capture" role="tabpanel" data-i18n-aria="tabCapture">
           <div class="banner banner-warning" id="restricted-banner" hidden>
             <svg class="ico ico-sm"><use href="#i-alert" /></svg>
-            <span data-i18n="restrictedBanner"></span>
+            <span id="restricted-banner-text" data-i18n="restrictedBanner"></span>
           </div>
 
           <div class="card current-card">
@@ -260,7 +260,7 @@
           <div class="page-empty" id="page-restricted" hidden>
             <div class="empty-icon"><svg class="ico ico-lg"><use href="#i-alert" /></svg></div>
             <strong data-i18n="pageNotAccessible">Page not accessible</strong>
-            <p data-i18n="pageNotAccessibleBody"></p>
+            <p id="page-restricted-body" data-i18n="pageNotAccessibleBody"></p>
           </div>
 
           <div id="page-ready">

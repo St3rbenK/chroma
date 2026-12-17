@@ -77,6 +77,7 @@ const state = {
   targetTabId: TARGET_TAB_ID,
   pageInfo: null,
   pageRestricted: false,
+  restrictedUrl: '',
   analysis: null,
   analysisLoading: false,
   confirmClear: false,
@@ -569,7 +570,7 @@ async function startCapture(mode) {
   }
   const tab = await getActiveTab();
   if (!tab || isRestricted(tab.url)) {
-    toast(t('pageCantCapture'), 'error');
+    toast(t(isFileUrl(tab?.url) ? 'fileAccessToast' : 'pageCantCapture'), 'error');
     return;
   }
   try {
@@ -599,10 +600,12 @@ async function requestPageInfo() {
   const tab = await getActiveTab();
   if (!tab || isRestricted(tab.url)) {
     state.pageRestricted = true;
+    state.restrictedUrl = tab?.url || '';
     renderPageInfo();
     return;
   }
   state.tabId = tab.id;
+  state.restrictedUrl = '';
   try {
     await ensureContent(tab.id);
     const info = await chrome.tabs.sendMessage(tab.id, { type: 'CHROMA_PAGE_INFO' });
@@ -612,15 +615,25 @@ async function requestPageInfo() {
     }
   } catch {
     state.pageRestricted = true;
+    state.restrictedUrl = tab.url || '';
   }
   renderPageInfo();
 }
 
+function isFileUrl(url) {
+  return /^file:/i.test(String(url || ''));
+}
+
 function renderPageInfo() {
   const restricted = state.pageRestricted;
+  const fileRestricted = restricted && isFileUrl(state.restrictedUrl);
   $('#page-restricted').hidden = !restricted;
   $('#page-ready').hidden = restricted;
   $('#restricted-banner').hidden = !restricted;
+  const bannerText = $('#restricted-banner-text');
+  if (bannerText) bannerText.textContent = t(fileRestricted ? 'restrictedBannerFile' : 'restrictedBanner');
+  const restrictedBody = $('#page-restricted-body');
+  if (restrictedBody) restrictedBody.textContent = t(fileRestricted ? 'pageNotAccessibleFileBody' : 'pageNotAccessibleBody');
   for (const sel of ['#btn-pick', '#btn-inspect', '#btn-analyze-shortcut']) {
     const btn = $(sel);
     if (btn) btn.disabled = restricted;

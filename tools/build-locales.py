@@ -63,8 +63,16 @@ M = {
     "tabGradient": ("Gradient", "Gradiente"),
     "tabPage": ("Page", "Página"),
     "restrictedBanner": (
-        "This page can't be captured. Open a regular website or allow file access in the extension settings.",
-        "Esta página não permite captura. Abra um site comum ou libere o acesso a arquivos nas configurações da extensão.",
+        "Chrome blocks Chroma on this page. Internal pages (chrome://), the Chrome Web Store, PDFs and extension pages can't be captured.",
+        "O Chrome bloqueia o Chroma nesta página. Páginas internas (chrome://), a Chrome Web Store, PDFs e páginas de extensões não podem ser capturadas.",
+    ),
+    "restrictedBannerFile": (
+        "Chroma can't read local files yet. Open chrome://extensions → Chroma → Details, enable “Allow access to file URLs” and reload this page.",
+        "O Chroma ainda não pode ler arquivos locais. Abra chrome://extensions → Chroma → Detalhes, ative “Permitir acesso a URLs de arquivo” e recarregue esta página.",
+    ),
+    "fileAccessToast": (
+        "Enable “Allow access to file URLs” in the extension details",
+        "Ative “Permitir acesso a URLs de arquivo” nos detalhes da extensão",
     ),
     "copyColor": ("Copy color", "Copiar cor"),
     "copyCurrentColor": ("Copy current color", "Copiar cor atual"),
@@ -129,8 +137,12 @@ M = {
     "reloadPage": ("Reload page", "Recarregar página"),
     "pageNotAccessible": ("Page not accessible", "Página não acessível"),
     "pageNotAccessibleBody": (
-        "Chrome doesn't allow analyzing internal pages, the Chrome Web Store or PDFs.",
-        "O Chrome não permite analisar páginas internas, a Chrome Web Store ou PDFs.",
+        "Chrome blocks extensions on internal pages, the Chrome Web Store, PDFs and extension pages.",
+        "O Chrome bloqueia extensões em páginas internas, na Chrome Web Store, em PDFs e em páginas de extensões.",
+    ),
+    "pageNotAccessibleFileBody": (
+        "Allow access to file URLs in chrome://extensions → Chroma → Details, then reload the page.",
+        "Libere o acesso a URLs de arquivo em chrome://extensions → Chroma → Detalhes e recarregue a página.",
     ),
     "pageColors": ("Page colors", "Cores da página"),
     "analyze": ("Analyze", "Analisar"),

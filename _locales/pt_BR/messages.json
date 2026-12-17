@@ -138,7 +138,13 @@
     "message": "Página"
   },
   "restrictedBanner": {
-    "message": "Esta página não permite captura. Abra um site comum ou libere o acesso a arquivos nas configurações da extensão."
+    "message": "O Chrome bloqueia o Chroma nesta página. Páginas internas (chrome://), a Chrome Web Store, PDFs e páginas de extensões não podem ser capturadas."
+  },
+  "restrictedBannerFile": {
+    "message": "O Chroma ainda não pode ler arquivos locais. Abra chrome://extensions → Chroma → Detalhes, ative “Permitir acesso a URLs de arquivo” e recarregue esta página."
+  },
+  "fileAccessToast": {
+    "message": "Ative “Permitir acesso a URLs de arquivo” nos detalhes da extensão"
   },
   "copyColor": {
     "message": "Copiar cor"
@@ -337,7 +343,10 @@
     "message": "Página não acessível"
   },
   "pageNotAccessibleBody": {
-    "message": "O Chrome não permite analisar páginas internas, a Chrome Web Store ou PDFs."
+    "message": "O Chrome bloqueia extensões em páginas internas, na Chrome Web Store, em PDFs e em páginas de extensões."
+  },
+  "pageNotAccessibleFileBody": {
+    "message": "Libere o acesso a URLs de arquivo em chrome://extensions → Chroma → Detalhes e recarregue a página."
   },
   "pageColors": {
     "message": "Cores da página"
