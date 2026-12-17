@@ -64,11 +64,23 @@ async function applyAction() {
   }
 }
 
-async function openPanel(tabId) {
+async function openPanel(tabId, { focused = true, anchorTab = null } = {}) {
   const base = chrome.runtime.getURL('src/popup/popup.html?panel=1');
   const url = tabId ? `${base}&tabId=${tabId}` : base;
+  const options = { url, type: 'popup', width: 440, height: 680, focused };
+  if (anchorTab?.windowId) {
+    try {
+      const win = await chrome.windows.get(anchorTab.windowId);
+      if (Number.isFinite(win.left) && Number.isFinite(win.top) && win.width > 520) {
+        options.left = Math.max(0, win.left + win.width - 440 - 12);
+        options.top = Math.max(0, win.top + 92);
+      }
+    } catch {
+      /* use default position */
+    }
+  }
   try {
-    await chrome.windows.create({ url, type: 'popup', width: 440, height: 680 });
+    await chrome.windows.create(options);
   } catch {
     chrome.tabs.create({ url }).catch(() => {});
   }
@@ -147,6 +159,18 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 
 /* ---------------------------------- action -------------------------------- */
+
+chrome.action.onClicked.addListener(async (tab) => {
+  if (!tab?.id) return;
+  const settings = await getSettings();
+  if (settings.iconAction === 'panel') {
+    openPanel(tab.id, { focused: true, anchorTab: tab });
+    return;
+  }
+  // Eyedropper stays in the foreground; the panel opens in a compact, unfocused window at the top right.
+  launch(tab.id, 'CHROMA_PICK');
+  openPanel(tab.id, { focused: false, anchorTab: tab });
+});
 
 /* -------------------------------- messaging -------------------------------- */
 
