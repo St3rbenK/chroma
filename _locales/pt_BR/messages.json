@@ -98,6 +98,9 @@
   "eyedropper": {
     "message": "Conta-gotas"
   },
+  "eyedropperPanel": {
+    "message": "Conta-gotas + painel"
+  },
   "panel": {
     "message": "Painel"
   },
@@ -516,7 +519,7 @@
     "message": "Ação ao clicar no ícone"
   },
   "iconActionBody": {
-    "message": "O que acontece ao clicar no ícone do Chroma na barra do Chrome."
+    "message": "O que acontece ao clicar no ícone do Chroma. Com Conta-gotas + painel, o painel abre ao lado da página."
   },
   "defaultFormat": {
     "message": "Formato padrão"
@@ -554,7 +557,7 @@
     "message": "Clique no ícone: abrir painel"
   },
   "iconActionPickerToast": {
-    "message": "Clique no ícone: conta-gotas"
+    "message": "Clique no ícone: conta-gotas + painel"
   },
   "secShortcuts": {
     "message": "03 · Atalhos"

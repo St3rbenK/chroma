@@ -216,7 +216,7 @@ async function init() {
       /* noop */
     }
   } else if (PREVIEW) {
-    $('#version-badge').textContent = 'v1.1.0';
+    $('#version-badge').textContent = 'v1.1.1';
   }
 
   applyTheme();

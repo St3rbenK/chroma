@@ -48,6 +48,7 @@ M = {
     "colorsOne": ("$1 color", "$1 cor"),
     "colorsMany": ("$1 colors", "$1 cores"),
     "eyedropper": ("Eyedropper", "Conta-gotas"),
+    "eyedropperPanel": ("Eyedropper + panel", "Conta-gotas + painel"),
     "panel": ("Panel", "Painel"),
     "paletteEmpty": ("Your palette is empty", "Sua paleta está vazia"),
     "paletteAlreadyEmpty": ("Your palette is already empty", "Sua paleta já está vazia"),
@@ -194,8 +195,8 @@ M = {
     ),
     "iconActionTitle": ("Icon click action", "Ação ao clicar no ícone"),
     "iconActionBody": (
-        "What happens when you click the Chroma icon in the Chrome toolbar.",
-        "O que acontece ao clicar no ícone do Chroma na barra do Chrome.",
+        "What happens when you click the Chroma icon. With Eyedropper + panel, the panel opens beside the page.",
+        "O que acontece ao clicar no ícone do Chroma. Com Conta-gotas + painel, o painel abre ao lado da página.",
     ),
     "defaultFormat": ("Default format", "Formato padrão"),
     "defaultFormatBody": ("Value copied when you click with the eyedropper.", "Valor copiado ao clicar no conta-gotas."),
@@ -213,7 +214,7 @@ M = {
         "Cada captura é adicionada à sua paleta. Cópias do inspetor não entram.",
     ),
     "iconActionPanelToast": ("Icon click: open panel", "Clique no ícone: abrir painel"),
-    "iconActionPickerToast": ("Icon click: eyedropper", "Clique no ícone: conta-gotas"),
+    "iconActionPickerToast": ("Icon click: eyedropper + panel", "Clique no ícone: conta-gotas + painel"),
     "secShortcuts": ("03 · Shortcuts", "03 · Atalhos"),
     "hotkeysTitle": ("Hotkeys", "Teclas rápidas"),
     "hotkeysBody": (

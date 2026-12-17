@@ -25,7 +25,7 @@ The extension name and short description come from `_locales/*/messages.json` (`
 Chroma turns Chrome into a complete color picker: pick, inspect, organize and generate colors without leaving the page — with a clean, dark interface in English and Portuguese.
 
 ONE CLICK TO PICK
-• Click the toolbar icon to start the eyedropper right on the active page
+• Click the toolbar icon to start the eyedropper and open the Chroma side panel beside the page
 • Zoom magnifier that follows the cursor, adjustable with the scroll wheel
 • Keys 1–5 instantly copy HEX, RGB, HSL, OKLCH or CMYK
 • Esc cancels at any time
@@ -57,7 +57,7 @@ EXTRAS
 PRIVACY
 • 100% local: no data ever leaves your browser
 • No servers, no analytics, no telemetry, no ads
-• Only the permissions it needs (activeTab, scripting, storage, contextMenus, clipboardWrite)
+• Only the permissions it needs (activeTab, sidePanel, scripting, storage, contextMenus, clipboardWrite)
 • Open source: https://github.com/St3rbenK/chroma
 
 DEFAULT SHORTCUTS
@@ -104,6 +104,7 @@ Built for front-end developers, UI designers and anyone who needs a website's co
 | `storage` | Uses `chrome.storage.local` to keep settings, color palette, recent colors, last color, and gradient on the user's device. Nothing is synced or transmitted. |
 | `contextMenus` | Adds "Pick color with Chroma", "Inspect element colors", and "Open Chroma panel" to the page context menu. |
 | `clipboardWrite` | Copies only the color value, CSS palette, or gradient the user explicitly asked to copy to the clipboard. |
+| `sidePanel` | Opens the Chroma side panel beside the page when the user clicks the extension icon, so the color tools stay available while picking colors. |
 
 ### Remote code
 
@@ -130,7 +131,7 @@ https://st3rbenk.github.io/chroma/store/privacy-policy.html
 
 ```text
 1. Install the extension and open any regular website (e.g. https://example.com).
-2. Click the Chroma toolbar icon: the eyedropper opens on the page with a magnifier following the cursor. Click to copy a color; press Esc to cancel.
+2. Click the Chroma toolbar icon: the eyedropper opens on the page and the Chroma side panel opens beside it. Click to copy a color; press Esc to cancel.
 3. Press Alt+Shift+C (or set "Icon click action" to "Panel" in the options) to open the full panel.
 4. In the panel, explore the Pick, Palette, Gradient and Page tabs. On "Page", click "Analyze" to see the site's most-used colors.
 5. Right-click any page to see "Pick color with Chroma", "Inspect element colors" and "Open Chroma panel".
@@ -154,7 +155,7 @@ Add **Portuguese (Brazil)** as an extra language in the listing and paste the te
 Chroma transforma o seu Chrome em um conta-gotas completo: capture, inspecione, organize e gere cores sem sair da página — com uma interface escura e limpa, em português e inglês.
 
 UM CLIQUE PARA CAPTURAR
-• Clique no ícone na barra para iniciar o conta-gotas direto na página ativa
+• Clique no ícone na barra para iniciar o conta-gotas e abrir o painel lateral do Chroma ao lado da página
 • Lupa ampliada que segue o cursor, com zoom ajustável pelo scroll
 • Teclas 1–5 copiam na hora: HEX, RGB, HSL, OKLCH ou CMYK
 • Esc cancela a qualquer momento
@@ -186,7 +187,7 @@ EXTRAS
 PRIVACIDADE
 • 100% local: nenhum dado sai do seu navegador
 • Sem servidores, sem analytics, sem telemetria, sem anúncios
-• Só usa as permissões necessárias (activeTab, scripting, storage, contextMenus, clipboardWrite)
+• Só usa as permissões necessárias (activeTab, sidePanel, scripting, storage, contextMenus, clipboardWrite)
 • Código aberto: https://github.com/St3rbenK/chroma
 
 ATALHOS PADRÃO

@@ -65,6 +65,15 @@ async function applyAction() {
   }
 }
 
+function openSidePanel(tabId) {
+  try {
+    const result = chrome.sidePanel.open({ tabId });
+    if (result && typeof result.catch === 'function') result.catch(() => {});
+  } catch {
+    /* side panel unavailable */
+  }
+}
+
 async function openPanel(tabId) {
   const base = chrome.runtime.getURL('src/popup/popup.html?panel=1');
   const url = tabId ? `${base}&tabId=${tabId}` : base;
@@ -149,13 +158,13 @@ chrome.storage.onChanged.addListener((changes, area) => {
 
 /* ---------------------------------- action -------------------------------- */
 
-chrome.action.onClicked.addListener(async (tab) => {
-  const settings = await getSettings();
-  if (settings.iconAction === 'panel') {
-    openPanel(tab?.id);
-    return;
-  }
-  if (tab?.id) launch(tab.id, 'CHROMA_PICK');
+chrome.action.onClicked.addListener((tab) => {
+  if (!tab?.id) return;
+  // Open the side panel synchronously while the click gesture is still active.
+  openSidePanel(tab.id);
+  getSettings().then((settings) => {
+    if (settings.iconAction !== 'panel') launch(tab.id, 'CHROMA_PICK');
+  });
 });
 
 /* -------------------------------- messaging -------------------------------- */

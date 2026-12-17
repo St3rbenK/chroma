@@ -98,6 +98,9 @@
   "eyedropper": {
     "message": "Eyedropper"
   },
+  "eyedropperPanel": {
+    "message": "Eyedropper + panel"
+  },
   "panel": {
     "message": "Panel"
   },
@@ -516,7 +519,7 @@
     "message": "Icon click action"
   },
   "iconActionBody": {
-    "message": "What happens when you click the Chroma icon in the Chrome toolbar."
+    "message": "What happens when you click the Chroma icon. With Eyedropper + panel, the panel opens beside the page."
   },
   "defaultFormat": {
     "message": "Default format"
@@ -554,7 +557,7 @@
     "message": "Icon click: open panel"
   },
   "iconActionPickerToast": {
-    "message": "Icon click: eyedropper"
+    "message": "Icon click: eyedropper + panel"
   },
   "secShortcuts": {
     "message": "03 · Shortcuts"

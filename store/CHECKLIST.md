@@ -1,4 +1,4 @@
-# Publishing checklist — Chroma 1.1.0
+# Publishing checklist — Chroma 1.1.1
 
 Step by step to publish the extension on the Chrome Web Store. Ready-to-paste texts are in
 [`listing.md`](./listing.md); the privacy policy is [`privacy-policy.html`](./privacy-policy.html)
@@ -13,7 +13,7 @@ Step by step to publish the extension on the Chrome Web Store. Ready-to-paste te
 - [x] **Website:** https://st3rbenk.github.io/chroma/ (EN) · https://st3rbenk.github.io/chroma/pt-br/ (PT)
 - [ ] **Build the package:** run `tools/package.sh` and make sure `manifest.json` is at the root of the ZIP, with `_locales/`, `icons/` and `src/` only.
 - [ ] **Test the unpacked extension** (`chrome://extensions` → Developer mode → Load unpacked → the `chroma/` folder):
-  - Clicking the icon (default setting) starts the eyedropper right away.
+  - Clicking the icon (default setting) starts the eyedropper and opens the side panel beside the page.
   - `Alt+Shift+C` opens the panel; `Alt+Shift+P` starts the eyedropper; `Alt+Shift+I` starts the inspector.
   - The context menu shows the three Chroma items.
   - Settings → "Icon click action" switches between Eyedropper and Panel and persists after reload.
@@ -33,8 +33,8 @@ Step by step to publish the extension on the Chrome Web Store. Ready-to-paste te
 
 ## 3. Create the item and upload the ZIP
 
-- [ ] Click **New item** and upload `dist/chroma-1.1.0.zip`.
-- [ ] Check that the name shows **Chroma — Color Picker & Eyedropper** and version **1.1.0**.
+- [ ] Click **New item** and upload `dist/chroma-1.1.1.zip`.
+- [ ] Check that the name shows **Chroma — Color Picker & Eyedropper** and version **1.1.1**.
 - [ ] Fill in the **Store listing** tab using `listing.md` (English is the default language):
   - Detailed description, category, homepage and support URLs.
   - Store icon: `store/assets/icon128.png`.
@@ -48,7 +48,7 @@ Step by step to publish the extension on the Chrome Web Store. Ready-to-paste te
 ## 4. Privacy practices tab
 
 - [ ] **Single purpose:** paste the sentence from `listing.md`.
-- [ ] **Permission justifications:** one per permission (`activeTab`, `scripting`, `storage`, `contextMenus`, `clipboardWrite`).
+- [ ] **Permission justifications:** one per permission (`activeTab`, `sidePanel`, `scripting`, `storage`, `contextMenus`, `clipboardWrite`).
 - [ ] **Remote code:** "No, I am not using remote code".
 - [ ] **Data usage:** leave **every category unchecked** — the extension collects no data.
 - [ ] **Certifications:** check all three required statements.
@@ -89,7 +89,7 @@ Step by step to publish the extension on the Chrome Web Store. Ready-to-paste te
 
 | Item | Location |
 | --- | --- |
-| Package | `dist/chroma-1.1.0.zip` |
+| Package | `dist/chroma-1.1.1.zip` |
 | Listing texts | `store/listing.md` |
 | Privacy policy | `store/privacy-policy.html` (+ `.pt-br.html`) |
 | Graphics | `store/assets/` |
