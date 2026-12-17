@@ -634,6 +634,8 @@ function renderPageInfo() {
   if (bannerText) bannerText.textContent = t(fileRestricted ? 'restrictedBannerFile' : 'restrictedBanner');
   const restrictedBody = $('#page-restricted-body');
   if (restrictedBody) restrictedBody.textContent = t(fileRestricted ? 'pageNotAccessibleFileBody' : 'pageNotAccessibleBody');
+  const tipCard = $('.tip-card');
+  if (tipCard) tipCard.hidden = restricted;
   for (const sel of ['#btn-pick', '#btn-inspect', '#btn-analyze-shortcut']) {
     const btn = $(sel);
     if (btn) btn.disabled = restricted;
