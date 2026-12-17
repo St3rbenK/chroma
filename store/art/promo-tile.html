@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chroma — tile 440×280</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 440px;
+        height: 280px;
+        overflow: hidden;
+        background: #09090b;
+        color: #fafafa;
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .tile {
+        position: relative;
+        width: 440px;
+        height: 280px;
+        overflow: hidden;
+        background:
+          radial-gradient(300px 210px at 88% -8%, rgba(139, 92, 246, 0.32), transparent 72%),
+          radial-gradient(240px 200px at 96% 108%, rgba(34, 211, 238, 0.16), transparent 72%),
+          radial-gradient(220px 180px at 6% 112%, rgba(251, 146, 60, 0.12), transparent 72%),
+          #09090b;
+      }
+
+      .tile::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        background-size: 22px 22px;
+        -webkit-mask-image: radial-gradient(ellipse 85% 85% at 68% 40%, #000 12%, transparent 76%);
+        mask-image: radial-gradient(ellipse 85% 85% at 68% 40%, #000 12%, transparent 76%);
+      }
+
+      .brand {
+        position: absolute;
+        left: 26px;
+        top: 24px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        z-index: 2;
+      }
+
+      .brand img {
+        display: block;
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      }
+
+      .brand b {
+        font-size: 15px;
+        font-weight: 620;
+        letter-spacing: -0.02em;
+      }
+
+      .brand span {
+        margin-left: 2px;
+        padding: 3px 7px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.045);
+        color: #a1a1aa;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 7px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        position: absolute;
+        left: 26px;
+        top: 72px;
+        margin: 0;
+        width: 282px;
+        z-index: 2;
+        font-size: 27px;
+        font-weight: 660;
+        letter-spacing: -0.048em;
+        line-height: 1.04;
+      }
+
+      h1 em {
+        display: block;
+        font-style: normal;
+        background: linear-gradient(100deg, #c4b5fd 0%, #67e8f9 58%, #fbbf24 112%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      p {
+        position: absolute;
+        left: 26px;
+        top: 146px;
+        margin: 0;
+        width: 252px;
+        z-index: 2;
+        color: #a1a1aa;
+        font-size: 11px;
+        line-height: 1.55;
+      }
+
+      .chips {
+        position: absolute;
+        left: 26px;
+        bottom: 24px;
+        display: flex;
+        gap: 5px;
+        z-index: 2;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        height: 22px;
+        padding: 0 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.045);
+        color: #d4d4d8;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 7.5px;
+        letter-spacing: 0.06em;
+      }
+
+      .orb {
+        position: absolute;
+        right: -38px;
+        top: 42px;
+        width: 176px;
+        height: 176px;
+        border-radius: 50%;
+        background: conic-gradient(from 210deg, #f97316, #f43f5e, #8b5cf6, #22d3ee, #4ade80, #facc15, #f97316);
+        filter: blur(0.5px);
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.18),
+          0 26px 60px -18px rgba(0, 0, 0, 0.85),
+          inset 0 2px 0 rgba(255, 255, 255, 0.32);
+        opacity: 0.92;
+      }
+
+      .orb::after {
+        content: "";
+        position: absolute;
+        inset: 14px;
+        border-radius: 50%;
+        background: #0c0c0e;
+        box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.8);
+      }
+
+      .pipette {
+        position: absolute;
+        right: 28px;
+        top: 26px;
+        width: 118px;
+        height: 118px;
+        z-index: 3;
+        filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.6));
+      }
+
+      .dot {
+        position: absolute;
+        right: 36px;
+        top: 156px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #4ade80;
+        box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18), 0 0 14px rgba(74, 222, 128, 0.75);
+        z-index: 3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tile">
+      <div class="brand">
+        <img src="../../icons/logo.svg" alt="" />
+        <b>Chroma</b>
+        <span>Conta-gotas</span>
+      </div>
+
+      <h1>Capture qualquer cor.<em>Direto da página.</em></h1>
+      <p>Conta-gotas com lupa, paleta, gradientes e análise de cores. 100% local.</p>
+
+      <div class="chips">
+        <span class="chip">HEX</span>
+        <span class="chip">RGB</span>
+        <span class="chip">HSL</span>
+        <span class="chip">OKLCH</span>
+        <span class="chip">CMYK</span>
+      </div>
+
+      <div class="orb"></div>
+      <svg class="pipette" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+        <g transform="rotate(45 64 64)">
+          <rect x="50" y="58" width="28" height="10" rx="4.5" fill="#ffffff" />
+          <rect x="56" y="66" width="16" height="24" fill="url(#metal)" />
+          <path d="M56 88 L72 88 L69.5 97 L64 106 L58.5 97 Z" fill="#e4e4e7" />
+          <circle cx="64" cy="104.5" r="1.9" fill="#ffffff" />
+        </g>
+        <defs>
+          <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" />
+            <stop offset="1" stop-color="#d2d2d8" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="dot"></span>
+    </div>
+  </body>
+</html>

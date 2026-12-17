@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1280, initial-scale=1" />
+    <title>Chroma — screenshot 3 (paleta e gradientes)</title>
+    <link rel="stylesheet" href="art.css" />
+  </head>
+  <body>
+    <div class="shot">
+      <div class="glow" style="left: 800px; top: -180px; width: 580px; height: 580px; background: rgba(251, 146, 60, 0.16)"></div>
+      <div class="glow" style="left: 660px; top: 380px; width: 520px; height: 520px; background: rgba(139, 92, 246, 0.24)"></div>
+      <div class="glow" style="left: -180px; top: 20px; width: 480px; height: 480px; background: rgba(34, 211, 238, 0.08)"></div>
+
+      <div class="copy">
+        <div class="brand-row">
+          <img src="../../icons/logo.svg" alt="" width="32" height="32" />
+          <span class="brand-word">Chroma</span>
+          <span class="brand-pill">Extensão para Chrome</span>
+        </div>
+
+        <div class="eyebrow">Paleta e gradientes</div>
+        <h1>Salve cores.<br /><em class="grad">Crie gradientes.</em></h1>
+        <p class="lead">
+          Monte sua paleta com até 64 cores, copie o CSS com variáveis <code style="font-family: ui-monospace, Menlo, monospace; font-size: 13.5px; color: #d4d4d8">--chroma-*</code> e
+          teste gradientes lineares ou radiais com prévia ao vivo.
+        </p>
+
+        <ul class="features">
+          <li>
+            <span class="feat-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+              </svg>
+            </span>
+            <span><strong>Paleta e recentes</strong> salvos localmente</span>
+          </li>
+          <li>
+            <span class="feat-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16" />
+              </svg>
+            </span>
+            <span><strong>Exportação .css</strong> pronta para o projeto</span>
+          </li>
+          <li>
+            <span class="feat-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3a9 9 0 0 1 0 18c2.5 0 4-1.5 4-3.5S14.5 14 12 14" />
+              </svg>
+            </span>
+            <span><strong>Presets, ângulo e stops</strong> editáveis com cópia do CSS</span>
+          </li>
+        </ul>
+
+        <div class="mini-strip" aria-hidden="true">
+          <i style="background: #f97316"></i>
+          <i style="background: #8b5cf6"></i>
+          <i style="background: #22d3ee"></i>
+          <i style="background: #f43f5e"></i>
+          <i style="background: #4ade80"></i>
+          <i style="background: #facc15"></i>
+          <i style="background: #0ea5e9"></i>
+          <i style="background: #e11d48"></i>
+          <i style="background: #a3e635"></i>
+          <i style="background: #18181b; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18)"></i>
+        </div>
+
+        <div class="copy-foot"><i></i> 100% local · sem telemetria</div>
+      </div>
+
+      <div class="win" style="left: 676px; top: 66px; transform: scale(0.86); z-index: 6">
+        <div class="win-bar">
+          <div class="win-dots"><i></i><i></i><i></i></div>
+          <span class="win-title">Chroma — Gradiente</span>
+        </div>
+        <iframe src="../../src/popup/popup.html?preview=1&tab=gradient" title="Gradientes do Chroma"></iframe>
+      </div>
+
+      <div class="win" style="left: 856px; top: 188px; transform: scale(0.92); z-index: 8">
+        <div class="win-bar">
+          <div class="win-dots"><i></i><i></i><i></i></div>
+          <span class="win-title">Chroma — Paleta</span>
+        </div>
+        <iframe src="../../src/popup/popup.html?preview=1&tab=palette" title="Paleta do Chroma"></iframe>
+      </div>
+
+      <div class="float-card" style="left: 592px; top: 634px">
+        <span class="fc-ico" style="background: rgba(167, 139, 250, 0.12); color: #c4b5fd">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16" />
+          </svg>
+        </span>
+        <div>
+          <strong>chroma-palette.css</strong>
+          <span>variáveis --chroma-1…64</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

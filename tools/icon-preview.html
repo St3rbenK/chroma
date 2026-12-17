@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chroma icon preview</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 36px;
+        background: #101013;
+        color: #fafafa;
+        font-family: ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+      }
+      h1 { font-size: 18px; margin: 0 0 4px; }
+      p { margin: 0 0 28px; color: #a1a1aa; font-size: 12px; }
+      .row { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 32px; }
+      .card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 20px;
+        border: 1px solid #27272a;
+        border-radius: 14px;
+        background: #18181b;
+        min-width: 210px;
+      }
+      .card.light { background: #f4f4f5; border-color: #d4d4d8; color: #18181b; }
+      .card.chrome-dark { background: #202124; border-color: #3c4043; }
+      .card.chrome-light { background: #f1f3f4; border-color: #dadce0; color: #202124; }
+      .caption { font-size: 10px; color: #a1a1aa; letter-spacing: .06em; text-transform: uppercase; }
+      .card.light .caption, .card.chrome-light .caption { color: #71717a; }
+      .sizes { display: flex; align-items: center; gap: 14px; height: 44px; }
+      .sizes img { display: block; }
+      .zoom {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        align-items: end;
+      }
+      .zoom figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+      .zoom img {
+        width: 128px;
+        height: 128px;
+        image-rendering: pixelated;
+        border-radius: 6px;
+      }
+      .zoom figcaption { font-size: 10px; color: #71717a; font-family: ui-monospace, Menlo, monospace; }
+      .logo { display: flex; align-items: center; gap: 18px; }
+      .logo img { width: 64px; height: 64px; }
+      .word { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; }
+      .word small { display: block; font-size: 10px; font-weight: 400; letter-spacing: .08em; color: #71717a; text-transform: uppercase; margin-top: 2px; }
+    </style>
+  </head>
+  <body>
+    <h1>Ícone do Chroma</h1>
+    <p>Tamanhos reais na barra (16/32/48 px) e pixels ampliados para conferir a leitura.</p>
+
+    <div class="row">
+      <div class="card">
+        <span class="caption">Barra escura</span>
+        <div class="sizes">
+          <img src="../../icons/icon16.png" width="16" height="16" alt="" />
+          <img src="../../icons/icon32.png" width="32" height="32" alt="" />
+          <img src="../../icons/icon48.png" width="48" height="48" alt="" />
+        </div>
+      </div>
+      <div class="card chrome-dark">
+        <span class="caption">Chrome dark</span>
+        <div class="sizes">
+          <img src="../../icons/icon16.png" width="16" height="16" alt="" />
+          <img src="../../icons/icon32.png" width="32" height="32" alt="" />
+          <img src="../../icons/icon48.png" width="48" height="48" alt="" />
+        </div>
+      </div>
+      <div class="card light">
+        <span class="caption">Barra clara</span>
+        <div class="sizes">
+          <img src="../../icons/icon16.png" width="16" height="16" alt="" />
+          <img src="../../icons/icon32.png" width="32" height="32" alt="" />
+          <img src="../../icons/icon48.png" width="48" height="48" alt="" />
+        </div>
+      </div>
+      <div class="card chrome-light">
+        <span class="caption">Chrome light</span>
+        <div class="sizes">
+          <img src="../../icons/icon16.png" width="16" height="16" alt="" />
+          <img src="../../icons/icon32.png" width="32" height="32" alt="" />
+          <img src="../../icons/icon48.png" width="48" height="48" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <div class="row zoom">
+      <figure>
+        <img src="../../icons/icon16.png" alt="" />
+        <figcaption>16 px · 8×</figcaption>
+      </figure>
+      <figure>
+        <img src="../../icons/icon32.png" alt="" />
+        <figcaption>32 px · 4×</figcaption>
+      </figure>
+      <figure>
+        <img src="../../icons/icon48.png" alt="" />
+        <figcaption>48 px · 2.6×</figcaption>
+      </figure>
+    </div>
+
+    <div class="row" style="margin-top: 34px;">
+      <div class="card" style="flex-direction: row; gap: 20px; min-width: 320px;">
+        <img src="../../icons/icon128.png" width="96" height="96" alt="" />
+        <div class="logo">
+          <div class="word">Chroma<small>color picker</small></div>
+        </div>
+      </div>
+      <div class="card" style="min-width: 300px;">
+        <img src="../../icons/logo.svg" width="96" height="96" alt="" />
+        <span class="caption">logo.svg</span>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Chroma — Color Picker & Eyedropper",
+  "version": "1.1.0",
+  "description": "Conta-gotas, inspetor de cores, paleta e gradientes para qualquer página. Rápido, preciso e bonito.",
+  "minimum_chrome_version": "111",
+  "permissions": ["activeTab", "scripting", "storage", "contextMenus", "clipboardWrite"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Chroma — capturar cor",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "open-panel": {
+      "suggested_key": { "default": "Alt+Shift+C" },
+      "description": "Abrir o painel do Chroma"
+    },
+    "start-picker": {
+      "suggested_key": { "default": "Alt+Shift+P" },
+      "description": "Capturar cor da página"
+    },
+    "start-inspector": {
+      "suggested_key": { "default": "Alt+Shift+I" },
+      "description": "Inspecionar cores do elemento"
+    }
+  }
+}

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chroma icon lab</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 40px;
+        background: #09090b;
+        color: #fafafa;
+        font-family: ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+      }
+      h1 { font-size: 22px; margin: 0 0 6px; letter-spacing: -0.02em; }
+      p { margin: 0 0 30px; color: #a1a1aa; font-size: 13px; }
+      .grid { display: flex; flex-wrap: wrap; gap: 34px; align-items: flex-start; }
+      .candidate { display: flex; flex-direction: column; gap: 12px; }
+      .label { font-size: 11px; color: #a1a1aa; letter-spacing: .06em; text-transform: uppercase; }
+      .row { display: flex; gap: 14px; align-items: center; }
+      .mini { width: 16px; height: 16px; overflow: hidden; flex: none; }
+      .mini.m32 { width: 32px; height: 32px; }
+      .mini .icon { transform-origin: top left; }
+      .stage {
+        display: grid;
+        place-items: center;
+        border: 1px solid #27272a;
+        border-radius: 16px;
+        padding: 12px;
+        background: #111113;
+      }
+      .stage.light { background: #f4f4f5; border-color: #d4d4d8; }
+      .stage.dark { background: #202024; }
+      .icon {
+        position: relative;
+        width: 128px;
+        height: 128px;
+        border-radius: 28px;
+        background: radial-gradient(120% 120% at 30% 0%, #1a1a20 0%, #0b0b0d 55%, #08080a 100%);
+        border: 1.5px solid rgba(255,255,255,.16);
+        overflow: hidden;
+      }
+      .icon.small { width: 16px; height: 16px; border-radius: 4px; border-width: 0.25px; }
+      .icon.mid { width: 32px; height: 32px; border-radius: 8px; border-width: 0.5px; }
+      .icon.xs { width: 16px; height: 16px; }
+
+      /* ---------- A: spectrum ring + pipette ---------- */
+      .a .ring {
+        position: absolute;
+        inset: 22px;
+        border-radius: 50%;
+        background: conic-gradient(from -40deg, #f87171, #fbbf24, #4ade80, #22d3ee, #60a5fa, #a78bfa, #f472b6, #f87171);
+        -webkit-mask: radial-gradient(circle, transparent 0 28px, #000 28px 40px);
+        mask: radial-gradient(circle, transparent 0 28px, #000 28px 40px);
+      }
+      .a .drop {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 22px;
+        height: 22px;
+        border-radius: 50% 50% 50% 3px;
+        background: #fafafa;
+        transform: translate(-50%, -50%) rotate(-45deg);
+      }
+      .a .pipette {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 9px;
+        height: 34px;
+        border-radius: 4px;
+        background: #fafafa;
+        transform: translate(-50%, -108%) rotate(45deg);
+        transform-origin: bottom center;
+      }
+      .a .pipette::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: -13px;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: #fafafa;
+        transform: translateX(-50%);
+      }
+
+      /* ---------- B: gradient droplet + white tip ---------- */
+      .b .drop {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 66px;
+        height: 66px;
+        border-radius: 50% 50% 50% 6%;
+        background: conic-gradient(from 20deg, #f87171, #fbbf24, #4ade80, #22d3ee, #60a5fa, #a78bfa, #f472b6, #f87171);
+        transform: translate(-50%, -50%) rotate(-45deg);
+        box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18);
+      }
+      .b .drop::after {
+        content: "";
+        position: absolute;
+        left: 14%;
+        top: 10%;
+        width: 26%;
+        height: 26%;
+        border-radius: 50%;
+        background: rgba(255,255,255,.55);
+        filter: blur(2px);
+      }
+      .b .wick {
+        position: absolute;
+        left: 62%;
+        top: 15%;
+        width: 8px;
+        height: 38px;
+        border-radius: 4px;
+        background: #fafafa;
+        transform: rotate(48deg);
+        transform-origin: bottom center;
+        box-shadow: 0 0 0 2px #0b0b0d;
+      }
+
+      /* ---------- C: pipette with spectrum bulb ---------- */
+      .c .pipette {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 30px;
+        height: 76px;
+        transform: translate(-50%, -50%) rotate(-45deg);
+        transform-origin: center;
+      }
+      .c .bulb {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        transform: translateX(-50%);
+        background: conic-gradient(from -90deg, #f87171, #fbbf24, #4ade80, #22d3ee, #60a5fa, #a78bfa, #f472b6, #f87171);
+        box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.2);
+      }
+      .c .collar {
+        position: absolute;
+        left: 50%;
+        top: 33px;
+        width: 26px;
+        height: 9px;
+        border-radius: 4px;
+        background: #fafafa;
+        transform: translateX(-50%);
+      }
+      .c .stem {
+        position: absolute;
+        left: 50%;
+        top: 40px;
+        width: 14px;
+        height: 22px;
+        background: #fafafa;
+        transform: translateX(-50%);
+      }
+      .c .tip {
+        position: absolute;
+        left: 50%;
+        top: 60px;
+        width: 14px;
+        height: 18px;
+        background: #fafafa;
+        transform: translateX(-50%);
+        clip-path: polygon(0 0, 100% 0, 74% 78%, 50% 100%, 26% 78%);
+      }
+
+      /* ---------- C2: pipette refinada ---------- */
+      .c2 .pipette {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 30px;
+        height: 80px;
+        transform: translate(-50%, -50%) rotate(-45deg);
+        transform-origin: center;
+      }
+      .c2 .bulb {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        transform: translateX(-50%);
+        background: conic-gradient(from -90deg, #f87171, #fbbf24, #4ade80, #22d3ee, #60a5fa, #a78bfa, #f472b6, #f87171);
+        box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22), 0 8px 18px rgba(0,0,0,.35);
+      }
+      .c2 .bulb::after {
+        content: "";
+        position: absolute;
+        left: 15%;
+        top: 12%;
+        width: 32%;
+        height: 26%;
+        border-radius: 50%;
+        background: rgba(255,255,255,.6);
+        filter: blur(2.5px);
+        transform: rotate(-24deg);
+      }
+      .c2 .collar {
+        position: absolute;
+        left: 50%;
+        top: 35px;
+        width: 28px;
+        height: 9px;
+        border-radius: 4px;
+        background: linear-gradient(#ffffff, #ececef);
+        transform: translateX(-50%);
+      }
+      .c2 .stem {
+        position: absolute;
+        left: 50%;
+        top: 42px;
+        width: 16px;
+        height: 23px;
+        background: linear-gradient(#fafafa, #dedee2);
+        transform: translateX(-50%);
+      }
+      .c2 .tip {
+        position: absolute;
+        left: 50%;
+        top: 63px;
+        width: 16px;
+        height: 17px;
+        background: linear-gradient(#dedee2, #c9c9cf);
+        transform: translateX(-50%);
+        clip-path: polygon(0 0, 100% 0, 74% 80%, 50% 100%, 26% 80%);
+      }
+
+      /* ---------- D: spectrum C + dot ---------- */
+      .d .ring {
+        position: absolute;
+        inset: 20px;
+        border-radius: 50%;
+        background: conic-gradient(from 120deg, #f87171, #fbbf24, #4ade80, #22d3ee, #60a5fa, #a78bfa, #f472b6, #f87171);
+        -webkit-mask:
+          radial-gradient(circle, transparent 0 27px, #000 27px 41px),
+          conic-gradient(from 0deg, #000 0 82%, transparent 82% 100%);
+        mask:
+          radial-gradient(circle, transparent 0 27px, #000 27px 41px),
+          conic-gradient(from 0deg, #000 0 82%, transparent 82% 100%);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+      }
+      .d .dot {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #fafafa;
+        transform: translate(-50%, -50%);
+      }
+      .d .dot::after {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border-radius: 50%;
+        background: #0b0b0d;
+      }
+
+      /* ---------- E: current ---------- */
+      .e .wheel {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        overflow: hidden;
+        transform: translate(-50%, -50%);
+        box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 2px;
+        background: #0b0b0d;
+      }
+      .e .wheel i:nth-child(1) { background: #f87171; }
+      .e .wheel i:nth-child(2) { background: #fbbf24; }
+      .e .wheel i:nth-child(3) { background: #60a5fa; }
+      .e .wheel i:nth-child(4) { background: #34d399; }
+    </style>
+  </head>
+  <body>
+    <h1>Chroma — icon lab</h1>
+    <p>128 px, 32 px e 16 px; fundo escuro e claro. O objetivo é ler bem na barra do Chrome.</p>
+
+    <div class="grid">
+      <div class="candidate">
+        <span class="label">A · anel + conta-gotas</span>
+        <div class="stage"><div class="icon a" data-hero><div class="ring"></div><div class="pipette"></div><div class="drop"></div></div></div>
+        <div class="row">
+          <div class="stage"><div class="mini m32" data-mini="32"></div></div>
+          <div class="stage"><div class="mini" data-mini="16"></div></div>
+        </div>
+      </div>
+
+      <div class="candidate">
+        <span class="label">B · gota espectral</span>
+        <div class="stage"><div class="icon b" data-hero><div class="drop"></div><div class="wick"></div></div></div>
+        <div class="row">
+          <div class="stage"><div class="mini m32" data-mini="32"></div></div>
+          <div class="stage"><div class="mini" data-mini="16"></div></div>
+        </div>
+      </div>
+
+      <div class="candidate">
+        <span class="label">C · pipeta com bulbo</span>
+        <div class="stage"><div class="icon c" data-hero><div class="pipette"><div class="bulb"></div><div class="collar"></div><div class="stem"></div><div class="tip"></div></div></div></div>
+        <div class="row">
+          <div class="stage"><div class="mini m32" data-mini="32"></div></div>
+          <div class="stage"><div class="mini" data-mini="16"></div></div>
+        </div>
+      </div>
+
+      <div class="candidate">
+        <span class="label">C2 · pipeta refinada</span>
+        <div class="stage"><div class="icon c c2" data-hero><div class="pipette"><div class="bulb"></div><div class="collar"></div><div class="stem"></div><div class="tip"></div></div></div></div>
+        <div class="row">
+          <div class="stage"><div class="mini m32" data-mini="32"></div></div>
+          <div class="stage"><div class="mini" data-mini="16"></div></div>
+        </div>
+      </div>
+
+      <div class="candidate">
+        <span class="label">D · C espectral</span>
+        <div class="stage"><div class="icon d" data-hero><div class="ring"></div><div class="dot"></div></div></div>
+        <div class="row">
+          <div class="stage"><div class="mini m32" data-mini="32"></div></div>
+          <div class="stage"><div class="mini" data-mini="16"></div></div>
+        </div>
+      </div>
+
+      <div class="candidate">
+        <span class="label">E · atual</span>
+        <div class="stage"><div class="icon e" data-hero><div class="wheel"><i></i><i></i><i></i><i></i></div></div></div>
+        <div class="row">
+          <div class="stage"><div class="mini m32" data-mini="32"></div></div>
+          <div class="stage"><div class="mini" data-mini="16"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Clone each 128px icon into its 32px and 16px preview slots, then scale
+      // it down with CSS so it rasterizes at the real toolbar size.
+      for (const candidate of document.querySelectorAll('.candidate')) {
+        const hero = candidate.querySelector('[data-hero]');
+        for (const mini of candidate.querySelectorAll('[data-mini]')) {
+          const size = Number(mini.dataset.mini);
+          const clone = hero.cloneNode(true);
+          clone.removeAttribute('data-hero');
+          clone.style.transform = `scale(${size / 128})`;
+          mini.append(clone);
+        }
+      }
+    </script>
+  </body>
+</html>

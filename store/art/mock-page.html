@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aurora Studio — página de demonstração</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0d0d11;
+        color: #fafafa;
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background:
+          radial-gradient(420px 240px at 88% 6%, rgba(139, 92, 246, 0.16), transparent 70%),
+          #0d0d11;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        height: 56px;
+        padding: 0 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .orb {
+        width: 18px;
+        height: 18px;
+        border-radius: 6px;
+        background: conic-gradient(from 210deg, #f97316, #f43f5e, #8b5cf6, #22d3ee, #4ade80, #f97316);
+        box-shadow: 0 0 16px rgba(139, 92, 246, 0.45);
+      }
+
+      .nav strong {
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 18px;
+        margin-left: auto;
+        color: #a1a1aa;
+        font-size: 10px;
+      }
+
+      .nav-pill {
+        margin-left: 16px;
+        padding: 5px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.05);
+        font-size: 9.5px;
+        color: #fafafa;
+      }
+
+      .hero {
+        position: relative;
+        height: 304px;
+      }
+
+      .hero-copy {
+        padding: 32px 0 0 24px;
+        width: 300px;
+      }
+
+      .eyebrow {
+        color: #a78bfa;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 8px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 12px 0 10px;
+        font-size: 36px;
+        font-weight: 650;
+        letter-spacing: -0.045em;
+        line-height: 0.98;
+      }
+
+      .hero-copy p {
+        margin: 0 0 16px;
+        max-width: 228px;
+        color: #a1a1aa;
+        font-size: 10.5px;
+        line-height: 1.6;
+      }
+
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .hero-btn {
+        padding: 6px 11px;
+        border-radius: 7px;
+        background: #fafafa;
+        color: #09090b;
+        font-size: 9.5px;
+        font-weight: 600;
+      }
+
+      .hero-note {
+        color: #71717a;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 8px;
+      }
+
+      .art {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        width: 286px;
+        height: 274px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 16px;
+        background:
+          radial-gradient(140px 120px at 24% 18%, rgba(255, 255, 255, 0.26), transparent 70%),
+          linear-gradient(135deg, #f97316 0%, #f43f5e 36%, #8b5cf6 68%, #22d3ee 100%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 18px 38px -16px rgba(0, 0, 0, 0.7);
+        overflow: hidden;
+      }
+
+      .art::before {
+        content: '';
+        position: absolute;
+        top: 46px;
+        right: -36px;
+        width: 190px;
+        height: 190px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 50%;
+      }
+
+      .art::after {
+        content: '';
+        position: absolute;
+        top: 92px;
+        right: 10px;
+        width: 112px;
+        height: 112px;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 50%;
+      }
+
+      .art-chip {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        padding: 5px 8px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 6px;
+        background: rgba(9, 9, 11, 0.34);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 8px;
+        letter-spacing: 0.04em;
+        color: #fff;
+      }
+
+      .swatches {
+        padding: 8px 24px 24px;
+      }
+
+      .swatches-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #a1a1aa;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 8px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .swatch-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .swatch-card {
+        padding: 9px;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 12px;
+        background: #141419;
+      }
+
+      .swatch-card i {
+        display: block;
+        height: 108px;
+        border-radius: 9px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      }
+
+      .swatch-card strong {
+        display: block;
+        margin-top: 9px;
+        font-size: 10.5px;
+        font-weight: 550;
+      }
+
+      .swatch-card span {
+        display: block;
+        color: #71717a;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 8.5px;
+        margin-top: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="nav">
+        <span class="orb"></span>
+        <strong>Aurora Studio</strong>
+        <div class="nav-links"><span>Trabalho</span><span>Sobre</span><span>Contato</span></div>
+        <span class="nav-pill">Começar</span>
+      </div>
+
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Design system · 2026</span>
+          <h1>Cores que respiram.</h1>
+          <p>Uma identidade viva, construída com gradientes quentes e contraste calmo para produtos digitais.</p>
+          <div class="hero-actions">
+            <span class="hero-btn">Ver projeto</span>
+            <span class="hero-note">4 telas · 12 componentes</span>
+          </div>
+        </div>
+        <div class="art"><span class="art-chip">Aurora — Paleta 2026</span></div>
+      </div>
+
+      <div class="swatches">
+        <div class="swatches-head"><span>Paleta do projeto</span><span>4 cores</span></div>
+        <div class="swatch-row">
+          <div class="swatch-card"><i style="background: linear-gradient(135deg, #f97316, #fb7185)"></i><strong>Brasa</strong><span>#F97316</span></div>
+          <div class="swatch-card"><i style="background: linear-gradient(135deg, #8b5cf6, #6366f1)"></i><strong>Violeta</strong><span>#8B5CF6</span></div>
+          <div class="swatch-card"><i style="background: linear-gradient(135deg, #22d3ee, #3b82f6)"></i><strong>Ciano</strong><span>#22D3EE</span></div>
+          <div class="swatch-card"><i style="background: linear-gradient(135deg, #4ade80, #a3e635)"></i><strong>Menta</strong><span>#4ADE80</span></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* Mock mínimo das APIs do Chrome + overlay real do Chroma (para gerar o print). */
+      (() => {
+        const W = 660;
+        const H = 600;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        const roundRect = (x, y, w, h, r) => {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+        };
+
+        ctx.fillStyle = '#0d0d11';
+        ctx.fillRect(0, 0, W, H);
+
+        // Hero art (mesmas coordenadas do CSS).
+        const grad = ctx.createLinearGradient(350, 76, 636, 350);
+        grad.addColorStop(0, '#f97316');
+        grad.addColorStop(0.36, '#f43f5e');
+        grad.addColorStop(0.68, '#8b5cf6');
+        grad.addColorStop(1, '#22d3ee');
+        ctx.fillStyle = grad;
+        roundRect(350, 76, 286, 274, 16);
+        ctx.fill();
+
+        // Cartões de cor.
+        const colors = [
+          ['#f97316', '#fb7185'],
+          ['#8b5cf6', '#6366f1'],
+          ['#22d3ee', '#3b82f6'],
+          ['#4ade80', '#a3e635'],
+        ];
+        colors.forEach((pair, i) => {
+          const x = 24 + i * 156;
+          ctx.fillStyle = '#141419';
+          roundRect(x, 394, 144, 182, 12);
+          ctx.fill();
+          const cg = ctx.createLinearGradient(x + 9, 403, x + 135, 511);
+          cg.addColorStop(0, pair[0]);
+          cg.addColorStop(1, pair[1]);
+          ctx.fillStyle = cg;
+          roundRect(x + 9, 403, 126, 108, 9);
+          ctx.fill();
+        });
+
+        const shot = canvas.toDataURL('image/png');
+        const listeners = [];
+        window.chrome = {
+          runtime: {
+            id: 'harness',
+            lastError: null,
+            sendMessage(message, callback) {
+              if (message?.type === 'CHROMA_CAPTURE') {
+                callback?.({ ok: true, dataUrl: shot });
+                return;
+              }
+              callback?.({ ok: true });
+            },
+            onMessage: { addListener(fn) { listeners.push(fn); } },
+          },
+          storage: {
+            local: {
+              async get() {
+                return { 'chroma:settings': { theme: 'dark', autoCopy: true, initialZoom: 12, format: 'hex' } };
+              },
+            },
+          },
+        };
+
+        const script = document.createElement('script');
+        script.src = '../../src/content/content.js';
+        script.onload = () => {
+          const params = new URLSearchParams(location.search);
+          if (!params.has('pick')) return;
+          setTimeout(() => {
+            for (const fn of listeners) fn({ type: 'CHROMA_PICK' }, {}, () => {});
+            setTimeout(() => {
+              const host = document.getElementById('chroma-overlay-host');
+              host?.dispatchEvent(new PointerEvent('pointermove', { clientX: 598, clientY: 205, bubbles: true }));
+              host?.dispatchEvent(new PointerEvent('pointermove', { clientX: 597, clientY: 204, bubbles: true }));
+            }, 360);
+          }, 120);
+        };
+        document.body.append(script);
+      })();
+    </script>
+  </body>
+</html>

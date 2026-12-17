@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chroma — Configurações</title>
+    <link rel="stylesheet" href="../shared/theme.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="side-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="../../icons/logo.svg" alt="" width="28" height="28" />
+          </span>
+          <span class="side-brand-text">
+            <strong>Chroma</strong>
+            <span class="mono">v1.1.0</span>
+          </span>
+        </div>
+
+        <nav class="side-nav" aria-label="Seções">
+          <button class="side-link is-active" data-target="appearance">
+            <svg class="ico"><use href="#i-sun" /></svg><span>Aparência</span>
+          </button>
+          <button class="side-link" data-target="capture">
+            <svg class="ico"><use href="#i-sliders" /></svg><span>Captura</span>
+          </button>
+          <button class="side-link" data-target="shortcuts">
+            <svg class="ico"><use href="#i-keyboard" /></svg><span>Atalhos</span>
+          </button>
+          <button class="side-link" data-target="data">
+            <svg class="ico"><use href="#i-database" /></svg><span>Dados</span>
+          </button>
+          <button class="side-link" data-target="about">
+            <svg class="ico"><use href="#i-info" /></svg><span>Sobre</span>
+          </button>
+        </nav>
+
+        <div class="side-foot">
+          <div class="side-status"><span class="status-dot"></span><span>Extensão ativa</span></div>
+          <span class="side-note">Manifest V3 · Chromium</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="main-head">
+          <div class="crumbs"><span>Chroma</span><span class="crumb-sep">/</span><span class="mono">configurações</span></div>
+          <button class="btn btn-secondary btn-sm" id="btn-shortcuts-page">
+            <svg class="ico ico-sm"><use href="#i-keyboard" /></svg><span>Editar atalhos</span>
+          </button>
+        </header>
+
+        <div class="main-inner">
+          <section class="hero">
+            <h1>Configurações</h1>
+            <p>Ajuste como o Chroma captura, salva e exibe cores. As mudanças são aplicadas na hora.</p>
+          </section>
+
+          <section class="section" id="appearance">
+            <div class="section-title">
+              <span class="label">01 · Aparência</span>
+              <h2>Tema da interface</h2>
+              <p>Escolha como o popup, o inspetor e esta página aparecem.</p>
+            </div>
+            <div class="card theme-card">
+              <div class="theme-options" id="theme-options">
+                <button class="theme-option" data-theme-option="dark">
+                  <span class="theme-preview theme-dark">
+                    <span class="tp-panel"></span>
+                  </span>
+                  <span class="theme-label"><span>Escuro</span><span class="theme-note">padrão Dokploy</span></span>
+                </button>
+                <button class="theme-option" data-theme-option="light">
+                  <span class="theme-preview theme-light">
+                    <span class="tp-panel"></span>
+                  </span>
+                  <span class="theme-label"><span>Claro</span><span class="theme-note">para ambientes claros</span></span>
+                </button>
+                <button class="theme-option" data-theme-option="system">
+                  <span class="theme-preview theme-system">
+                    <span class="tp-panel"></span>
+                  </span>
+                  <span class="theme-label"><span>Sistema</span><span class="theme-note">segue o SO</span></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="capture">
+            <div class="section-title">
+              <span class="label">02 · Captura</span>
+              <h2>Comportamento</h2>
+              <p>Defina o formato padrão, a ampliação e o que acontece depois de cada captura.</p>
+            </div>
+            <div class="card settings-card">
+              <div class="setting-row">
+                <div class="setting-text">
+                  <strong>Ação ao clicar no ícone</strong>
+                  <span>O que acontece ao clicar no ícone do Chroma na barra do Chrome.</span>
+                </div>
+                <div class="segmented" id="icon-action-options" role="group" aria-label="Ação ao clicar no ícone">
+                  <button type="button" data-icon-action="picker" aria-pressed="true">Conta-gotas</button>
+                  <button type="button" data-icon-action="panel" aria-pressed="false">Painel</button>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-text">
+                  <strong>Formato padrão</strong>
+                  <span>Valor copiado ao clicar no conta-gotas.</span>
+                </div>
+                <div class="segmented" id="format-options" role="group" aria-label="Formato padrão"></div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-text">
+                  <strong>Ampliação inicial</strong>
+                  <span>Zoom da lupa ao abrir o conta-gotas. Ajuste também com o scroll.</span>
+                </div>
+                <div class="range-control">
+                  <input type="range" id="zoom-input" min="4" max="24" step="1" value="12" aria-label="Ampliação inicial" />
+                  <span class="badge mono" id="zoom-value">12×</span>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-text">
+                  <strong>Copiar automaticamente</strong>
+                  <span>Copia o valor assim que você escolhe a cor.</span>
+                </div>
+                <button class="switch" role="switch" aria-checked="true" data-setting="autoCopy" aria-label="Copiar automaticamente"></button>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-text">
+                  <strong>Salvar na paleta automaticamente</strong>
+                  <span>Cada captura é adicionada à sua paleta. Cópias do inspetor não entram.</span>
+                </div>
+                <button class="switch" role="switch" aria-checked="true" data-setting="autoSave" aria-label="Salvar na paleta automaticamente"></button>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="shortcuts">
+            <div class="section-title">
+              <span class="label">03 · Atalhos</span>
+              <h2>Teclas rápidas</h2>
+              <p>Capture sem abrir o painel. Os atalhos podem ser trocados no Chrome.</p>
+            </div>
+            <div class="card shortcuts-card">
+              <div class="shortcut-row">
+                <span>Abrir o painel do Chroma</span>
+                <span class="keys"><kbd class="kbd">Alt</kbd><kbd class="kbd">Shift</kbd><kbd class="kbd">C</kbd></span>
+              </div>
+              <div class="shortcut-row">
+                <span>Capturar cor da página</span>
+                <span class="keys"><kbd class="kbd">Alt</kbd><kbd class="kbd">Shift</kbd><kbd class="kbd">P</kbd></span>
+              </div>
+              <div class="shortcut-row">
+                <span>Inspecionar elemento</span>
+                <span class="keys"><kbd class="kbd">Alt</kbd><kbd class="kbd">Shift</kbd><kbd class="kbd">I</kbd></span>
+              </div>
+              <div class="shortcut-row">
+                <span>Cancelar captura</span>
+                <span class="keys"><kbd class="kbd">Esc</kbd></span>
+              </div>
+              <div class="shortcut-row">
+                <span>Copiar formato específico</span>
+                <span class="keys"><kbd class="kbd">1</kbd><span class="muted">–</span><kbd class="kbd">5</kbd><span class="muted shortcut-hint">no conta-gotas</span></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="data">
+            <div class="section-title">
+              <span class="label">04 · Dados</span>
+              <h2>Sua paleta</h2>
+              <p>Tudo fica salvo localmente, no seu navegador. Nada é enviado para servidores.</p>
+            </div>
+            <div class="stat-grid">
+              <div class="card stat-card">
+                <span class="label">Paleta salva</span>
+                <strong class="stat-value mono" id="palette-count">0</strong>
+                <span class="stat-note">cores fixadas</span>
+              </div>
+              <div class="card stat-card">
+                <span class="label">Recentes</span>
+                <strong class="stat-value mono" id="recent-count">0</strong>
+                <span class="stat-note">últimas capturas</span>
+              </div>
+            </div>
+            <div class="card data-card">
+              <div class="data-row">
+                <div class="setting-text">
+                  <strong>Exportar paleta</strong>
+                  <span>Baixa um arquivo .css com variáveis <span class="mono">--chroma-*</span>.</span>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="btn-export">
+                  <svg class="ico ico-sm"><use href="#i-download" /></svg><span>Exportar .css</span>
+                </button>
+              </div>
+              <div class="data-row">
+                <div class="setting-text">
+                  <strong>Limpar paleta</strong>
+                  <span>Remove todas as cores salvas. Os recentes continuam.</span>
+                </div>
+                <button class="btn btn-danger btn-sm" id="btn-clear-palette">Limpar</button>
+              </div>
+              <div class="data-row">
+                <div class="setting-text">
+                  <strong>Limpar recentes</strong>
+                  <span>Remove o histórico de capturas recentes.</span>
+                </div>
+                <button class="btn btn-danger btn-sm" id="btn-clear-recent">Limpar</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="about">
+            <div class="section-title">
+              <span class="label">05 · Sobre</span>
+              <h2>Chroma</h2>
+              <p>Um color picker para Chrome com a calma de um painel de administração.</p>
+            </div>
+            <div class="card about-card">
+              <div class="about-head">
+                <span class="brand-mark" aria-hidden="true">
+                  <img src="../../icons/logo.svg" alt="" width="28" height="28" />
+                </span>
+                <div class="about-text">
+                  <strong>Chroma <span class="badge mono" id="about-version">1.1.0</span></strong>
+                  <span>Conta-gotas, inspetor de elementos, paleta, gradientes e análise de página.</span>
+                </div>
+              </div>
+              <div class="about-meta">
+                <span><span class="muted">Permissões:</span> activeTab, scripting, storage, contextMenus, clipboardWrite</span>
+                <span><span class="muted">Interface:</span> inspirada em shadcn/ui + Dokploy</span>
+                <span><span class="muted">Dados:</span> 100% locais, sem telemetria</span>
+              </div>
+            </div>
+          </section>
+
+          <footer class="main-foot">
+            <span>Chroma · color tools for the web</span>
+            <span class="mono">MV3 / 1.1.0</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast-stack" id="toasts" aria-live="polite"></div>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
