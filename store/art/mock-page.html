@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aurora Studio — página de demonstração</title>
+    <title>Aurora Studio — demo page</title>
     <style>
       * {
         box-sizing: border-box;
@@ -236,36 +236,36 @@
       <div class="nav">
         <span class="orb"></span>
         <strong>Aurora Studio</strong>
-        <div class="nav-links"><span>Trabalho</span><span>Sobre</span><span>Contato</span></div>
-        <span class="nav-pill">Começar</span>
+        <div class="nav-links"><span>Work</span><span>About</span><span>Contact</span></div>
+        <span class="nav-pill">Get started</span>
       </div>
 
       <div class="hero">
         <div class="hero-copy">
           <span class="eyebrow">Design system · 2026</span>
-          <h1>Cores que respiram.</h1>
-          <p>Uma identidade viva, construída com gradientes quentes e contraste calmo para produtos digitais.</p>
+          <h1>Colors that breathe.</h1>
+          <p>A living identity built with warm gradients and calm contrast for digital products.</p>
           <div class="hero-actions">
-            <span class="hero-btn">Ver projeto</span>
-            <span class="hero-note">4 telas · 12 componentes</span>
+            <span class="hero-btn">View project</span>
+            <span class="hero-note">4 screens · 12 components</span>
           </div>
         </div>
-        <div class="art"><span class="art-chip">Aurora — Paleta 2026</span></div>
+        <div class="art"><span class="art-chip">Aurora — 2026 Palette</span></div>
       </div>
 
       <div class="swatches">
-        <div class="swatches-head"><span>Paleta do projeto</span><span>4 cores</span></div>
+        <div class="swatches-head"><span>Project palette</span><span>4 colors</span></div>
         <div class="swatch-row">
-          <div class="swatch-card"><i style="background: linear-gradient(135deg, #f97316, #fb7185)"></i><strong>Brasa</strong><span>#F97316</span></div>
-          <div class="swatch-card"><i style="background: linear-gradient(135deg, #8b5cf6, #6366f1)"></i><strong>Violeta</strong><span>#8B5CF6</span></div>
-          <div class="swatch-card"><i style="background: linear-gradient(135deg, #22d3ee, #3b82f6)"></i><strong>Ciano</strong><span>#22D3EE</span></div>
-          <div class="swatch-card"><i style="background: linear-gradient(135deg, #4ade80, #a3e635)"></i><strong>Menta</strong><span>#4ADE80</span></div>
+          <div class="swatch-card"><i style="background: linear-gradient(135deg, #f97316, #fb7185)"></i><strong>Ember</strong><span>#F97316</span></div>
+          <div class="swatch-card"><i style="background: linear-gradient(135deg, #8b5cf6, #6366f1)"></i><strong>Violet</strong><span>#8B5CF6</span></div>
+          <div class="swatch-card"><i style="background: linear-gradient(135deg, #22d3ee, #3b82f6)"></i><strong>Cyan</strong><span>#22D3EE</span></div>
+          <div class="swatch-card"><i style="background: linear-gradient(135deg, #4ade80, #a3e635)"></i><strong>Mint</strong><span>#4ADE80</span></div>
         </div>
       </div>
     </div>
 
     <script>
-      /* Mock mínimo das APIs do Chrome + overlay real do Chroma (para gerar o print). */
+      /* Minimal Chrome API mock + the real Chroma overlay (used to render the screenshot). */
       (() => {
         const W = 660;
         const H = 600;
@@ -287,7 +287,7 @@
         ctx.fillStyle = '#0d0d11';
         ctx.fillRect(0, 0, W, H);
 
-        // Hero art (mesmas coordenadas do CSS).
+        // Hero art (same coordinates as the CSS).
         const grad = ctx.createLinearGradient(350, 76, 636, 350);
         grad.addColorStop(0, '#f97316');
         grad.addColorStop(0.36, '#f43f5e');
@@ -297,7 +297,7 @@
         roundRect(350, 76, 286, 274, 16);
         ctx.fill();
 
-        // Cartões de cor.
+        // Color cards.
         const colors = [
           ['#f97316', '#fb7185'],
           ['#8b5cf6', '#6366f1'],
@@ -319,7 +319,24 @@
 
         const shot = canvas.toDataURL('image/png');
         const listeners = [];
+        const lang = new URLSearchParams(location.search).get('lang') === 'pt' ? 'pt_BR' : 'en';
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', `../../_locales/${lang}/messages.json`, false);
+        xhr.send();
+        const MESSAGES = JSON.parse(xhr.responseText);
         window.chrome = {
+          i18n: {
+            getMessage(key, subs) {
+              const entry = MESSAGES[key];
+              if (!entry) return '';
+              const values = subs === undefined ? [] : [].concat(subs);
+              let out = entry.message;
+              for (const [name, def] of Object.entries(entry.placeholders || {})) {
+                out = out.replace(new RegExp(`\\$${name}\\$`, 'gi'), def.content.replace(/\$(\d)/g, (_, n) => values[n - 1] ?? ''));
+              }
+              return out;
+            },
+          },
           runtime: {
             id: 'harness',
             lastError: null,

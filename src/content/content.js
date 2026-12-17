@@ -12,6 +12,15 @@
   let active = null;
   let toastTimer = 0;
 
+  /** Localized string from _locales (falls back to the key). */
+  const msg = (key, subs) => {
+    try {
+      return chrome.i18n.getMessage(key, subs) || key;
+    } catch {
+      return key;
+    }
+  };
+
   /* ------------------------------- color utils ------------------------------ */
 
   const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
@@ -321,7 +330,7 @@
     host.style.cssText = 'position:fixed!important;left:50%!important;bottom:26px!important;transform:translateX(-50%)!important;z-index:2147483647!important;pointer-events:none!important;';
     const root = host.attachShadow({ mode: 'open' });
     const content = withPrefix
-      ? `<span>Copiado</span><span class="value">${message}</span>`
+      ? `<span>${msg('ovCopied')}</span><span class="value">${message}</span>`
       : `<span>${message}</span>`;
     const toastCss = `
       :host { all: initial; }
@@ -398,14 +407,14 @@
     await loadSettings();
     const shot = await captureVisibleTab();
     if (!shot.ok) {
-      showToast('— esta página não permite captura', null, false);
+      showToast(msg('ovCantCapture'), null, false);
       return;
     }
     let img;
     try {
       img = await loadImage(shot.dataUrl);
     } catch {
-      showToast('— falha ao ler a captura', null, false);
+      showToast(msg('ovReadFailed'), null, false);
       return;
     }
 
@@ -467,7 +476,7 @@
         <div class="mag card" id="mag">
           <div class="head mag-head">
             <span class="live-dot"></span>
-            <span class="head-title">Conta-gotas</span>
+            <span class="head-title">${msg('ovEyedropper')}</span>
             <span class="spacer"></span>
             <kbd>Esc</kbd>
           </div>
@@ -477,7 +486,7 @@
             <span class="zoom-pill" id="zoom">${pickerState.zoom}×</span>
           </div>
           <div class="fmt-list" id="fmt-list"></div>
-          <div class="mag-hint"><span><b>Clique</b> copia · <b>scroll</b> zoom</span><span class="mono">1–5</span></div>
+          <div class="mag-hint"><span>${msg('ovMagHint')}</span><span class="mono">1–5</span></div>
         </div>
       </div>`;
     styleShadow(root, pickerCss);
@@ -736,24 +745,24 @@
 
     const gradient = cs.backgroundImage;
     if (gradient && gradient !== 'none' && gradient.includes('gradient(')) {
-      rows.push({ kind: 'gradient', label: 'Gradiente', copy: gradient, gradient });
+      rows.push({ kind: 'gradient', label: msg('gradient'), copy: gradient, gradient });
     }
 
     const bg = parseAnyColor(cs.backgroundColor);
     if (bg && bg.a > 0.04) {
-      rows.push({ kind: 'bg', label: 'Fundo', hex: rgbToHex(bg), css: cs.backgroundColor, copy: rgbToHex(bg, true).toUpperCase() });
+      rows.push({ kind: 'bg', label: msg('background'), hex: rgbToHex(bg), css: cs.backgroundColor, copy: rgbToHex(bg, true).toUpperCase() });
     }
 
     const fg = parseAnyColor(cs.color);
     if (fg && fg.a > 0.04) {
-      rows.push({ kind: 'text', label: 'Texto', hex: rgbToHex(fg), css: cs.color, copy: rgbToHex(fg, true).toUpperCase() });
+      rows.push({ kind: 'text', label: msg('text'), hex: rgbToHex(fg), css: cs.color, copy: rgbToHex(fg, true).toUpperCase() });
     }
 
     const hasBorder = ['Top', 'Right', 'Bottom', 'Left'].some((side) => parseFloat(cs[`border${side}Width`]) > 0);
     if (hasBorder) {
       const bc = parseAnyColor(cs.borderTopColor);
       if (bc && bc.a > 0.04) {
-        rows.push({ kind: 'border', label: 'Borda', hex: rgbToHex(bc), css: cs.borderTopColor, copy: rgbToHex(bc, true).toUpperCase() });
+        rows.push({ kind: 'border', label: msg('border'), hex: rgbToHex(bc), css: cs.borderTopColor, copy: rgbToHex(bc, true).toUpperCase() });
       }
     }
 
@@ -825,7 +834,7 @@
               <kbd>Esc</kbd>
             </div>
             <div class="insp-rows" id="insp-rows"></div>
-            <div class="insp-hint">Clique no elemento copia a cor de fundo</div>
+            <div class="insp-hint">${msg('ovInspectHint')}</div>
           </div>
         </div>
       </div>`;
@@ -887,7 +896,7 @@
           svg.style.color = '';
         }, 900);
       }
-      showToast(row.hex ? row.hex.toUpperCase() : 'CSS do gradiente', row.hex || null);
+      showToast(row.hex ? row.hex.toUpperCase() : msg('ovGradientCss'), row.hex || null);
     }
 
     function renderRows(el) {
@@ -896,7 +905,7 @@
       if (!currentRows.length) {
         const empty = document.createElement('div');
         empty.className = 'insp-empty';
-        empty.textContent = 'Nenhuma cor visível neste elemento';
+        empty.textContent = msg('ovNoColors');
         rowsEl.append(empty);
         return;
       }
@@ -960,7 +969,7 @@
         report({ hex: row.hex, value: row.copy, format: 'hex', source: 'inspector' });
         showToast(row.hex.toUpperCase(), row.hex);
       } else {
-        showToast('— elemento sem cor de fundo', null);
+        showToast(msg('ovNoBackground'), null);
       }
       closeActive();
     }
@@ -1087,11 +1096,11 @@
           sendResponse({ ok: true });
           return undefined;
         case 'CHROMA_PICK':
-          startPicker(message.options || {}).catch(() => showToast('— não foi possível abrir o conta-gotas', null, false));
+          startPicker(message.options || {}).catch(() => showToast(msg('ovCantOpenPicker'), null, false));
           sendResponse({ ok: true });
           return undefined;
         case 'CHROMA_INSPECT':
-          startInspector().catch(() => showToast('— não foi possível abrir o inspetor', null, false));
+          startInspector().catch(() => showToast(msg('ovCantOpenInspector'), null, false));
           sendResponse({ ok: true });
           return undefined;
         case 'CHROMA_ANALYZE':

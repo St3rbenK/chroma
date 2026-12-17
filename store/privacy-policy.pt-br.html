@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chroma — Política de Privacidade</title>
+    <meta name="description" content="Política de privacidade da extensão Chroma para Chrome: tudo funciona localmente, sem coleta e sem envio de dados." />
+    <link rel="canonical" href="https://st3rbenk.github.io/chroma/store/privacy-policy.pt-br.html" />
+    <link rel="alternate" hreflang="en" href="https://st3rbenk.github.io/chroma/store/privacy-policy.html" />
+    <link rel="alternate" hreflang="pt-BR" href="https://st3rbenk.github.io/chroma/store/privacy-policy.pt-br.html" />
+    <link rel="alternate" hreflang="x-default" href="https://st3rbenk.github.io/chroma/store/privacy-policy.html" />
+    <link rel="icon" type="image/svg+xml" href="../icons/logo.svg" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #09090b;
+        --surface: #111113;
+        --surface-2: #18181b;
+        --border: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --fg: #fafafa;
+        --muted: #a1a1aa;
+        --subtle: #71717a;
+        --accent: #a78bfa;
+        --success: #4ade80;
+        --radius: 12px;
+        --max: 760px;
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(900px 480px at 82% -10%, rgba(167, 139, 250, 0.14), transparent 70%),
+          radial-gradient(700px 380px at 6% 8%, rgba(34, 211, 238, 0.07), transparent 70%),
+          var(--bg);
+        color: var(--fg);
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(167, 139, 250, 0.35);
+      }
+
+      a:hover {
+        color: #c4b5fd;
+        border-bottom-color: currentColor;
+      }
+
+      .wrap {
+        width: min(100% - 40px, var(--max));
+        margin: 0 auto;
+        padding: 48px 0 64px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 38px;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        flex: none;
+        border-radius: 10px;
+        background: linear-gradient(180deg, #1b1b22, #0b0b0d);
+        border: 1px solid var(--border-strong);
+      }
+
+      .brand-mark svg {
+        width: 26px;
+        height: 26px;
+        display: block;
+      }
+
+      .brand-name {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-sub {
+        color: var(--subtle);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow {
+        color: var(--accent);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin: 0 0 10px;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(30px, 5vw, 42px);
+        font-weight: 650;
+        letter-spacing: -0.035em;
+        line-height: 1.1;
+      }
+
+      .lede {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 16px;
+        max-width: 620px;
+      }
+
+      .updated {
+        margin: 0 0 30px;
+        color: var(--subtle);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+      }
+
+      .callout {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin: 0 0 34px;
+        padding: 16px 18px;
+        border: 1px solid rgba(74, 222, 128, 0.28);
+        border-radius: var(--radius);
+        background: rgba(74, 222, 128, 0.07);
+      }
+
+      .callout svg {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        margin-top: 2px;
+        color: var(--success);
+      }
+
+      .callout strong {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+
+      .callout span {
+        display: block;
+        color: var(--muted);
+        font-size: 13.5px;
+        line-height: 1.6;
+      }
+
+      nav.toc {
+        margin: 0 0 40px;
+        padding: 16px 18px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+
+      nav.toc strong {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      nav.toc ol {
+        margin: 0;
+        padding-left: 20px;
+        columns: 2;
+        column-gap: 28px;
+      }
+
+      nav.toc li {
+        margin: 2px 0;
+        break-inside: avoid;
+      }
+
+      nav.toc a {
+        border-bottom: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      nav.toc a:hover {
+        color: var(--fg);
+      }
+
+      section {
+        padding-top: 28px;
+        margin-top: 28px;
+        border-top: 1px solid var(--border);
+        scroll-margin-top: 16px;
+      }
+
+      section:first-of-type {
+        border-top: 0;
+        padding-top: 0;
+        margin-top: 0;
+      }
+
+      h2 {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin: 0 0 10px;
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.3;
+      }
+
+      h2 .num {
+        flex: none;
+        color: var(--accent);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+      }
+
+      p {
+        margin: 0 0 12px;
+        color: #d4d4d8;
+      }
+
+      ul {
+        margin: 0 0 14px;
+        padding-left: 22px;
+        color: #d4d4d8;
+      }
+
+      li {
+        margin: 5px 0;
+      }
+
+      li::marker {
+        color: var(--subtle);
+      }
+
+      code {
+        padding: 1px 5px;
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        background: var(--surface-2);
+        color: var(--muted);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 0.86em;
+      }
+
+      .table-scroll {
+        overflow-x: auto;
+        margin: 14px 0 16px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+        min-width: 520px;
+      }
+
+      th,
+      td {
+        padding: 11px 14px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--border);
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      th {
+        color: var(--muted);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      td:first-child {
+        white-space: nowrap;
+        color: var(--fg);
+        font-weight: 500;
+      }
+
+      td code {
+        white-space: nowrap;
+      }
+
+      .card {
+        margin: 14px 0 16px;
+        padding: 16px 18px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+
+      .card p:last-child,
+      .card ul:last-child {
+        margin-bottom: 0;
+      }
+
+      .contact {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 4px;
+        padding: 9px 13px;
+        border: 1px solid var(--border-strong);
+        border-radius: 9px;
+        background: var(--surface-2);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        border-bottom-width: 1px;
+      }
+
+      .contact:hover {
+        border-color: var(--accent);
+        color: var(--fg);
+      }
+
+      footer {
+        margin-top: 48px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--subtle);
+        font-size: 12px;
+      }
+
+      footer span:last-child {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 560px) {
+        .wrap {
+          padding-top: 32px;
+        }
+
+        nav.toc ol {
+          columns: 1;
+        }
+
+        .contact {
+          word-break: break-all;
+        }
+      }
+
+      @media print {
+        body {
+          background: #fff;
+          color: #000;
+        }
+
+        .wrap {
+          padding: 0;
+        }
+
+        nav.toc {
+          display: none;
+        }
+
+        p,
+        ul,
+        .lede,
+        td {
+          color: #222;
+        }
+      }
+      .lang-switch {
+        float: right;
+        padding: 3px 9px;
+        border: 1px solid var(--border-strong);
+        border-radius: 6px;
+        color: var(--fg);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 11.5px;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="lang-switch" href="privacy-policy.html" hreflang="en" lang="en">EN</a>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32">
+              <defs>
+                <linearGradient id="bulb" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fbbf24" />
+                  <stop offset="35%" stop-color="#4ade80" />
+                  <stop offset="68%" stop-color="#22d3ee" />
+                  <stop offset="100%" stop-color="#f472b6" />
+                </linearGradient>
+              </defs>
+              <g transform="rotate(-45 16 16)">
+                <circle cx="16" cy="11.2" r="4.6" fill="url(#bulb)" />
+                <rect x="13.6" y="15.6" width="4.8" height="2.6" rx="1" fill="#f4f4f5" />
+                <path d="M14.2 18h3.6l-1.1 4.6L16 25l-.8-2.4z" fill="#e4e4e7" />
+              </g>
+            </svg>
+          </span>
+          <span>
+            <span class="brand-name">Chroma</span><br />
+            <span class="brand-sub">Extensão para Chrome</span>
+          </span>
+        </div>
+
+        <p class="eyebrow">Política de Privacidade</p>
+        <h1>Suas cores ficam no seu navegador.</h1>
+        <p class="lede">
+          Esta política explica como a extensão Chroma lida com informações ao capturar cores, montar paletas, gerar
+          gradientes e analisar páginas.
+        </p>
+        <p class="updated">Última atualização: 16 de dezembro de 2026</p>
+
+        <div class="callout" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <span>
+            <strong>Resumo em uma frase</strong>
+            <span>
+              O Chroma não coleta, não transmite e não vende dados pessoais. Tudo o que você captura ou configura fica
+              armazenado localmente no seu próprio navegador.
+            </span>
+          </span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="Índice">
+        <strong>Nesta página</strong>
+        <ol>
+          <li><a href="#controlador">Controlador e contato</a></li>
+          <li><a href="#dados">Dados coletados</a></li>
+          <li><a href="#armazenamento">Armazenamento local</a></li>
+          <li><a href="#permissoes">Permissões</a></li>
+          <li><a href="#captura">Captura de tela e clipboard</a></li>
+          <li><a href="#compartilhamento">Compartilhamento</a></li>
+          <li><a href="#terceiros">Terceiros</a></li>
+          <li><a href="#direitos">Seus direitos e exclusão</a></li>
+          <li><a href="#criancas">Crianças</a></li>
+          <li><a href="#alteracoes">Alterações</a></li>
+        </ol>
+      </nav>
+
+      <main>
+        <section id="controlador">
+          <h2><span class="num">01</span> Controlador e contato</h2>
+          <p>
+            A extensão Chroma é distribuída na Chrome Web Store por <strong>Thiago Xavier</strong>
+            (“nós”, “desenvolvedor”). Para dúvidas, solicitações ou exercício de direitos relacionados a esta política,
+            entre em contato:
+          </p>
+          <a class="contact" href="mailto:thiago@thothfy.com.br">thiago@thothfy.com.br</a>
+        </section>
+
+        <section id="dados">
+          <h2><span class="num">02</span> Dados coletados</h2>
+          <p><strong>Não coletamos dados pessoais.</strong> A extensão não possui servidor próprio, não faz requisições de rede e não envia nenhuma informação para nós nem para terceiros.</p>
+          <ul>
+            <li>Não há analytics, telemetria, métricas de uso, rastreamento, cookies ou identificadores de publicidade.</li>
+            <li>Não lemos o conteúdo das páginas que você visita, exceto no momento em que você aciona explicitamente uma captura, inspeção ou análise — e sempre localmente.</li>
+            <li>Não solicitamos login, conta, nome, e-mail, endereço ou dados de pagamento.</li>
+            <li>Não vendemos, alugamos nem compartilhamos dados com terceiros.</li>
+          </ul>
+        </section>
+
+        <section id="armazenamento">
+          <h2><span class="num">03</span> Armazenamento local</h2>
+          <p>
+            O Chroma usa a API <code>chrome.storage.local</code> para guardar suas preferências e o seu histórico de
+            cores no computador onde a extensão está instalada. Esses dados não saem do seu navegador e não sincronizam
+            automaticamente entre dispositivos. São armazenados:
+          </p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Chave local</th>
+                  <th>Conteúdo</th>
+                  <th>Finalidade</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>chroma:settings</code></td>
+                  <td>Tema, formato padrão, zoom, cópia/salvamento automáticos e ação do ícone</td>
+                  <td>Manter suas preferências entre usos</td>
+                </tr>
+                <tr>
+                  <td><code>chroma:colors</code></td>
+                  <td>Até 64 códigos de cor salvos manualmente na paleta</td>
+                  <td>Exibir e exportar sua paleta</td>
+                </tr>
+                <tr>
+                  <td><code>chroma:recent</code></td>
+                  <td>Até 12 códigos das últimas cores capturadas</td>
+                  <td>Mostrar as capturas recentes</td>
+                </tr>
+                <tr>
+                  <td><code>chroma:last</code></td>
+                  <td>Último valor de cor selecionado</td>
+                  <td>Exibir a cor atual na interface</td>
+                </tr>
+                <tr>
+                  <td><code>chroma:gradient</code></td>
+                  <td>Duas cores, ângulo e tipo do gradiente em edição</td>
+                  <td>Restaurar o gradiente ao reabrir o painel</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Você pode apagar esses dados a qualquer momento nas configurações da extensão (<strong>Exportar</strong>,
+            <strong>Limpar paleta</strong> e <strong>Limpar recentes</strong>) ou removendo todas as extensões do
+            Chrome. Desinstalar o Chroma elimina os dados locais associados a ele.
+          </p>
+        </section>
+
+        <section id="permissoes">
+          <h2><span class="num">04</span> Permissões e por que são necessárias</h2>
+          <p>O Chroma declara apenas as permissões necessárias para funcionar, e todas são usadas localmente:</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Permissão</th>
+                  <th>Quando é usada</th>
+                  <th>O que acontece com os dados</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>activeTab</code></td>
+                  <td>Somente quando você clica no ícone, usa um atalho, um item do menu de contexto ou um botão do painel</td>
+                  <td>Dá acesso temporário à aba ativa para capturar ou analisar cores; nada é enviado para fora</td>
+                </tr>
+                <tr>
+                  <td><code>scripting</code></td>
+                  <td>Ao iniciar o conta-gotas, o inspetor ou a análise da página</td>
+                  <td>Injeta o overlay e os leitores de estilos na aba ativa; executa apenas no seu navegador</td>
+                </tr>
+                <tr>
+                  <td><code>storage</code></td>
+                  <td>Ao abrir a extensão ou alterar configurações e cores</td>
+                  <td>Guarda preferências e paleta localmente via <code>chrome.storage.local</code></td>
+                </tr>
+                <tr>
+                  <td><code>contextMenus</code></td>
+                  <td>Na instalação e atualização</td>
+                  <td>Adiciona os itens “Capturar cor com Chroma”, “Inspecionar cores do elemento” e “Abrir painel do Chroma” ao menu de contexto</td>
+                </tr>
+                <tr>
+                  <td><code>clipboardWrite</code></td>
+                  <td>Ao copiar uma cor, paleta CSS ou gradiente</td>
+                  <td>Grava apenas o texto que você pediu para copiar na área de transferência</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            A extensão <strong>não</strong> solicita acesso permanente a todos os sites, não usa
+            <code>&lt;all_urls&gt;</code>, não acessa histórico, abas em segundo plano, favoritos, senhas ou dados de
+            formulários.
+          </p>
+        </section>
+
+        <section id="captura">
+          <h2><span class="num">05</span> Captura de tela, análise de página e clipboard</h2>
+          <p>
+            <strong>Conta-gotas.</strong> Para mostrar a lupa com a cor sob o cursor, o Chroma usa
+            <code>chrome.tabs.captureVisibleTab</code> somente enquanto o conta-gotas está aberto. A imagem da área
+            visível é processada em memória, no seu computador, e descartada ao finalizar a captura. Apenas o código da
+            cor escolhida é guardado no armazenamento local, conforme suas configurações.
+          </p>
+          <p>
+            <strong>Inspetor e análise de página.</strong> O Chroma lê estilos computados (cores de fundo, texto, borda e
+            gradientes) dos elementos da aba ativa para exibir as informações e o ranking de cores. Essa leitura ocorre
+            inteiramente no navegador e nenhum trecho da página é transmitido.
+          </p>
+          <p>
+            <strong>Área de transferência.</strong> O acesso à área de transferência serve apenas para copiar o valor de
+            cor ou o CSS que você solicitou. O Chroma não lê nem monitora o conteúdo da sua área de transferência.
+          </p>
+        </section>
+
+        <section id="compartilhamento">
+          <h2><span class="num">06</span> Compartilhamento e transferência</h2>
+          <p>
+            Como não coletamos dados, não há compartilhamento, venda, aluguel ou transferência de informações pessoais
+            para terceiros, nem para fins comerciais ou publicitários. A extensão não realiza transferências
+            internacionais de dados.
+          </p>
+        </section>
+
+        <section id="terceiros">
+          <h2><span class="num">07</span> Serviços de terceiros</h2>
+          <p>
+            O Chroma não integra SDKs de terceiros, serviços de análise, redes de anúncios ou rastreadores. A
+            distribuição pela Chrome Web Store e o funcionamento do próprio Chrome são regidos pelas políticas do
+            Google, alheias a esta extensão.
+          </p>
+          <p>
+            O código da extensão é carregado exclusivamente dos arquivos empacotados; não há código remoto, avaliação
+            dinâmica de scripts externos ou atualizações fora da Chrome Web Store.
+          </p>
+        </section>
+
+        <section id="direitos">
+          <h2><span class="num">08</span> Seus direitos e exclusão de dados</h2>
+          <p>
+            Como o desenvolvedor não recebe nem armazena dados pessoais, não há base remota a consultar ou excluir. Ainda
+            assim, você mantém controle total sobre as informações locais:
+          </p>
+          <ul>
+            <li><strong>Acessar e corrigir:</strong> abra o painel ou as configurações do Chroma para ver e alterar preferências, paleta e recentes.</li>
+            <li><strong>Excluir cores:</strong> remova cores individualmente, limpe a paleta ou limpe os recentes nas configurações.</li>
+            <li><strong>Excluir tudo:</strong> desinstale a extensão em <code>chrome://extensions</code>; o Chrome remove o armazenamento local associado.</li>
+            <li><strong>Dúvidas ou solicitações (LGPD, GDPR ou outras leis):</strong> fale com o controlador pelo e-mail indicado no item 01.</li>
+          </ul>
+        </section>
+
+        <section id="criancas">
+          <h2><span class="num">09</span> Crianças</h2>
+          <p>
+            O Chroma é uma ferramenta para criação e desenvolvimento e não se destina especificamente a crianças.
+            Não coletamos conscientemente dados de crianças ou de qualquer outra pessoa.
+          </p>
+        </section>
+
+        <section id="alteracoes">
+          <h2><span class="num">10</span> Alterações nesta política</h2>
+          <p>
+            Se esta política mudar, a data de “Última atualização” no topo será revisada e a nova versão será publicada
+            neste mesmo endereço. Mudanças materiais no tratamento de dados serão refletidas também na ficha da extensão
+            na Chrome Web Store.
+          </p>
+          <p>
+            Em caso de dúvida sobre a privacidade do Chroma, entre em contato pelo e-mail do item 01 antes de continuar
+            usando a extensão.
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        <span>Chroma — Color Picker &amp; Eyedropper · Política de Privacidade</span>
+        <span>v1.1.0 · dez/2026</span>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
-# Empacota a extensão Chroma em dist/chroma-<versão>.zip
-# Inclui apenas o necessário para a Chrome Web Store: manifest.json, icons/ e src/.
+# Packages the Chroma extension into dist/chroma-<version>.zip
+# Includes only what the Chrome Web Store needs: manifest.json, _locales/, icons/ and src/.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 if [[ ! -f manifest.json ]]; then
-  echo "manifest.json não encontrado em $ROOT" >&2
+  echo "manifest.json not found in $ROOT" >&2
   exit 1
 fi
 
 VERSION="$(python3 -c 'import json; print(json.load(open("manifest.json"))["version"])')"
 if [[ -z "$VERSION" ]]; then
-  echo "Não foi possível ler a versão do manifest.json" >&2
+  echo "Could not read the version from manifest.json" >&2
   exit 1
 fi
 
 python3 -c 'import json; json.load(open("manifest.json"))' || {
-  echo "manifest.json inválido" >&2
+  echo "invalid manifest.json" >&2
   exit 1
 }
 
@@ -26,8 +26,8 @@ mkdir -p dist
 OUT="dist/chroma-${VERSION}.zip"
 rm -f "$OUT"
 
-zip -r -q "$OUT" manifest.json icons src -x "*.DS_Store" -x "__MACOSX/*"
+zip -r -q "$OUT" manifest.json _locales icons src -x "*.DS_Store" -x "__MACOSX/*"
 
-echo "Pacote gerado: $OUT"
-echo "Conteúdo:"
+echo "Package created: $OUT"
+echo "Contents:"
 unzip -l "$OUT"

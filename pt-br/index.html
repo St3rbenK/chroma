@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chroma — Conta-gotas e Color Picker para Chrome</title>
+    <meta
+      name="description"
+      content="Color picker gratuito para Chrome: conta-gotas com lupa, paleta, gradientes CSS e análise de cores do site. HEX, RGB, HSL, OKLCH e CMYK. 100% local."
+    />
+    <meta
+      name="keywords"
+      content="conta-gotas chrome, color picker chrome, extensão color picker, pegar cor de site, eyedropper, inspetor de cores, paleta de cores, gerador de gradiente css, hex, rgb, hsl, oklch, cmyk, contraste wcag"
+    />
+    <meta name="author" content="Thiago Xavier" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="canonical" href="https://st3rbenk.github.io/chroma/pt-br/" />
+    <link rel="alternate" hreflang="en" href="https://st3rbenk.github.io/chroma/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://st3rbenk.github.io/chroma/pt-br/" />
+    <link rel="alternate" hreflang="x-default" href="https://st3rbenk.github.io/chroma/" />
+    <link rel="icon" type="image/svg+xml" href="../icons/logo.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../icons/icon32.png" />
+    <link rel="apple-touch-icon" href="../icons/icon128.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Chroma" />
+    <meta property="og:title" content="Chroma — Conta-gotas e Color Picker para Chrome" />
+    <meta
+      property="og:description"
+      content="Capture qualquer cor direto da página. Lupa com zoom, paleta, gradientes e análise de cores. HEX, RGB, HSL, OKLCH e CMYK. 100% local."
+    />
+    <meta property="og:url" content="https://st3rbenk.github.io/chroma/pt-br/" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:image" content="https://st3rbenk.github.io/chroma/store/assets/og-image-1200x630.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Chroma — Capture qualquer cor direto da página" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chroma — Conta-gotas e Color Picker para Chrome" />
+    <meta
+      name="twitter:description"
+      content="Conta-gotas com lupa, paleta, gradientes CSS e análise de cores do site. 100% local, sem coleta de dados."
+    />
+    <meta name="twitter:image" content="https://st3rbenk.github.io/chroma/store/assets/og-image-1200x630.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://st3rbenk.github.io/chroma/#app",
+            "name": "Chroma — Color Picker & Eyedropper",
+            "alternateName": "Chroma",
+            "description": "Extensão para Chrome com conta-gotas com lupa, inspetor de cores, paleta, gerador de gradientes CSS e análise de cores da página. Copia em HEX, RGB, HSL, OKLCH e CMYK.",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "Browser Extension",
+            "operatingSystem": "Chrome 111+, Windows, macOS, Linux, ChromeOS",
+            "softwareVersion": "1.1.0",
+            "inLanguage": "pt-BR",
+            "url": "https://st3rbenk.github.io/chroma/pt-br/",
+            "downloadUrl": "https://github.com/St3rbenK/chroma",
+            "image": "https://st3rbenk.github.io/chroma/icons/icon128.png",
+            "screenshot": [
+              "https://st3rbenk.github.io/chroma/store/assets/screenshots/pt-BR/01-conta-gotas-1280x800.png",
+              "https://st3rbenk.github.io/chroma/store/assets/screenshots/pt-BR/02-painel-1280x800.png",
+              "https://st3rbenk.github.io/chroma/store/assets/screenshots/pt-BR/03-paleta-gradientes-1280x800.png"
+            ],
+            "featureList": [
+              "Conta-gotas com lupa e zoom",
+              "Formatos HEX, RGB, HSL, OKLCH e CMYK",
+              "Inspetor de cores de elementos",
+              "Paleta com exportação CSS",
+              "Gerador de gradientes lineares e radiais",
+              "Análise das cores mais usadas da página",
+              "Contraste WCAG"
+            ],
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+            "author": { "@id": "https://st3rbenk.github.io/chroma/#author" },
+            "isAccessibleForFree": true
+          },
+          {
+            "@type": "Person",
+            "@id": "https://st3rbenk.github.io/chroma/#author",
+            "name": "Thiago Xavier",
+            "email": "thiago@thothfy.com.br",
+            "url": "https://github.com/St3rbenK"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Como pegar a cor de um site no Chrome?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Instale o Chroma e clique no ícone da extensão. O conta-gotas abre na página com uma lupa; clique no pixel desejado e a cor é copiada em HEX, RGB, HSL, OKLCH ou CMYK."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "O Chroma é gratuito?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Sim. O Chroma é gratuito e o código-fonte está aberto no GitHub." }
+              },
+              {
+                "@type": "Question",
+                "name": "O Chroma coleta meus dados?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Não. Tudo funciona localmente no navegador. A extensão não faz requisições de rede, não tem analytics e salva paleta e configurações apenas no chrome.storage.local."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Quais formatos de cor o Chroma suporta?",
+                "acceptedAnswer": { "@type": "Answer", "text": "HEX, RGB, HSL, OKLCH e CMYK, além de exportação da paleta em CSS e cópia de gradientes CSS." }
+              },
+              {
+                "@type": "Question",
+                "name": "O Chroma funciona no Edge, Brave e Opera?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "O Chroma é feito para o Chrome (versão 111 ou superior) e deve funcionar em navegadores baseados em Chromium que aceitam extensões Manifest V3."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #09090b;
+        --surface: #111113;
+        --border: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --fg: #fafafa;
+        --muted: #a1a1aa;
+        --subtle: #71717a;
+        --accent: #a78bfa;
+        --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 520px at 85% -12%, rgba(139, 92, 246, 0.2), transparent 70%),
+          radial-gradient(700px 420px at 4% 4%, rgba(34, 211, 238, 0.07), transparent 70%),
+          var(--bg);
+        color: var(--fg);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .wrap {
+        width: min(1120px, 100% - 40px);
+        margin: 0 auto;
+      }
+
+      header.nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 68px;
+      }
+
+      header.nav img {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        box-shadow: 0 0 0 1px var(--border-strong);
+      }
+
+      header.nav strong {
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      header.nav nav {
+        display: flex;
+        gap: 22px;
+        margin-left: auto;
+        font-size: 13.5px;
+      }
+
+      header.nav nav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      header.nav nav a:hover {
+        color: var(--fg);
+      }
+
+      header.nav nav a.lang {
+        padding: 2px 8px;
+        border: 1px solid var(--border-strong);
+        border-radius: 6px;
+        color: var(--fg);
+        font-family: var(--mono);
+        font-size: 11.5px;
+      }
+
+      .hero {
+        padding: 72px 0 40px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 11.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 880px;
+        margin: 16px auto 18px;
+        font-size: clamp(38px, 6.4vw, 68px);
+        font-weight: 680;
+        letter-spacing: -0.05em;
+        line-height: 1.02;
+      }
+
+      .grad {
+        background: linear-gradient(100deg, #c4b5fd 0%, #67e8f9 52%, #fbbf24 108%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .lead {
+        max-width: 640px;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 30px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 42px;
+        padding: 0 18px;
+        border: 1px solid var(--border-strong);
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.04);
+        font-size: 14px;
+        font-weight: 550;
+        text-decoration: none;
+      }
+
+      .btn.primary {
+        border-color: transparent;
+        background: var(--fg);
+        color: #09090b;
+      }
+
+      .btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .note {
+        margin-top: 14px;
+        color: var(--subtle);
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .shot {
+        margin: 44px auto 0;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 0 0 1px var(--border-strong), 0 60px 120px -40px rgba(0, 0, 0, 0.9);
+      }
+
+      .shot img,
+      .gallery img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      section {
+        padding: 72px 0 0;
+      }
+
+      h2 {
+        margin: 10px 0 12px;
+        font-size: clamp(28px, 4vw, 40px);
+        font-weight: 660;
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+      }
+
+      .section-lead {
+        max-width: 620px;
+        margin: 0 0 30px;
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .card {
+        padding: 22px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+      }
+
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .card .dot {
+        display: block;
+        width: 10px;
+        height: 10px;
+        margin-bottom: 14px;
+        border-radius: 3px;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .gallery figure {
+        margin: 0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 0 0 1px var(--border);
+      }
+
+      .gallery figcaption {
+        padding: 12px 14px;
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .gallery figcaption strong {
+        color: var(--fg);
+        font-weight: 600;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+
+      th,
+      td {
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        color: var(--subtle);
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      td:first-child {
+        white-space: nowrap;
+      }
+
+      kbd,
+      code {
+        padding: 2px 6px;
+        border: 1px solid var(--border-strong);
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.05);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      .table-box {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+
+      .table-box tr:last-child td {
+        border-bottom: 0;
+      }
+
+      ol.steps {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+      }
+
+      ol.steps li {
+        margin-bottom: 8px;
+      }
+
+      ol.steps strong {
+        color: var(--fg);
+      }
+
+      details {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+        margin-bottom: 10px;
+      }
+
+      summary {
+        cursor: pointer;
+        padding: 16px 18px;
+        font-weight: 560;
+        list-style: none;
+      }
+
+      summary::-webkit-details-marker {
+        display: none;
+      }
+
+      summary::after {
+        content: "+";
+        float: right;
+        color: var(--subtle);
+      }
+
+      details[open] summary::after {
+        content: "–";
+      }
+
+      details p {
+        margin: 0;
+        padding: 0 18px 16px;
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+
+      .privacy {
+        display: flex;
+        gap: 18px;
+        align-items: flex-start;
+        padding: 26px;
+        border: 1px solid rgba(74, 222, 128, 0.25);
+        border-radius: 14px;
+        background: rgba(74, 222, 128, 0.05);
+      }
+
+      .privacy svg {
+        flex: none;
+        width: 24px;
+        height: 24px;
+        color: #4ade80;
+      }
+
+      .privacy p {
+        margin: 4px 0 0;
+        color: var(--muted);
+      }
+
+      footer {
+        margin-top: 88px;
+        padding: 28px 0 40px;
+        border-top: 1px solid var(--border);
+        color: var(--subtle);
+        font-size: 13px;
+      }
+
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        justify-content: space-between;
+      }
+
+      footer a {
+        color: var(--muted);
+      }
+
+      @media (max-width: 860px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+
+        header.nav nav a:not(:last-child) {
+          display: none;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding-top: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav wrap">
+      <img src="../icons/logo.svg" alt="Logo do Chroma" width="30" height="30" />
+      <strong>Chroma</strong>
+      <nav aria-label="Navegação principal">
+        <a href="#recursos">Recursos</a>
+        <a href="#instalar">Instalar</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/St3rbenK/chroma">GitHub</a>
+        <a class="lang" href="../" hreflang="en" lang="en">EN</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero wrap">
+        <div class="eyebrow">Extensão gratuita para Chrome</div>
+        <h1>Conta-gotas para Chrome.<br /><span class="grad">Capture qualquer cor da página.</span></h1>
+        <p class="lead">
+          O Chroma é um color picker com lupa, inspetor de cores, paleta, gerador de gradientes CSS e análise de
+          cores do site. Copie em HEX, RGB, HSL, OKLCH ou CMYK com um clique.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#instalar">Instalar o Chroma</a>
+          <a class="btn" href="https://github.com/St3rbenK/chroma">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"
+              />
+            </svg>
+            Código no GitHub
+          </a>
+        </div>
+        <div class="note">Gratuito · Código aberto · 100% local · Sem coleta de dados</div>
+
+        <div class="shot">
+          <img
+            src="../store/assets/screenshots/pt-BR/01-conta-gotas-1280x800.png"
+            width="1280"
+            height="800"
+            alt="Conta-gotas do Chroma com lupa ampliada capturando uma cor em uma página e mostrando HEX, RGB, HSL, OKLCH e CMYK"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+
+      <section id="recursos" class="wrap">
+        <div class="eyebrow">Recursos</div>
+        <h2>Tudo que você precisa para trabalhar com cores no navegador</h2>
+        <p class="section-lead">
+          Feito para desenvolvedores front-end, designers de UI e quem precisa descobrir a cor de um site sem abrir o
+          DevTools ou outro programa.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <span class="dot" style="background: #f97316"></span>
+            <h3>Conta-gotas com lupa</h3>
+            <p>Clique no ícone e escolha qualquer pixel da página. Zoom de 4× a 24× pelo scroll, com precisão de pixel.</p>
+          </article>
+          <article class="card">
+            <span class="dot" style="background: #8b5cf6"></span>
+            <h3>HEX, RGB, HSL, OKLCH e CMYK</h3>
+            <p>Veja todos os formatos ao vivo e copie com as teclas 1 a 5. O formato padrão é copiado ao clicar.</p>
+          </article>
+          <article class="card">
+            <span class="dot" style="background: #22d3ee"></span>
+            <h3>Inspetor de cores</h3>
+            <p>Passe o mouse sobre um elemento e veja fundo, texto, borda e gradiente, com o valor pronto para copiar.</p>
+          </article>
+          <article class="card">
+            <span class="dot" style="background: #f43f5e"></span>
+            <h3>Paleta de cores</h3>
+            <p>Salve até 64 cores, veja as recentes e exporte tudo como variáveis CSS em um arquivo pronto.</p>
+          </article>
+          <article class="card">
+            <span class="dot" style="background: #4ade80"></span>
+            <h3>Gerador de gradiente CSS</h3>
+            <p>Gradientes lineares e radiais com prévia ao vivo, presets, ângulo e cores editáveis. Copie o CSS.</p>
+          </article>
+          <article class="card">
+            <span class="dot" style="background: #facc15"></span>
+            <h3>Análise de cores do site</h3>
+            <p>Descubra as cores mais usadas da página, com fundo e texto base, e salve as principais na paleta.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="screenshots" class="wrap">
+        <div class="eyebrow">Telas</div>
+        <h2>Veja o Chroma em ação</h2>
+        <div class="gallery">
+          <figure>
+            <img src="../store/assets/screenshots/pt-BR/02-painel-1280x800.png" width="1280" height="800" loading="lazy" alt="Painel do Chroma com cor atual, formatos de cor e contraste WCAG" />
+            <figcaption><strong>Painel completo</strong> — cor atual, formatos e contraste WCAG.</figcaption>
+          </figure>
+          <figure>
+            <img src="../store/assets/screenshots/pt-BR/03-paleta-gradientes-1280x800.png" width="1280" height="800" loading="lazy" alt="Paleta de cores salva e gerador de gradientes CSS do Chroma" />
+            <figcaption><strong>Paleta e gradientes</strong> — salve cores e gere CSS.</figcaption>
+          </figure>
+          <figure>
+            <img src="../store/assets/screenshots/pt-BR/04-analise-pagina-1280x800.png" width="1280" height="800" loading="lazy" alt="Análise das cores mais usadas de um site no Chroma" />
+            <figcaption><strong>Análise de página</strong> — as cores mais usadas do site.</figcaption>
+          </figure>
+          <figure>
+            <img src="../store/assets/screenshots/pt-BR/05-configuracoes-1280x800.png" width="1280" height="800" loading="lazy" alt="Página de configurações do Chroma com tema, formato padrão e zoom" />
+            <figcaption><strong>Configurações</strong> — tema, formato, zoom e ação do ícone.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="atalhos" class="wrap">
+        <div class="eyebrow">Atalhos</div>
+        <h2>Rápido pelo teclado</h2>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr><th>Atalho</th><th>Ação</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Clique no ícone</td><td>Inicia o conta-gotas (ou abre o painel, se preferir)</td></tr>
+              <tr><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd></td><td>Abre o painel do Chroma</td></tr>
+              <tr><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd></td><td>Inicia o conta-gotas</td></tr>
+              <tr><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd></td><td>Inicia o inspetor de elemento</td></tr>
+              <tr><td><kbd>1</kbd> – <kbd>5</kbd></td><td>Copia HEX, RGB, HSL, OKLCH ou CMYK durante a captura</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td>Cancela a captura</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="instalar" class="wrap">
+        <div class="eyebrow">Instalar</div>
+        <h2>Como instalar o Chroma</h2>
+        <p class="section-lead">
+          A versão na Chrome Web Store está em revisão. Enquanto isso, instale direto do código-fonte em menos de um
+          minuto:
+        </p>
+        <ol class="steps">
+          <li>Baixe o projeto em <a href="https://github.com/St3rbenK/chroma/archive/refs/heads/main.zip">github.com/St3rbenK/chroma</a> e descompacte.</li>
+          <li>Abra <code>chrome://extensions</code> e ative o <strong>Modo do desenvolvedor</strong>.</li>
+          <li>Clique em <strong>Carregar sem compactação</strong> e selecione a pasta do Chroma.</li>
+          <li>Fixe o ícone na barra e clique nele para capturar sua primeira cor.</li>
+        </ol>
+      </section>
+
+      <section id="privacidade" class="wrap">
+        <div class="privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <div>
+            <h2 style="font-size: 22px; margin: 0">Privacidade: suas cores ficam no seu navegador</h2>
+            <p>
+              O Chroma não faz requisições de rede, não tem analytics e não coleta dados. Paleta e configurações ficam
+              apenas no armazenamento local do Chrome.
+              <a href="../store/privacy-policy.pt-br.html">Leia a política de privacidade</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="wrap">
+        <div class="eyebrow">Perguntas frequentes</div>
+        <h2>FAQ</h2>
+        <details>
+          <summary>Como pegar a cor de um site no Chrome?</summary>
+          <p>Instale o Chroma e clique no ícone da extensão. O conta-gotas abre na página com uma lupa; clique no pixel desejado e a cor é copiada em HEX, RGB, HSL, OKLCH ou CMYK.</p>
+        </details>
+        <details>
+          <summary>O Chroma é gratuito?</summary>
+          <p>Sim. O Chroma é gratuito e o código-fonte está aberto no GitHub.</p>
+        </details>
+        <details>
+          <summary>O Chroma coleta meus dados?</summary>
+          <p>Não. Tudo funciona localmente no navegador. A extensão não faz requisições de rede, não tem analytics e salva paleta e configurações apenas no <code>chrome.storage.local</code>.</p>
+        </details>
+        <details>
+          <summary>Quais formatos de cor o Chroma suporta?</summary>
+          <p>HEX, RGB, HSL, OKLCH e CMYK, além de exportação da paleta em CSS e cópia de gradientes CSS.</p>
+        </details>
+        <details>
+          <summary>O Chroma funciona no Edge, Brave e Opera?</summary>
+          <p>O Chroma é feito para o Chrome (versão 111 ou superior) e deve funcionar em navegadores baseados em Chromium que aceitam extensões Manifest V3.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Thiago Xavier · Chroma 1.1.0</span>
+        <span>
+          <a href="https://github.com/St3rbenK/chroma">GitHub</a> ·
+          <a href="../store/privacy-policy.pt-br.html">Política de privacidade</a> ·
+          <a href="mailto:thiago@thothfy.com.br">Contato</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

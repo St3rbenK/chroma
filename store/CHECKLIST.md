@@ -1,106 +1,98 @@
-# Checklist de publicação — Chroma 1.1.0
+# Publishing checklist — Chroma 1.1.0
 
-Passo a passo para publicar a extensão na Chrome Web Store. Os textos prontos para copiar e colar estão em
-[`listing.md`](./listing.md); a política de privacidade está em [`privacy-policy.html`](./privacy-policy.html).
-
----
-
-## 1. Antes de enviar (obrigatório)
-
-- [x] **Dados de contato na política de privacidade:** Thiago Xavier · thiago@thothfy.com.br.
-- [x] **Política hospedada no GitHub Pages:** https://st3rbenk.github.io/chroma/store/privacy-policy.html
-- [ ] **Conferir o pacote:** rode `tools/package.sh` e garanta que `manifest.json` está na raiz do ZIP (sem `tools/`, `store/`, `dist/` nem `README.md`).
-- [ ] **Testar a extensão carregada sem compactação** (`chrome://extensions` → modo desenvolvedor → “Carregar sem compactação” → pasta `Chroma/`):
-  - Clicar no ícone com a opção padrão inicia o conta-gotas direto.
-  - `Alt+Shift+C` abre o painel; `Alt+Shift+P` inicia o conta-gotas; `Alt+Shift+I` inicia o inspetor.
-  - Menu de contexto mostra “Capturar cor com Chroma”, “Inspecionar cores do elemento” e “Abrir painel do Chroma”.
-  - Configurações → “Ação ao clicar no ícone” alterna entre Conta-gotas e Painel e persiste após recarregar.
-  - Nenhum erro no console do service worker (`chrome://extensions` → “Inspecionar views” → service worker).
+Step by step to publish the extension on the Chrome Web Store. Ready-to-paste texts are in
+[`listing.md`](./listing.md); the privacy policy is [`privacy-policy.html`](./privacy-policy.html)
+(Portuguese: [`privacy-policy.pt-br.html`](./privacy-policy.pt-br.html)).
 
 ---
 
-## 2. Conta de desenvolvedor
+## 1. Before submitting
 
-- [ ] Acessar o [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) com a conta Google que será dona da extensão.
-- [ ] Ativar a **verificação em duas etapas (2FA)** nessa conta Google (exigência da Chrome Web Store).
-- [ ] Pagar a **taxa única de US$ 5** de registro de desenvolvedor, se ainda não tiver pago. Ela não é recorrente e libera até 2 extensões no início (limite sobe conforme a reputação).
-- [ ] Aceitar os termos do desenvolvedor.
-
----
-
-## 3. Criar o item e enviar o ZIP
-
-- [ ] No Dashboard, clicar em **“Novo item”** e enviar `dist/chroma-1.1.0.zip`.
-- [ ] Conferir se o nome exibido fica **“Chroma — Color Picker & Eyedropper”** e a versão **1.1.0**.
-- [ ] Preencher a aba **“Ficha da loja”** (Store listing) com os textos de `listing.md`:
-  - Nome, resumo curto (até 132 caracteres) e descrição detalhada.
-  - Categoria: **Ferramentas** (ou “Desenvolvimento” se a interface permitir).
-  - Idioma: **Português (Brasil)** — se quiser alcance internacional, adicione também uma ficha em inglês usando o bloco EN de `listing.md`.
-  - Ícone da loja: `store/assets/icon128.png`.
-  - Screenshots (1280×800), nesta ordem sugerida:
-    1. `screenshots/01-conta-gotas-1280x800.png`
-    2. `screenshots/02-painel-1280x800.png`
-    3. `screenshots/03-paleta-gradientes-1280x800.png`
-    4. `screenshots/04-analise-pagina-1280x800.png`
-    5. `screenshots/05-configuracoes-1280x800.png`
-  - Tile promocional: `store/assets/promo-tile-440x280.png`.
-  - Marquee (opcional, aparece em destaques): `store/assets/promo-marquee-1400x560.png`.
-  - Legendas: usar as de `listing.md`.
+- [x] **Privacy policy contact:** Thiago Xavier · thiago@thothfy.com.br.
+- [x] **Privacy policy hosted on GitHub Pages:** https://st3rbenk.github.io/chroma/store/privacy-policy.html
+- [x] **Website:** https://st3rbenk.github.io/chroma/ (EN) · https://st3rbenk.github.io/chroma/pt-br/ (PT)
+- [ ] **Build the package:** run `tools/package.sh` and make sure `manifest.json` is at the root of the ZIP, with `_locales/`, `icons/` and `src/` only.
+- [ ] **Test the unpacked extension** (`chrome://extensions` → Developer mode → Load unpacked → the `chroma/` folder):
+  - Clicking the icon (default setting) starts the eyedropper right away.
+  - `Alt+Shift+C` opens the panel; `Alt+Shift+P` starts the eyedropper; `Alt+Shift+I` starts the inspector.
+  - The context menu shows the three Chroma items.
+  - Settings → "Icon click action" switches between Eyedropper and Panel and persists after reload.
+  - The UI is in English with Chrome in English and in Portuguese with Chrome in Portuguese.
+  - No errors in the service worker console (`chrome://extensions` → "Inspect views" → service worker).
 
 ---
 
-## 4. Aba “Privacidade” (Privacy practices)
+## 2. Developer account
 
-- [ ] **Propósito único (single purpose):** colar a frase de `listing.md`.
-- [ ] **Justificativa das permissões:** colar uma linha por permissão (`activeTab`, `scripting`, `storage`, `contextMenus`, `clipboardWrite`), em pt-BR ou inglês.
-- [ ] **Código remoto:** marcar **“Não, não estou usando código remoto”**.
-- [ ] **Uso de dados:** deixar **todas as categorias desmarcadas** — a extensão não coleta dados.
-- [ ] **Certificações:** marcar as três declarações obrigatórias:
-  - Não vender nem transferir dados para terceiros fora dos usos aprovados.
-  - Não usar nem transferir dados para fins não relacionados ao propósito único.
-  - Não usar nem transferir dados para conceder crédito ou determinar elegibilidade.
-- [ ] **URL da política de privacidade:** colar a URL pública hospedada no passo 1.
-- [ ] Se houver campo de “Instruções para revisão” (test instructions), usar o roteiro de `listing.md`.
+- [ ] Sign in to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) with the Google account that will own the extension.
+- [ ] Turn on **2-Step Verification** for that Google account (required by the Chrome Web Store).
+- [ ] Pay the **one-time US$ 5** developer registration fee, if not paid yet.
+- [ ] Accept the developer agreement.
 
 ---
 
-## 5. Declaração DSA (Digital Services Act)
+## 3. Create the item and upload the ZIP
 
-- [ ] Na seção de **conformidade / declaração DSA**, informar se você é **trader** (comercial) ou **non-trader** (não comercial):
-  - **Non-trader:** pessoa física publicando sem atividade comercial; exige apenas dados básicos de contato e a declaração de que não é trader.
-  - **Trader:** empresa ou pessoa que monetiza; exige nome/endereço comercial e verificação adicional dos dados, que aparecerão publicamente na ficha.
-- [ ] Manter o e-mail de contato do desenvolvedor igual ao usado na política de privacidade.
-
----
-
-## 6. Visibilidade e envio para revisão
-
-- [ ] Em **“Visibilidade”**, escolher:
-  - **Público** — aparece nas buscas e pode ser instalada por qualquer pessoa.
-  - **Não listado** — só quem tem o link instala; útil para testes com usuários. Atenção: itens não listados **também passam por revisão**.
-  - **Privado** — restrito a membros da organização/testadores.
-- [ ] Conferir se todos os campos obrigatórios estão com check verde.
-- [ ] Clicar em **“Enviar para revisão”** (Submit for review).
-- [ ] Acompanhar o e-mail da conta e o status no Dashboard. O prazo costuma variar de algumas horas a poucos dias úteis; extensões simples com permissões bem justificadas tendem a ser aprovadas rápido.
-- [ ] Se a revisão pedir ajustes, corrigir, gerar novo ZIP com versão atualizada em `manifest.json` (ex.: `1.1.1`) e reenviar.
+- [ ] Click **New item** and upload `dist/chroma-1.1.0.zip`.
+- [ ] Check that the name shows **Chroma — Color Picker & Eyedropper** and version **1.1.0**.
+- [ ] Fill in the **Store listing** tab using `listing.md` (English is the default language):
+  - Detailed description, category, homepage and support URLs.
+  - Store icon: `store/assets/icon128.png`.
+  - Screenshots: the five files in `store/assets/screenshots/en/`, in order.
+  - Small promo tile: `store/assets/promo-tile-440x280.png`.
+  - Marquee (optional): `store/assets/promo-marquee-1400x560.png`.
+- [ ] Add **Portuguese (Brazil)** as a listing language and use the pt-BR block and screenshots from `listing.md`.
 
 ---
 
-## 7. Depois de aprovada
+## 4. Privacy practices tab
 
-- [ ] Instalar pela própria ficha da Chrome Web Store em um perfil limpo do Chrome.
-- [ ] Confirmar na loja: ícone novo, screenshots, descrição e link da política abrindo corretamente.
-- [ ] Opcional: publicar a versão também no [Edge Add-ons](https://partner.microsoft.com/dashboard/microsoftedge) (aceita o mesmo pacote, com ajustes mínimos de conta) e no Firefox (exige manifest e APIs adaptadas).
+- [ ] **Single purpose:** paste the sentence from `listing.md`.
+- [ ] **Permission justifications:** one per permission (`activeTab`, `scripting`, `storage`, `contextMenus`, `clipboardWrite`).
+- [ ] **Remote code:** "No, I am not using remote code".
+- [ ] **Data usage:** leave **every category unchecked** — the extension collects no data.
+- [ ] **Certifications:** check all three required statements.
+- [ ] **Privacy policy URL:** https://st3rbenk.github.io/chroma/store/privacy-policy.html
+- [ ] **Test instructions:** paste the reviewer steps from `listing.md` if the field is available.
 
 ---
 
-## Referências rápidas
+## 5. DSA (Digital Services Act) declaration
 
-| Item | Onde está |
+- [ ] Declare whether you are a **trader** or a **non-trader**:
+  - **Non-trader:** an individual publishing without commercial activity; basic contact details only.
+  - **Trader:** a business or person who monetizes; requires a business name/address and extra verification, shown publicly on the listing.
+- [ ] Keep the developer contact email consistent with the privacy policy.
+
+---
+
+## 6. Visibility and submission
+
+- [ ] **Visibility:** Public, Unlisted (link only — still reviewed) or Private.
+- [ ] All required fields show a green check.
+- [ ] Click **Submit for review**.
+- [ ] Follow the status in the dashboard and the account email. Review usually takes from a few hours to a few business days.
+- [ ] If changes are requested: fix, bump `version` in `manifest.json` (e.g. `1.1.1`), rebuild the ZIP and resubmit.
+
+---
+
+## 7. After approval
+
+- [ ] Install from the store listing in a clean Chrome profile.
+- [ ] Check the listing: icon, screenshots, description and privacy policy link.
+- [ ] Replace "coming soon" with the Chrome Web Store link in `README.md`, `index.html` and `pt-br/index.html`.
+- [ ] Optional: publish to [Microsoft Edge Add-ons](https://partner.microsoft.com/dashboard/microsoftedge) with the same package.
+
+---
+
+## Quick reference
+
+| Item | Location |
 | --- | --- |
-| Pacote final | `dist/chroma-1.1.0.zip` |
-| Textos da ficha | `store/listing.md` |
-| Política de privacidade | `store/privacy-policy.html` |
-| Assets visuais | `store/assets/` |
-| Script do pacote | `tools/package.sh` |
-| Fontes das artes | `store/art/` |
+| Package | `dist/chroma-1.1.0.zip` |
+| Listing texts | `store/listing.md` |
+| Privacy policy | `store/privacy-policy.html` (+ `.pt-br.html`) |
+| Graphics | `store/assets/` |
+| Graphic sources | `store/art/` |
+| Package script | `tools/package.sh` |
+| Translations source | `tools/build-locales.py` |

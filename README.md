@@ -1,215 +1,220 @@
-# Chroma
+<div align="center">
 
-Conta-gotas, inspetor de cores, paleta e gerador de gradientes para o Chrome — com uma interface dark, limpa e no padrão de ferramentas como o Dokploy.
+<img src="icons/icon128.png" alt="Chroma logo" width="96" height="96" />
 
-> Manifest V3 · Chrome 111+ · Interface em pt-BR
+# Chroma — Color Picker & Eyedropper for Chrome
+
+**Pick any color right from the page.** Eyedropper with a zoom magnifier, element color inspector, color palette, CSS gradient generator and website color analyzer — copy as HEX, RGB, HSL, OKLCH or CMYK.
+
+[Website](https://st3rbenk.github.io/chroma/) · [Português](https://st3rbenk.github.io/chroma/pt-br/) · [Privacy policy](https://st3rbenk.github.io/chroma/store/privacy-policy.html) · [Install](#install)
+
+![Manifest V3](https://img.shields.io/badge/Manifest-V3-8b5cf6?style=flat-square)
+![Chrome 111+](https://img.shields.io/badge/Chrome-111%2B-22d3ee?style=flat-square)
+![Languages](https://img.shields.io/badge/i18n-English%20%7C%20Portugu%C3%AAs-4ade80?style=flat-square)
+![No tracking](https://img.shields.io/badge/data-100%25%20local-fbbf24?style=flat-square)
+
+<img src="store/assets/screenshots/en/01-eyedropper-1280x800.png" alt="Chroma eyedropper with a zoomed magnifier picking a color on a web page" width="860" />
+
+</div>
 
 ---
 
-## Recursos
+## Features
 
-**Conta-gotas com lupa**
-- Clique no ícone abre direto o conta-gotas (ou o painel, à sua escolha nas configurações)
-- Lupa ampliada com zoom ajustável pelo scroll (padrão 12×)
-- Prévia em tempo real dos formatos HEX, RGB, HSL, OKLCH e CMYK
-- Teclas `1`–`5` copiam o formato correspondente; clique copia o formato padrão
-- `Esc` cancela a qualquer momento
+**Eyedropper with magnifier**
+- Clicking the toolbar icon starts the eyedropper right away (or opens the panel — your choice in settings)
+- Zoom magnifier adjustable with the scroll wheel (12× by default, 4×–24×)
+- Live preview of HEX, RGB, HSL, OKLCH and CMYK
+- Keys `1`–`5` copy the matching format; a click copies your default format
+- `Esc` cancels at any time
 
-**Inspetor de elemento**
-- Destaca o elemento sob o cursor com nome da tag e dimensões
-- Lista fundo, texto, borda e gradiente com amostra visual
-- Clique em qualquer linha copia o valor; clique no elemento copia a cor de fundo
+**Element inspector**
+- Highlights the element under the cursor with its tag name and size
+- Lists background, text, border and gradient colors with swatches
+- Click a row to copy its value; click the element to copy its background color
 
-**Paleta e recentes**
-- Paleta persistente com até 64 cores e histórico das 12 últimas capturas
-- Cópia com um clique, remoção individual e exportação em CSS (`chroma-palette.css`)
+**Palette and recent colors**
+- Persistent palette with up to 64 colors and the last 12 picks
+- One-click copy, per-color removal and CSS export (`chroma-palette.css` with `--chroma-*` variables)
 
-**Gradientes**
-- Prévia ao vivo com tipo linear/radial, ângulo e dois stops editáveis
-- Presets prontos, geração aleatória e cópia do CSS em um clique
+**CSS gradient generator**
+- Live preview, linear/radial type, angle and two editable stops
+- Presets, random pairs and one-click CSS copy
 
-**Análise da página**
-- Extrai as cores mais usadas da página com contagem e proporção
-- Identifica a base do site (fundo e texto) e permite salvar as principais na paleta
+**Website color analyzer**
+- Extracts the most-used colors on the page with counts and share
+- Detects the site's base background and text colors and saves the top colors to your palette
 
 **Extras**
-- Cópia automática e salvamento automático configuráveis
-- Contraste WCAG calculado para preto e branco
-- Temas escuro, claro ou sistema
-- Menu de contexto e atalhos de teclado
+- WCAG contrast ratio against black and white
+- Dark, light or system theme
+- Context menu items and keyboard shortcuts
+- Interface in **English** and **Portuguese (Brazil)**, following your Chrome language
 
 ---
 
-## Instalação
+## Install
 
-1. Baixe ou clone este repositório.
-2. Abra `chrome://extensions` no Chrome.
-3. Ative o **Modo do desenvolvedor** (canto superior direito).
-4. Clique em **Carregar sem compactação** e selecione a pasta `Chroma`.
-5. Fixe o ícone na barra de ferramentas para acesso rápido.
+**Chrome Web Store:** coming soon (under review).
 
-Não é necessário build, bundler ou instalação de dependências.
+**From source** (no build step, no dependencies):
+
+1. Download or clone this repository.
+2. Open `chrome://extensions`.
+3. Turn on **Developer mode** (top-right corner).
+4. Click **Load unpacked** and select the `chroma` folder.
+5. Pin the icon to the toolbar for quick access.
 
 ---
 
-## Como usar
+## Usage
 
-### Ícone na barra
+### Toolbar icon
 
-Por padrão, **clicar no ícone do Chroma** inicia o conta-gotas direto na página ativa. Se preferir, mude em **Configurações → Ação ao clicar no ícone** para abrir o painel completo em uma janela própria.
+By default, **clicking the Chroma icon** starts the eyedropper on the active page. Change it in **Settings → Icon click action** to open the full panel in its own window instead.
 
-O painel também pode ser aberto pelo atalho `Alt+Shift+C` ou pelo menu de contexto da página. Ele funciona nas mesmas abas do antigo popup:
+The panel can also be opened with `Alt+Shift+C` or from the page's context menu.
 
-### Abas do painel
+### Panel tabs
 
-| Aba | O que faz |
+| Tab | What it does |
 | --- | --- |
-| **Capturar** | Cor atual, formatos, contraste, conta-gotas, inspetor e análise |
-| **Paleta** | Cores salvas, adicionar cor manualmente, exportar e limpar |
-| **Gradiente** | Montar, testar e copiar gradientes |
-| **Página** | Analisar as cores do site e salvar as principais |
+| **Pick** | Current color, formats, contrast, eyedropper, inspector and analysis |
+| **Palette** | Saved colors, add a color manually, export and clear |
+| **Gradient** | Build, preview and copy gradients |
+| **Page** | Analyze the site's colors and save the top ones |
 
-### Atalhos
+### Keyboard shortcuts
 
-| Atalho | Ação |
+| Shortcut | Action |
 | --- | --- |
-| Clique no ícone | Inicia o conta-gotas (padrão) ou abre o painel |
-| `Alt+Shift+C` | Abrir o painel do Chroma |
-| `Alt+Shift+P` | Iniciar o conta-gotas na página |
-| `Alt+Shift+I` | Iniciar o inspetor de elemento |
-| `1`–`5` | Copiar formato na lupa (HEX, RGB, HSL, OKLCH, CMYK) |
-| Scroll | Ajustar o zoom da lupa |
-| `Esc` | Cancelar captura/inspeção |
+| Click the icon | Starts the eyedropper (default) or opens the panel |
+| `Alt+Shift+C` | Open the Chroma panel |
+| `Alt+Shift+P` | Start the eyedropper |
+| `Alt+Shift+I` | Start the element inspector |
+| `1`–`5` | Copy a format in the magnifier (HEX, RGB, HSL, OKLCH, CMYK) |
+| Scroll | Adjust magnifier zoom |
+| `Esc` | Cancel picking/inspecting |
 
-Os atalhos podem ser personalizados em `chrome://extensions/shortcuts`.
+Shortcuts can be customized at `chrome://extensions/shortcuts`.
 
-### Menu de contexto
+### Context menu
 
-Clique com o botão direito em qualquer página para acessar **Capturar cor com Chroma**, **Inspecionar cores do elemento** e **Abrir painel do Chroma**.
-
----
-
-## Configurações
-
-Abra as opções pelo ícone de engrenagem no popup ou em `chrome://extensions` → **Detalhes** → **Opções da extensão**.
-
-- **Ação ao clicar no ícone:** iniciar o conta-gotas (padrão) ou abrir o painel
-- **Tema:** escuro, claro ou seguir o sistema
-- **Formato padrão:** HEX, RGB, HSL, OKLCH ou CMYK
-- **Ampliação inicial:** 4× a 24×
-- **Copiar automaticamente:** copia o valor ao escolher uma cor
-- **Salvar automaticamente:** adiciona capturas à paleta (exceto capturas do inspetor)
-- **Dados:** exportar a paleta em CSS, limpar paleta ou recentes com confirmação
-- **Atalhos:** link direto para a página de atalhos do Chrome
+Right-click any page for **Pick color with Chroma**, **Inspect element colors** and **Open Chroma panel**.
 
 ---
 
-## Privacidade e permissões
+## Settings
 
-O Chroma funciona inteiramente no seu navegador. **Nenhum dado é enviado para servidores**, não há analytics, telemetria ou requisições de rede.
+Open them from the gear icon in the panel or via `chrome://extensions` → **Details** → **Extension options**.
 
-| Permissão | Por quê |
+- **Icon click action:** start the eyedropper (default) or open the panel
+- **Theme:** dark, light or system
+- **Default format:** HEX, RGB, HSL, OKLCH or CMYK
+- **Initial zoom:** 4× to 24×
+- **Copy automatically:** copies the value when you pick a color
+- **Save automatically:** adds picks to the palette (inspector copies excluded)
+- **Data:** export the palette as CSS, clear the palette or recents with confirmation
+- **Shortcuts:** direct link to Chrome's shortcuts page
+
+---
+
+## Privacy and permissions
+
+Chroma runs entirely in your browser. **No data is sent to any server** — no analytics, no telemetry, no network requests. Read the full [privacy policy](https://st3rbenk.github.io/chroma/store/privacy-policy.html).
+
+| Permission | Why |
 | --- | --- |
-| `activeTab` | Acessar a página atual somente quando você aciona a extensão |
-| `scripting` | Injetar o overlay do conta-gotas/inspetor sob demanda |
-| `storage` | Guardar configurações, paleta e recentes localmente |
-| `contextMenus` | Adicionar os itens ao menu de contexto |
-| `clipboardWrite` | Copiar valores de cor para a área de transferência |
+| `activeTab` | Access the current page only when you trigger the extension |
+| `scripting` | Inject the eyedropper/inspector overlay on demand |
+| `storage` | Keep settings, palette and recents locally |
+| `contextMenus` | Add the Chroma items to the context menu |
+| `clipboardWrite` | Copy color values to the clipboard |
 
-A captura de tela usa `chrome.tabs.captureVisibleTab` apenas durante o conta-gotas. Os pixels são processados em memória; somente o valor da cor escolhida é salvo.
+The eyedropper uses `chrome.tabs.captureVisibleTab` only while it is open. Pixels are processed in memory; only the chosen color value is saved.
 
 ---
 
-## Estrutura do projeto
+## Project structure
 
 ```
-Chroma/
-├── manifest.json              # Manifest V3
-├── icons/                     # Ícones 16/32/48/128 e logo SVG
+chroma/
+├── manifest.json              # Manifest V3 (default_locale: en)
+├── _locales/                  # en + pt_BR messages (generated)
+├── icons/                     # 16/32/48/128 icons and SVG logo
 ├── src/
-│   ├── background.js          # Service worker: captura, storage, menus, comandos
-│   ├── content/
-│   │   └── content.js         # Overlay: conta-gotas, inspetor, análise da página
-│   ├── popup/
-│   │   ├── popup.html         # Estrutura do popup (400×590)
-│   │   ├── popup.css          # Estilos específicos do popup
-│   │   └── popup.js           # Lógica das abas e interações
-│   ├── options/
-│   │   ├── options.html       # Página de configurações
-│   │   ├── options.css        # Layout sidebar + conteúdo
-│   │   └── options.js         # Persistência e ações de dados
+│   ├── background.js          # Service worker: capture, storage, menus, commands
+│   ├── content/content.js     # Overlay: eyedropper, inspector, page analysis
+│   ├── popup/                 # Panel UI (popup.html/.css/.js)
+│   ├── options/               # Settings page
 │   └── shared/
-│       ├── color.js           # Conversões, parsing, contraste e formatos
-│       ├── icons.js           # Sprite de ícones SVG
-│       └── theme.css          # Tokens e componentes compartilhados
+│       ├── color.js           # Conversions, parsing, contrast and formats
+│       ├── i18n.js            # chrome.i18n helpers + preview fallback
+│       ├── icons.js           # SVG icon sprite
+│       └── theme.css          # Shared tokens and components
+├── index.html, pt-br/         # Website (GitHub Pages), EN + PT
+├── store/                     # Chrome Web Store listing, assets, privacy policy
 └── tools/
-    ├── make-icons.py          # Gera os ícones PNG e o logo SVG
-    └── overlay-harness.html   # Página de teste do overlay sem extensão
+    ├── build-locales.py       # Generates _locales from a single source
+    ├── make-icons.py          # Generates PNG icons and the SVG logo
+    ├── package.sh             # Builds dist/chroma-<version>.zip
+    └── overlay-harness.html   # Overlay test page without the extension
 ```
-
-### Publicação na Chrome Web Store
-
-Os materiais de envio ficam em `store/`:
-
-- `store/privacy-policy.html` — política de privacidade pronta para publicar (troque o e-mail de contato)
-- `store/listing.md` — textos da ficha, descrições e justificativas de permissões
-- `store/CHECKLIST.md` — passo a passo de envio, incluindo taxa, DSA e prints
-- `store/assets/` — screenshots 1280×800, tile promocional e marquee
-- `dist/chroma-1.1.0.zip` — pacote final com `manifest.json` na raiz
 
 ---
 
-## Desenvolvimento
+## Development
 
-### Prévia do popup e das opções
+### Translations
 
-O popup e as opções detectam a ausência das APIs do Chrome e exibem dados de demonstração (`?preview=1`).
+All user-facing strings live in `tools/build-locales.py` (English + Portuguese side by side). After editing, regenerate:
 
 ```bash
-cd Chroma
+python3 tools/build-locales.py
+```
+
+HTML uses `data-i18n`, `data-i18n-html`, `data-i18n-title` and `data-i18n-aria` attributes; JavaScript uses `t('key')` from `src/shared/i18n.js`.
+
+### Preview without installing
+
+The panel and settings detect missing Chrome APIs and show demo data:
+
+```bash
 python3 -m http.server 4173
 ```
 
-- Popup: `http://127.0.0.1:4173/src/popup/popup.html?preview=1`
-- Painel: `http://127.0.0.1:4173/src/popup/popup.html?preview=1&panel=1`
-- Abas: `?preview=1&tab=capture|palette|gradient|page`
-- Opções: `http://127.0.0.1:4173/src/options/options.html`
+- Panel: `http://127.0.0.1:4173/src/popup/popup.html?preview=1`
+- Panel window mode: `?preview=1&panel=1`
+- Tabs: `?preview=1&tab=capture|palette|gradient|page`
+- Language: add `&lang=en` or `&lang=pt`
+- Settings: `http://127.0.0.1:4173/src/options/options.html?lang=en`
 
-### Testar o overlay
+### Overlay test page
 
-`tools/overlay-harness.html` simula as APIs do Chrome e carrega `src/content/content.js` em uma página de teste:
+`tools/overlay-harness.html` mocks the Chrome APIs and loads `src/content/content.js`: `?mode=pick` opens the eyedropper, `?mode=inspect` opens the inspector.
 
-- `?mode=pick` abre o conta-gotas
-- `?mode=inspect` abre o inspetor
-
-### Ícones
+### Icons and package
 
 ```bash
-python3 tools/make-icons.py
+python3 tools/make-icons.py   # icons/*.png + logo.svg
+./tools/package.sh            # dist/chroma-<version>.zip (manifest.json at the root)
 ```
 
-Gera `icons/icon16.png`, `icon32.png`, `icon48.png`, `icon128.png` e `logo.svg` sem dependências externas.
-
-### Verificações rápidas
+### Quick checks
 
 ```bash
-node --check src/background.js
-node --check src/content/content.js
-node --check src/popup/popup.js
-node --check src/options/options.js
-node --check src/shared/color.js
-node --check src/shared/icons.js
+for f in src/background.js src/content/content.js src/popup/popup.js src/options/options.js src/shared/*.js; do node --check "$f"; done
 python3 -c "import json; json.load(open('manifest.json'))"
 ```
 
 ---
 
-## Limitações
+## Limitations
 
-- Páginas internas do Chrome (`chrome://`, Web Store, visualizador de PDF) não permitem injeção de scripts; o popup avisa e desabilita as ações.
-- A extensão atua no frame principal da página; conteúdos dentro de iframes de outros domínios não são inspecionados.
-- A captura usa a área visível da aba — role a página até a região desejada antes de capturar.
+- Chrome internal pages (`chrome://`, the Web Store, the PDF viewer) don't allow script injection; the panel warns you and disables actions.
+- The extension works on the page's main frame; cross-origin iframes are not inspected.
+- Picking uses the visible area of the tab — scroll to the region you want before picking.
 
 ---
 
-Feito para ser rápido, preciso e agradável de usar.
+Made by [Thiago Xavier](https://github.com/St3rbenK) · [thiago@thothfy.com.br](mailto:thiago@thothfy.com.br)

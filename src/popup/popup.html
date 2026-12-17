@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -18,54 +18,54 @@
           <span class="badge badge-outline" id="version-badge">v1.1.0</span>
         </div>
         <div class="appbar-actions">
-          <button class="icon-btn" id="btn-shortcuts" title="Atalhos" aria-label="Atalhos">
+          <button class="icon-btn" id="btn-shortcuts" data-i18n-title="shortcuts" data-i18n-aria="shortcuts">
             <svg class="ico"><use href="#i-keyboard" /></svg>
           </button>
-          <button class="icon-btn" id="btn-options" title="Configurações" aria-label="Configurações">
+          <button class="icon-btn" id="btn-options" data-i18n-title="settings" data-i18n-aria="settings">
             <svg class="ico"><use href="#i-settings" /></svg>
           </button>
         </div>
       </header>
 
-      <nav class="tabs" role="tablist" aria-label="Seções do Chroma">
+      <nav class="tabs" role="tablist" data-i18n-aria="sections">
         <button class="tab is-active" role="tab" data-tab="capture" aria-selected="true" aria-controls="pane-capture">
-          <svg class="ico ico-sm"><use href="#i-pipette" /></svg><span>Capturar</span>
+          <svg class="ico ico-sm"><use href="#i-pipette" /></svg><span data-i18n="tabCapture">Pick</span>
         </button>
         <button class="tab" role="tab" data-tab="palette" aria-selected="false" aria-controls="pane-palette">
-          <svg class="ico ico-sm"><use href="#i-palette" /></svg><span>Paleta</span>
+          <svg class="ico ico-sm"><use href="#i-palette" /></svg><span data-i18n="tabPalette">Palette</span>
           <span class="tab-count" id="tab-palette-count">0</span>
         </button>
         <button class="tab" role="tab" data-tab="gradient" aria-selected="false" aria-controls="pane-gradient">
-          <svg class="ico ico-sm"><use href="#i-blend" /></svg><span>Gradiente</span>
+          <svg class="ico ico-sm"><use href="#i-blend" /></svg><span data-i18n="tabGradient">Gradient</span>
         </button>
         <button class="tab" role="tab" data-tab="page" aria-selected="false" aria-controls="pane-page">
-          <svg class="ico ico-sm"><use href="#i-scan" /></svg><span>Página</span>
+          <svg class="ico ico-sm"><use href="#i-scan" /></svg><span data-i18n="tabPage">Page</span>
         </button>
       </nav>
 
       <main class="panes">
         <!-- ---------------------------------------------------------- capture -->
-        <section class="pane is-active" id="pane-capture" role="tabpanel" aria-label="Capturar">
+        <section class="pane is-active" id="pane-capture" role="tabpanel" data-i18n-aria="tabCapture">
           <div class="banner banner-warning" id="restricted-banner" hidden>
             <svg class="ico ico-sm"><use href="#i-alert" /></svg>
-            <span>Esta página não permite captura. Abra um site comum ou libere o acesso a arquivos nas configurações da extensão.</span>
+            <span data-i18n="restrictedBanner"></span>
           </div>
 
           <div class="card current-card">
             <div class="current-top">
-              <button class="swatch-big checker" id="current-swatch" title="Copiar cor" aria-label="Copiar cor atual">
+              <button class="swatch-big checker" id="current-swatch" data-i18n-title="copyColor" data-i18n-aria="copyCurrentColor">
                 <span class="swatch-fill" id="current-swatch-fill"></span>
               </button>
               <div class="current-meta">
-                <span class="label">Cor atual</span>
+                <span class="label" data-i18n="currentColor">Current color</span>
                 <div class="current-value-row">
-                  <button class="current-value mono" id="btn-copy-value" title="Copiar valor">
+                  <button class="current-value mono" id="btn-copy-value" data-i18n-title="copyValue">
                     <span id="current-value">#F4F4F5</span>
                   </button>
-                  <button class="icon-btn icon-btn-sm" id="btn-save-current" title="Salvar na paleta" aria-label="Salvar na paleta">
+                  <button class="icon-btn icon-btn-sm" id="btn-save-current" data-i18n-title="saveToPalette" data-i18n-aria="saveToPalette">
                     <svg class="ico ico-sm"><use href="#i-bookmark-plus" /></svg>
                   </button>
-                  <button class="icon-btn icon-btn-sm" id="btn-copy-current" title="Copiar" aria-label="Copiar cor">
+                  <button class="icon-btn icon-btn-sm" id="btn-copy-current" data-i18n-title="copy" data-i18n-aria="copyColor">
                     <svg class="ico ico-sm"><use href="#i-copy" /></svg>
                   </button>
                 </div>
@@ -73,18 +73,18 @@
               </div>
             </div>
 
-            <div class="segmented formats" id="format-segmented" role="group" aria-label="Formato de cor"></div>
+            <div class="segmented formats" id="format-segmented" role="group" data-i18n-aria="colorFormat"></div>
 
-            <div class="contrast-row" aria-label="Contraste WCAG">
+            <div class="contrast-row" data-i18n-aria="wcagContrast">
               <div class="contrast-chip">
                 <span class="contrast-dot dot-dark"></span>
-                <span class="contrast-label">em preto</span>
+                <span class="contrast-label" data-i18n="onBlack">on black</span>
                 <span class="contrast-ratio mono" id="contrast-dark">17.9:1</span>
                 <span class="badge badge-success" id="grade-dark">AAA</span>
               </div>
               <div class="contrast-chip">
                 <span class="contrast-dot dot-light"></span>
-                <span class="contrast-label">em branco</span>
+                <span class="contrast-label" data-i18n="onWhite">on white</span>
                 <span class="contrast-ratio mono" id="contrast-light">1.2:1</span>
                 <span class="badge" id="grade-light">—</span>
               </div>
@@ -93,57 +93,54 @@
 
           <button class="btn btn-primary btn-block btn-pick" id="btn-pick">
             <svg class="ico"><use href="#i-pipette" /></svg>
-            <span>Capturar da página</span>
+            <span data-i18n="pickFromPage">Pick from page</span>
             <span class="btn-hint mono" id="pick-shortcut">⌥⇧P</span>
           </button>
 
           <div class="btn-grid">
             <button class="btn btn-secondary" id="btn-inspect">
               <svg class="ico"><use href="#i-pointer" /></svg>
-              <span>Inspecionar elemento</span>
+              <span data-i18n="inspectElement">Inspect element</span>
             </button>
             <button class="btn btn-secondary" id="btn-analyze-shortcut">
               <svg class="ico"><use href="#i-scan" /></svg>
-              <span>Analisar página</span>
+              <span data-i18n="analyzePage">Analyze page</span>
             </button>
           </div>
 
           <section class="recent-block">
             <div class="section-head">
-              <span class="label">Recentes</span>
-              <button class="link-btn" id="btn-open-palette">Ver paleta</button>
+              <span class="label" data-i18n="recent">Recent</span>
+              <button class="link-btn" id="btn-open-palette" data-i18n="viewPalette">View palette</button>
             </div>
             <div class="recent-strip" id="recent-strip"></div>
-            <p class="empty-inline" id="recent-empty">As cores que você capturar aparecem aqui.</p>
+            <p class="empty-inline" id="recent-empty" data-i18n="recentEmpty"></p>
           </section>
 
           <div class="tip-card">
             <span class="tip-icon"><svg class="ico"><use href="#i-keyboard" /></svg></span>
             <div class="tip-text">
-              <strong>Formatos na ponta dos dedos</strong>
-              <span>
-                Com o conta-gotas aberto, use <kbd class="kbd">1</kbd>–<kbd class="kbd">5</kbd> para copiar em HEX,
-                RGB, HSL, OKLCH ou CMYK.
-              </span>
+              <strong data-i18n="tipTitle">Formats at your fingertips</strong>
+              <span data-i18n-html="tipBody"></span>
             </div>
           </div>
         </section>
 
         <!-- ---------------------------------------------------------- palette -->
-        <section class="pane" id="pane-palette" role="tabpanel" aria-label="Paleta" hidden>
+        <section class="pane" id="pane-palette" role="tabpanel" data-i18n-aria="tabPalette" hidden>
           <div class="section-head">
             <div class="head-group">
-              <span class="label">Sua paleta</span>
-              <span class="badge" id="palette-count">0 cores</span>
+              <span class="label" data-i18n="yourPalette">Your palette</span>
+              <span class="badge" id="palette-count">0</span>
             </div>
             <div class="head-actions">
-              <button class="icon-btn" id="btn-palette-css" title="Copiar CSS" aria-label="Copiar paleta como CSS">
+              <button class="icon-btn" id="btn-palette-css" data-i18n-title="copyCss" data-i18n-aria="copyPaletteCss">
                 <svg class="ico"><use href="#i-code" /></svg>
               </button>
-              <button class="icon-btn" id="btn-palette-export" title="Exportar .css" aria-label="Exportar paleta">
+              <button class="icon-btn" id="btn-palette-export" data-i18n-title="exportCss" data-i18n-aria="exportPalette">
                 <svg class="ico"><use href="#i-download" /></svg>
               </button>
-              <button class="icon-btn is-danger" id="btn-palette-clear" title="Limpar paleta" aria-label="Limpar paleta">
+              <button class="icon-btn is-danger" id="btn-palette-clear" data-i18n-title="clearPalette" data-i18n-aria="clearPalette">
                 <svg class="ico"><use href="#i-trash" /></svg>
               </button>
             </div>
@@ -153,54 +150,54 @@
 
           <div class="palette-empty" id="palette-empty">
             <div class="empty-icon"><svg class="ico ico-lg"><use href="#i-palette" /></svg></div>
-            <strong>Nenhuma cor salva</strong>
-            <p>Capture uma cor com o conta-gotas ou adicione manualmente abaixo.</p>
+            <strong data-i18n="noSavedColors">No saved colors</strong>
+            <p data-i18n="noSavedColorsBody"></p>
           </div>
 
           <button class="add-swatch" id="btn-add-swatch">
             <svg class="ico ico-sm"><use href="#i-plus" /></svg>
-            <span>Adicionar cor</span>
+            <span data-i18n="addColor">Add color</span>
             <span class="mono add-hint">HEX</span>
           </button>
           <input type="color" id="native-color-input" value="#3b82f6" tabindex="-1" aria-hidden="true" />
 
-          <p class="palette-footnote muted">Clique em uma amostra para copiar · passe o mouse para excluir.</p>
+          <p class="palette-footnote muted" data-i18n="paletteFootnote"></p>
 
           <section class="recent-block palette-recents">
             <div class="section-head">
-              <span class="label">Recentes</span>
-              <span class="tiny-hint">clique para salvar</span>
+              <span class="label" data-i18n="recent">Recent</span>
+              <span class="tiny-hint" data-i18n="clickToSave">click to save</span>
             </div>
             <div class="recent-strip" id="palette-recent-strip"></div>
-            <p class="empty-inline" id="palette-recent-empty">As últimas capturas aparecem aqui.</p>
+            <p class="empty-inline" id="palette-recent-empty" data-i18n="paletteRecentEmpty"></p>
           </section>
         </section>
 
         <!-- --------------------------------------------------------- gradient -->
-        <section class="pane" id="pane-gradient" role="tabpanel" aria-label="Gradiente" hidden>
+        <section class="pane" id="pane-gradient" role="tabpanel" data-i18n-aria="tabGradient" hidden>
           <div class="gradient-preview checker" id="gradient-preview">
             <span class="gp-tag gp-tag-left mono" id="gp-start-tag">#F97316</span>
             <span class="gp-tag gp-tag-right mono" id="gp-end-tag">#8B5CF6</span>
           </div>
 
           <div class="preset-row">
-            <span class="label">Prontos</span>
+            <span class="label" data-i18n="presets">Presets</span>
             <div class="preset-swatches" id="gradient-presets"></div>
           </div>
 
           <div class="card gradient-controls">
             <div class="control-row">
-              <span class="label">Tipo</span>
-              <div class="segmented" id="gradient-type" role="group" aria-label="Tipo de gradiente">
+              <span class="label" data-i18n="type">Type</span>
+              <div class="segmented" id="gradient-type" role="group" data-i18n-aria="gradientType">
                 <button data-type="linear" class="is-active" aria-pressed="true">Linear</button>
                 <button data-type="radial" aria-pressed="false">Radial</button>
               </div>
             </div>
 
             <div class="control-row">
-              <span class="label">Ângulo</span>
+              <span class="label" data-i18n="angle">Angle</span>
               <div class="angle-control">
-                <input type="range" id="gradient-angle" min="0" max="360" step="1" value="135" aria-label="Ângulo" />
+                <input type="range" id="gradient-angle" min="0" max="360" step="1" value="135" data-i18n-aria="angle" />
                 <span class="badge mono" id="gradient-angle-value">135°</span>
               </div>
             </div>
@@ -208,19 +205,19 @@
             <div class="stops">
               <label class="stop-row">
                 <span class="stop-swatch" id="gp-start-swatch">
-                  <input type="color" id="gp-start-color" value="#f97316" aria-label="Cor inicial" />
+                  <input type="color" id="gp-start-color" value="#f97316" data-i18n-aria="startColor" />
                 </span>
                 <span class="stop-meta">
-                  <span class="label">Início</span>
+                  <span class="label" data-i18n="start">Start</span>
                   <input class="input stop-input mono" id="gp-start-text" value="#F97316" spellcheck="false" />
                 </span>
               </label>
               <label class="stop-row">
                 <span class="stop-swatch" id="gp-end-swatch">
-                  <input type="color" id="gp-end-color" value="#8b5cf6" aria-label="Cor final" />
+                  <input type="color" id="gp-end-color" value="#8b5cf6" data-i18n-aria="endColor" />
                 </span>
                 <span class="stop-meta">
-                  <span class="label">Fim</span>
+                  <span class="label" data-i18n="end">End</span>
                   <input class="input stop-input mono" id="gp-end-text" value="#8B5CF6" spellcheck="false" />
                 </span>
               </label>
@@ -231,7 +228,7 @@
             <div class="code-head">
               <span class="label">CSS</span>
               <button class="link-btn" id="btn-gradient-copy-code">
-                <svg class="ico ico-sm"><use href="#i-copy" /></svg> Copiar
+                <svg class="ico ico-sm"><use href="#i-copy" /></svg> <span data-i18n="copy">Copy</span>
               </button>
             </div>
             <code class="code mono" id="gradient-css">linear-gradient(135deg, #F97316 0%, #8B5CF6 100%)</code>
@@ -239,31 +236,31 @@
 
           <div class="btn-grid">
             <button class="btn btn-secondary" id="btn-gradient-random">
-              <svg class="ico"><use href="#i-shuffle" /></svg><span>Aleatório</span>
+              <svg class="ico"><use href="#i-shuffle" /></svg><span data-i18n="random">Random</span>
             </button>
             <button class="btn btn-primary" id="btn-gradient-copy">
-              <svg class="ico"><use href="#i-copy" /></svg><span>Copiar CSS</span>
+              <svg class="ico"><use href="#i-copy" /></svg><span data-i18n="copyCss">Copy CSS</span>
             </button>
           </div>
         </section>
 
         <!-- ------------------------------------------------------------- page -->
-        <section class="pane" id="pane-page" role="tabpanel" aria-label="Página" hidden>
+        <section class="pane" id="pane-page" role="tabpanel" data-i18n-aria="tabPage" hidden>
           <div class="card page-card">
             <img class="page-favicon" id="page-favicon" alt="" width="20" height="20" />
             <div class="page-meta">
-              <strong class="page-title" id="page-title">Carregando…</strong>
+              <strong class="page-title" id="page-title" data-i18n="loading">Loading…</strong>
               <span class="page-host mono" id="page-host">—</span>
             </div>
-            <button class="icon-btn" id="btn-page-refresh" title="Recarregar" aria-label="Recarregar página">
+            <button class="icon-btn" id="btn-page-refresh" data-i18n-title="reload" data-i18n-aria="reloadPage">
               <svg class="ico"><use href="#i-refresh" /></svg>
             </button>
           </div>
 
           <div class="page-empty" id="page-restricted" hidden>
             <div class="empty-icon"><svg class="ico ico-lg"><use href="#i-alert" /></svg></div>
-            <strong>Página não acessível</strong>
-            <p>O Chrome não permite analisar páginas internas, a Chrome Web Store ou PDFs.</p>
+            <strong data-i18n="pageNotAccessible">Page not accessible</strong>
+            <p data-i18n="pageNotAccessibleBody"></p>
           </div>
 
           <div id="page-ready">
@@ -271,23 +268,23 @@
 
             <div class="analysis-head">
               <div class="head-group">
-                <span class="label">Cores da página</span>
+                <span class="label" data-i18n="pageColors">Page colors</span>
                 <span class="badge" id="analysis-badge" hidden>0</span>
               </div>
               <button class="btn btn-secondary btn-sm" id="btn-analyze">
-                <svg class="ico ico-sm"><use href="#i-scan" /></svg><span>Analisar</span>
+                <svg class="ico ico-sm"><use href="#i-scan" /></svg><span data-i18n="analyze">Analyze</span>
               </button>
             </div>
 
             <div class="analysis-loading" id="analysis-loading" hidden>
               <span class="spinner"></span>
-              <span>Lendo os estilos da página…</span>
+              <span data-i18n="readingStyles">Reading page styles…</span>
             </div>
 
             <div class="page-empty" id="analysis-empty">
               <div class="empty-icon"><svg class="ico ico-lg"><use href="#i-sparkles" /></svg></div>
-              <strong>Descubra a paleta do site</strong>
-              <p>O Chroma lê as cores computadas dos elementos e ranqueia as mais usadas.</p>
+              <strong data-i18n="discoverTitle">Discover the site's palette</strong>
+              <p data-i18n="discoverBody"></p>
             </div>
 
             <div class="analysis-body" id="analysis-body" hidden>
@@ -295,7 +292,7 @@
               <div class="color-list" id="analysis-results"></div>
               <button class="btn btn-secondary btn-block btn-sm" id="btn-save-analysis">
                 <svg class="ico ico-sm"><use href="#i-bookmark-plus" /></svg>
-                <span>Salvar principais na paleta</span>
+                <span data-i18n="saveTopColors">Save top colors to palette</span>
               </button>
             </div>
           </div>
@@ -304,10 +301,10 @@
 
       <footer class="statusbar">
         <span class="status-dot"></span>
-        <span id="status-text">Pronto para capturar</span>
+        <span id="status-text" data-i18n="readyToPick">Ready to pick</span>
         <span class="footer-spacer"></span>
-        <span class="footer-hints"><kbd class="kbd" id="footer-kbd-pick">⌥⇧P</kbd><span>capturar</span></span>
-        <span class="footer-hints"><kbd class="kbd">Esc</kbd><span>cancelar</span></span>
+        <span class="footer-hints"><kbd class="kbd" id="footer-kbd-pick">⌥⇧P</kbd><span data-i18n="pickLower">pick</span></span>
+        <span class="footer-hints"><kbd class="kbd">Esc</kbd><span data-i18n="cancelLower">cancel</span></span>
       </footer>
     </div>
 

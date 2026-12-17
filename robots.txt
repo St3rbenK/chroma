@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /store/art/
+Disallow: /tools/
+Disallow: /src/
+
+Sitemap: https://st3rbenk.github.io/chroma/sitemap.xml

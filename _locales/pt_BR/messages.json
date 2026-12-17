@@ -1,0 +1,685 @@
+{
+  "extName": {
+    "message": "Chroma — Conta-gotas e Color Picker"
+  },
+  "extShortName": {
+    "message": "Chroma"
+  },
+  "extDescription": {
+    "message": "Conta-gotas, inspetor de cores, paleta e gradientes para qualquer página. Rápido, preciso e bonito."
+  },
+  "actionTitlePick": {
+    "message": "Chroma — capturar cor"
+  },
+  "actionTitlePanel": {
+    "message": "Chroma — abrir painel"
+  },
+  "cmdOpenPanel": {
+    "message": "Abrir o painel do Chroma"
+  },
+  "cmdStartPicker": {
+    "message": "Capturar cor da página"
+  },
+  "cmdStartInspector": {
+    "message": "Inspecionar cores do elemento"
+  },
+  "menuPick": {
+    "message": "Capturar cor com Chroma"
+  },
+  "menuInspect": {
+    "message": "Inspecionar cores do elemento"
+  },
+  "menuPanel": {
+    "message": "Abrir painel do Chroma"
+  },
+  "copy": {
+    "message": "Copiar"
+  },
+  "copied": {
+    "message": "Copiado"
+  },
+  "copyHex": {
+    "message": "Copiar $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyFailed": {
+    "message": "Não foi possível copiar"
+  },
+  "cssCopied": {
+    "message": "CSS copiado"
+  },
+  "remove": {
+    "message": "Remover"
+  },
+  "clear": {
+    "message": "Limpar"
+  },
+  "confirmQ": {
+    "message": "Confirmar?"
+  },
+  "background": {
+    "message": "Fundo"
+  },
+  "text": {
+    "message": "Texto"
+  },
+  "border": {
+    "message": "Borda"
+  },
+  "gradient": {
+    "message": "Gradiente"
+  },
+  "recent": {
+    "message": "Recentes"
+  },
+  "loading": {
+    "message": "Carregando…"
+  },
+  "colorsOne": {
+    "message": "$P1$ cor",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "colorsMany": {
+    "message": "$P1$ cores",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "Conta-gotas"
+  },
+  "panel": {
+    "message": "Painel"
+  },
+  "paletteEmpty": {
+    "message": "Sua paleta está vazia"
+  },
+  "paletteAlreadyEmpty": {
+    "message": "Sua paleta já está vazia"
+  },
+  "paletteCleared": {
+    "message": "Paleta limpa"
+  },
+  "shortcutsByChrome": {
+    "message": "Atalhos gerenciados pelo Chrome"
+  },
+  "shortcuts": {
+    "message": "Atalhos"
+  },
+  "settings": {
+    "message": "Configurações"
+  },
+  "sections": {
+    "message": "Seções do Chroma"
+  },
+  "tabCapture": {
+    "message": "Capturar"
+  },
+  "tabPalette": {
+    "message": "Paleta"
+  },
+  "tabGradient": {
+    "message": "Gradiente"
+  },
+  "tabPage": {
+    "message": "Página"
+  },
+  "restrictedBanner": {
+    "message": "Esta página não permite captura. Abra um site comum ou libere o acesso a arquivos nas configurações da extensão."
+  },
+  "copyColor": {
+    "message": "Copiar cor"
+  },
+  "copyCurrentColor": {
+    "message": "Copiar cor atual"
+  },
+  "currentColor": {
+    "message": "Cor atual"
+  },
+  "copyValue": {
+    "message": "Copiar valor"
+  },
+  "saveToPalette": {
+    "message": "Salvar na paleta"
+  },
+  "savedToPalette": {
+    "message": "Salvo na paleta"
+  },
+  "colorFormat": {
+    "message": "Formato de cor"
+  },
+  "formatTitle": {
+    "message": "Formato $P1$ ($P2$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "wcagContrast": {
+    "message": "Contraste WCAG"
+  },
+  "onBlack": {
+    "message": "em preto"
+  },
+  "onWhite": {
+    "message": "em branco"
+  },
+  "pickFromPage": {
+    "message": "Capturar da página"
+  },
+  "pickFromPageTitle": {
+    "message": "Capturar cor da página ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "inspectElement": {
+    "message": "Inspecionar elemento"
+  },
+  "analyzePage": {
+    "message": "Analisar página"
+  },
+  "viewPalette": {
+    "message": "Ver paleta"
+  },
+  "recentEmpty": {
+    "message": "As cores que você capturar aparecem aqui."
+  },
+  "tipTitle": {
+    "message": "Formatos na ponta dos dedos"
+  },
+  "tipBody": {
+    "message": "Com o conta-gotas aberto, use <kbd class=\"kbd\">1</kbd>–<kbd class=\"kbd\">5</kbd> para copiar em HEX, RGB, HSL, OKLCH ou CMYK."
+  },
+  "yourPalette": {
+    "message": "Sua paleta"
+  },
+  "copyCss": {
+    "message": "Copiar CSS"
+  },
+  "copyPaletteCss": {
+    "message": "Copiar paleta como CSS"
+  },
+  "exportCss": {
+    "message": "Exportar .css"
+  },
+  "exportPalette": {
+    "message": "Exportar paleta"
+  },
+  "clearPalette": {
+    "message": "Limpar paleta"
+  },
+  "noSavedColors": {
+    "message": "Nenhuma cor salva"
+  },
+  "noSavedColorsBody": {
+    "message": "Capture uma cor com o conta-gotas ou adicione manualmente abaixo."
+  },
+  "addColor": {
+    "message": "Adicionar cor"
+  },
+  "paletteFootnote": {
+    "message": "Clique em uma amostra para copiar · passe o mouse para excluir."
+  },
+  "clickToSave": {
+    "message": "clique para salvar"
+  },
+  "paletteRecentEmpty": {
+    "message": "As últimas capturas aparecem aqui."
+  },
+  "saveHexToPalette": {
+    "message": "Salvar $P1$ na paleta",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveHex": {
+    "message": "Salvar $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "colorMovedTop": {
+    "message": "Cor movida para o topo da paleta"
+  },
+  "colorAdded": {
+    "message": "Cor adicionada à paleta"
+  },
+  "colorRemoved": {
+    "message": "Cor removida"
+  },
+  "presets": {
+    "message": "Prontos"
+  },
+  "type": {
+    "message": "Tipo"
+  },
+  "gradientType": {
+    "message": "Tipo de gradiente"
+  },
+  "angle": {
+    "message": "Ângulo"
+  },
+  "startColor": {
+    "message": "Cor inicial"
+  },
+  "endColor": {
+    "message": "Cor final"
+  },
+  "start": {
+    "message": "Início"
+  },
+  "end": {
+    "message": "Fim"
+  },
+  "random": {
+    "message": "Aleatório"
+  },
+  "gradientCopied": {
+    "message": "Gradiente copiado"
+  },
+  "gradientNamed": {
+    "message": "Gradiente $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "newColorPair": {
+    "message": "Novo par de cores"
+  },
+  "presetSunset": {
+    "message": "Pôr do sol"
+  },
+  "presetOcean": {
+    "message": "Oceano"
+  },
+  "presetNeon": {
+    "message": "Neon"
+  },
+  "presetRose": {
+    "message": "Rosé"
+  },
+  "presetMint": {
+    "message": "Menta"
+  },
+  "reload": {
+    "message": "Recarregar"
+  },
+  "reloadPage": {
+    "message": "Recarregar página"
+  },
+  "pageNotAccessible": {
+    "message": "Página não acessível"
+  },
+  "pageNotAccessibleBody": {
+    "message": "O Chrome não permite analisar páginas internas, a Chrome Web Store ou PDFs."
+  },
+  "pageColors": {
+    "message": "Cores da página"
+  },
+  "analyze": {
+    "message": "Analisar"
+  },
+  "reading": {
+    "message": "Lendo…"
+  },
+  "readingStyles": {
+    "message": "Lendo os estilos da página…"
+  },
+  "discoverTitle": {
+    "message": "Descubra a paleta do site"
+  },
+  "discoverBody": {
+    "message": "O Chroma lê as cores computadas dos elementos e ranqueia as mais usadas."
+  },
+  "saveTopColors": {
+    "message": "Salvar principais na paleta"
+  },
+  "readyToPick": {
+    "message": "Pronto para capturar"
+  },
+  "pickLower": {
+    "message": "capturar"
+  },
+  "cancelLower": {
+    "message": "cancelar"
+  },
+  "openAsExtension": {
+    "message": "Abra como extensão para capturar"
+  },
+  "pageCantCapture": {
+    "message": "Esta página não permite captura"
+  },
+  "cantStartHere": {
+    "message": "Não foi possível iniciar nesta página"
+  },
+  "pageFallback": {
+    "message": "Página"
+  },
+  "labelCopied": {
+    "message": "$P1$ copiado",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyLabelHex": {
+    "message": "Copiar $P1$ $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "colorsFound": {
+    "message": "$P1$ cores encontradas",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openRegularSite": {
+    "message": "Abra um site comum para analisar"
+  },
+  "cantAnalyze": {
+    "message": "Não foi possível analisar esta página"
+  },
+  "settingsInExtension": {
+    "message": "Configurações disponíveis na extensão"
+  },
+  "shortcutsHint": {
+    "message": "Atalhos: ⌥⇧P e ⌥⇧I"
+  },
+  "paletteExported": {
+    "message": "Paleta exportada"
+  },
+  "clickAgainToClear": {
+    "message": "Clique novamente para limpar a paleta"
+  },
+  "pageUpdated": {
+    "message": "Página atualizada"
+  },
+  "colorsSaved": {
+    "message": "$P1$ cores salvas na paleta",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "colorsAlreadySaved": {
+    "message": "Essas cores já estão na paleta"
+  },
+  "cantLoad": {
+    "message": "Não foi possível carregar o Chroma"
+  },
+  "optionsTitle": {
+    "message": "Chroma — Configurações"
+  },
+  "sectionsNav": {
+    "message": "Seções"
+  },
+  "navAppearance": {
+    "message": "Aparência"
+  },
+  "navCapture": {
+    "message": "Captura"
+  },
+  "navShortcuts": {
+    "message": "Atalhos"
+  },
+  "navData": {
+    "message": "Dados"
+  },
+  "navAbout": {
+    "message": "Sobre"
+  },
+  "extensionActive": {
+    "message": "Extensão ativa"
+  },
+  "crumbSettings": {
+    "message": "configurações"
+  },
+  "editShortcuts": {
+    "message": "Editar atalhos"
+  },
+  "optionsHeroTitle": {
+    "message": "Configurações"
+  },
+  "optionsHeroBody": {
+    "message": "Ajuste como o Chroma captura, salva e exibe cores. As mudanças são aplicadas na hora."
+  },
+  "secAppearance": {
+    "message": "01 · Aparência"
+  },
+  "themeTitle": {
+    "message": "Tema da interface"
+  },
+  "themeBody": {
+    "message": "Escolha como o popup, o inspetor e esta página aparecem."
+  },
+  "themeDark": {
+    "message": "Escuro"
+  },
+  "themeDarkNote": {
+    "message": "padrão Dokploy"
+  },
+  "themeLight": {
+    "message": "Claro"
+  },
+  "themeLightNote": {
+    "message": "para ambientes claros"
+  },
+  "themeSystem": {
+    "message": "Sistema"
+  },
+  "themeSystemNote": {
+    "message": "segue o SO"
+  },
+  "secCapture": {
+    "message": "02 · Captura"
+  },
+  "behaviorTitle": {
+    "message": "Comportamento"
+  },
+  "behaviorBody": {
+    "message": "Defina o formato padrão, a ampliação e o que acontece depois de cada captura."
+  },
+  "iconActionTitle": {
+    "message": "Ação ao clicar no ícone"
+  },
+  "iconActionBody": {
+    "message": "O que acontece ao clicar no ícone do Chroma na barra do Chrome."
+  },
+  "defaultFormat": {
+    "message": "Formato padrão"
+  },
+  "defaultFormatBody": {
+    "message": "Valor copiado ao clicar no conta-gotas."
+  },
+  "defaultFormatToast": {
+    "message": "Formato padrão: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "initialZoom": {
+    "message": "Ampliação inicial"
+  },
+  "initialZoomBody": {
+    "message": "Zoom da lupa ao abrir o conta-gotas. Ajuste também com o scroll."
+  },
+  "autoCopy": {
+    "message": "Copiar automaticamente"
+  },
+  "autoCopyBody": {
+    "message": "Copia o valor assim que você escolhe a cor."
+  },
+  "autoSave": {
+    "message": "Salvar na paleta automaticamente"
+  },
+  "autoSaveBody": {
+    "message": "Cada captura é adicionada à sua paleta. Cópias do inspetor não entram."
+  },
+  "iconActionPanelToast": {
+    "message": "Clique no ícone: abrir painel"
+  },
+  "iconActionPickerToast": {
+    "message": "Clique no ícone: conta-gotas"
+  },
+  "secShortcuts": {
+    "message": "03 · Atalhos"
+  },
+  "hotkeysTitle": {
+    "message": "Teclas rápidas"
+  },
+  "hotkeysBody": {
+    "message": "Capture sem abrir o painel. Os atalhos podem ser trocados no Chrome."
+  },
+  "scOpenPanel": {
+    "message": "Abrir o painel do Chroma"
+  },
+  "scPick": {
+    "message": "Capturar cor da página"
+  },
+  "scInspect": {
+    "message": "Inspecionar elemento"
+  },
+  "scCancel": {
+    "message": "Cancelar captura"
+  },
+  "scFormat": {
+    "message": "Copiar formato específico"
+  },
+  "scInEyedropper": {
+    "message": "no conta-gotas"
+  },
+  "secData": {
+    "message": "04 · Dados"
+  },
+  "dataTitle": {
+    "message": "Sua paleta"
+  },
+  "dataBody": {
+    "message": "Tudo fica salvo localmente, no seu navegador. Nada é enviado para servidores."
+  },
+  "savedPalette": {
+    "message": "Paleta salva"
+  },
+  "pinnedColors": {
+    "message": "cores fixadas"
+  },
+  "latestPicks": {
+    "message": "últimas capturas"
+  },
+  "exportPaletteBody": {
+    "message": "Baixa um arquivo .css com variáveis <span class=\"mono\">--chroma-*</span>."
+  },
+  "clearPaletteBody": {
+    "message": "Remove todas as cores salvas. Os recentes continuam."
+  },
+  "clearRecent": {
+    "message": "Limpar recentes"
+  },
+  "clearRecentBody": {
+    "message": "Remove o histórico de capturas recentes."
+  },
+  "paletteExportedFile": {
+    "message": "Paleta exportada como chroma-palette.css"
+  },
+  "noRecent": {
+    "message": "Nenhuma captura recente"
+  },
+  "recentCleared": {
+    "message": "Recentes limpos"
+  },
+  "secAbout": {
+    "message": "05 · Sobre"
+  },
+  "aboutBody": {
+    "message": "Um color picker para Chrome com a calma de um painel de administração."
+  },
+  "aboutTagline": {
+    "message": "Conta-gotas, inspetor de elementos, paleta, gradientes e análise de página."
+  },
+  "aboutPermissions": {
+    "message": "Permissões:"
+  },
+  "aboutInterface": {
+    "message": "Interface:"
+  },
+  "aboutInterfaceValue": {
+    "message": "inspirada em shadcn/ui + Dokploy"
+  },
+  "aboutData": {
+    "message": "Dados:"
+  },
+  "aboutDataValue": {
+    "message": "100% locais, sem telemetria"
+  },
+  "cantLoadSettings": {
+    "message": "Não foi possível carregar as configurações"
+  },
+  "ovCopied": {
+    "message": "Copiado"
+  },
+  "ovCantCapture": {
+    "message": "— esta página não permite captura"
+  },
+  "ovReadFailed": {
+    "message": "— falha ao ler a captura"
+  },
+  "ovEyedropper": {
+    "message": "Conta-gotas"
+  },
+  "ovMagHint": {
+    "message": "<b>Clique</b> copia · <b>scroll</b> zoom"
+  },
+  "ovInspectHint": {
+    "message": "Clique no elemento copia a cor de fundo"
+  },
+  "ovNoColors": {
+    "message": "Nenhuma cor visível neste elemento"
+  },
+  "ovGradientCss": {
+    "message": "CSS do gradiente"
+  },
+  "ovNoBackground": {
+    "message": "— elemento sem cor de fundo"
+  },
+  "ovCantOpenPicker": {
+    "message": "— não foi possível abrir o conta-gotas"
+  },
+  "ovCantOpenInspector": {
+    "message": "— não foi possível abrir o inspetor"
+  }
+}

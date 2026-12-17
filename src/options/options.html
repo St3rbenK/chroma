@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="en" data-theme="dark" data-i18n-doctitle="optionsTitle">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Chroma — Configurações</title>
+    <title>Chroma — Settings</title>
     <link rel="stylesheet" href="../shared/theme.css" />
     <link rel="stylesheet" href="options.css" />
   </head>
@@ -20,49 +20,49 @@
           </span>
         </div>
 
-        <nav class="side-nav" aria-label="Seções">
+        <nav class="side-nav" data-i18n-aria="sectionsNav">
           <button class="side-link is-active" data-target="appearance">
-            <svg class="ico"><use href="#i-sun" /></svg><span>Aparência</span>
+            <svg class="ico"><use href="#i-sun" /></svg><span data-i18n="navAppearance">Appearance</span>
           </button>
           <button class="side-link" data-target="capture">
-            <svg class="ico"><use href="#i-sliders" /></svg><span>Captura</span>
+            <svg class="ico"><use href="#i-sliders" /></svg><span data-i18n="navCapture">Capture</span>
           </button>
           <button class="side-link" data-target="shortcuts">
-            <svg class="ico"><use href="#i-keyboard" /></svg><span>Atalhos</span>
+            <svg class="ico"><use href="#i-keyboard" /></svg><span data-i18n="navShortcuts">Shortcuts</span>
           </button>
           <button class="side-link" data-target="data">
-            <svg class="ico"><use href="#i-database" /></svg><span>Dados</span>
+            <svg class="ico"><use href="#i-database" /></svg><span data-i18n="navData">Data</span>
           </button>
           <button class="side-link" data-target="about">
-            <svg class="ico"><use href="#i-info" /></svg><span>Sobre</span>
+            <svg class="ico"><use href="#i-info" /></svg><span data-i18n="navAbout">About</span>
           </button>
         </nav>
 
         <div class="side-foot">
-          <div class="side-status"><span class="status-dot"></span><span>Extensão ativa</span></div>
+          <div class="side-status"><span class="status-dot"></span><span data-i18n="extensionActive">Extension active</span></div>
           <span class="side-note">Manifest V3 · Chromium</span>
         </div>
       </aside>
 
       <main class="main">
         <header class="main-head">
-          <div class="crumbs"><span>Chroma</span><span class="crumb-sep">/</span><span class="mono">configurações</span></div>
+          <div class="crumbs"><span>Chroma</span><span class="crumb-sep">/</span><span class="mono" data-i18n="crumbSettings">settings</span></div>
           <button class="btn btn-secondary btn-sm" id="btn-shortcuts-page">
-            <svg class="ico ico-sm"><use href="#i-keyboard" /></svg><span>Editar atalhos</span>
+            <svg class="ico ico-sm"><use href="#i-keyboard" /></svg><span data-i18n="editShortcuts">Edit shortcuts</span>
           </button>
         </header>
 
         <div class="main-inner">
           <section class="hero">
-            <h1>Configurações</h1>
-            <p>Ajuste como o Chroma captura, salva e exibe cores. As mudanças são aplicadas na hora.</p>
+            <h1 data-i18n="optionsHeroTitle">Settings</h1>
+            <p data-i18n="optionsHeroBody"></p>
           </section>
 
           <section class="section" id="appearance">
             <div class="section-title">
-              <span class="label">01 · Aparência</span>
-              <h2>Tema da interface</h2>
-              <p>Escolha como o popup, o inspetor e esta página aparecem.</p>
+              <span class="label" data-i18n="secAppearance">01 · Appearance</span>
+              <h2 data-i18n="themeTitle">Interface theme</h2>
+              <p data-i18n="themeBody"></p>
             </div>
             <div class="card theme-card">
               <div class="theme-options" id="theme-options">
@@ -70,19 +70,19 @@
                   <span class="theme-preview theme-dark">
                     <span class="tp-panel"></span>
                   </span>
-                  <span class="theme-label"><span>Escuro</span><span class="theme-note">padrão Dokploy</span></span>
+                  <span class="theme-label"><span data-i18n="themeDark">Dark</span><span class="theme-note" data-i18n="themeDarkNote">Dokploy default</span></span>
                 </button>
                 <button class="theme-option" data-theme-option="light">
                   <span class="theme-preview theme-light">
                     <span class="tp-panel"></span>
                   </span>
-                  <span class="theme-label"><span>Claro</span><span class="theme-note">para ambientes claros</span></span>
+                  <span class="theme-label"><span data-i18n="themeLight">Light</span><span class="theme-note" data-i18n="themeLightNote">for bright rooms</span></span>
                 </button>
                 <button class="theme-option" data-theme-option="system">
                   <span class="theme-preview theme-system">
                     <span class="tp-panel"></span>
                   </span>
-                  <span class="theme-label"><span>Sistema</span><span class="theme-note">segue o SO</span></span>
+                  <span class="theme-label"><span data-i18n="themeSystem">System</span><span class="theme-note" data-i18n="themeSystemNote">follows your OS</span></span>
                 </button>
               </div>
             </div>
@@ -90,139 +90,139 @@
 
           <section class="section" id="capture">
             <div class="section-title">
-              <span class="label">02 · Captura</span>
-              <h2>Comportamento</h2>
-              <p>Defina o formato padrão, a ampliação e o que acontece depois de cada captura.</p>
+              <span class="label" data-i18n="secCapture">02 · Capture</span>
+              <h2 data-i18n="behaviorTitle">Behavior</h2>
+              <p data-i18n="behaviorBody"></p>
             </div>
             <div class="card settings-card">
               <div class="setting-row">
                 <div class="setting-text">
-                  <strong>Ação ao clicar no ícone</strong>
-                  <span>O que acontece ao clicar no ícone do Chroma na barra do Chrome.</span>
+                  <strong data-i18n="iconActionTitle">Icon click action</strong>
+                  <span data-i18n="iconActionBody"></span>
                 </div>
-                <div class="segmented" id="icon-action-options" role="group" aria-label="Ação ao clicar no ícone">
-                  <button type="button" data-icon-action="picker" aria-pressed="true">Conta-gotas</button>
-                  <button type="button" data-icon-action="panel" aria-pressed="false">Painel</button>
+                <div class="segmented" id="icon-action-options" role="group" data-i18n-aria="iconActionTitle">
+                  <button type="button" data-icon-action="picker" aria-pressed="true" data-i18n="eyedropper">Eyedropper</button>
+                  <button type="button" data-icon-action="panel" aria-pressed="false" data-i18n="panel">Panel</button>
                 </div>
               </div>
 
               <div class="setting-row">
                 <div class="setting-text">
-                  <strong>Formato padrão</strong>
-                  <span>Valor copiado ao clicar no conta-gotas.</span>
+                  <strong data-i18n="defaultFormat">Default format</strong>
+                  <span data-i18n="defaultFormatBody"></span>
                 </div>
-                <div class="segmented" id="format-options" role="group" aria-label="Formato padrão"></div>
+                <div class="segmented" id="format-options" role="group" data-i18n-aria="defaultFormat"></div>
               </div>
 
               <div class="setting-row">
                 <div class="setting-text">
-                  <strong>Ampliação inicial</strong>
-                  <span>Zoom da lupa ao abrir o conta-gotas. Ajuste também com o scroll.</span>
+                  <strong data-i18n="initialZoom">Initial zoom</strong>
+                  <span data-i18n="initialZoomBody"></span>
                 </div>
                 <div class="range-control">
-                  <input type="range" id="zoom-input" min="4" max="24" step="1" value="12" aria-label="Ampliação inicial" />
+                  <input type="range" id="zoom-input" min="4" max="24" step="1" value="12" data-i18n-aria="initialZoom" />
                   <span class="badge mono" id="zoom-value">12×</span>
                 </div>
               </div>
 
               <div class="setting-row">
                 <div class="setting-text">
-                  <strong>Copiar automaticamente</strong>
-                  <span>Copia o valor assim que você escolhe a cor.</span>
+                  <strong data-i18n="autoCopy">Copy automatically</strong>
+                  <span data-i18n="autoCopyBody"></span>
                 </div>
-                <button class="switch" role="switch" aria-checked="true" data-setting="autoCopy" aria-label="Copiar automaticamente"></button>
+                <button class="switch" role="switch" aria-checked="true" data-setting="autoCopy" data-i18n-aria="autoCopy"></button>
               </div>
 
               <div class="setting-row">
                 <div class="setting-text">
-                  <strong>Salvar na paleta automaticamente</strong>
-                  <span>Cada captura é adicionada à sua paleta. Cópias do inspetor não entram.</span>
+                  <strong data-i18n="autoSave">Save to palette automatically</strong>
+                  <span data-i18n="autoSaveBody"></span>
                 </div>
-                <button class="switch" role="switch" aria-checked="true" data-setting="autoSave" aria-label="Salvar na paleta automaticamente"></button>
+                <button class="switch" role="switch" aria-checked="true" data-setting="autoSave" data-i18n-aria="autoSave"></button>
               </div>
             </div>
           </section>
 
           <section class="section" id="shortcuts">
             <div class="section-title">
-              <span class="label">03 · Atalhos</span>
-              <h2>Teclas rápidas</h2>
-              <p>Capture sem abrir o painel. Os atalhos podem ser trocados no Chrome.</p>
+              <span class="label" data-i18n="secShortcuts">03 · Shortcuts</span>
+              <h2 data-i18n="hotkeysTitle">Hotkeys</h2>
+              <p data-i18n="hotkeysBody"></p>
             </div>
             <div class="card shortcuts-card">
               <div class="shortcut-row">
-                <span>Abrir o painel do Chroma</span>
+                <span data-i18n="scOpenPanel">Open the Chroma panel</span>
                 <span class="keys"><kbd class="kbd">Alt</kbd><kbd class="kbd">Shift</kbd><kbd class="kbd">C</kbd></span>
               </div>
               <div class="shortcut-row">
-                <span>Capturar cor da página</span>
+                <span data-i18n="scPick">Pick color from page</span>
                 <span class="keys"><kbd class="kbd">Alt</kbd><kbd class="kbd">Shift</kbd><kbd class="kbd">P</kbd></span>
               </div>
               <div class="shortcut-row">
-                <span>Inspecionar elemento</span>
+                <span data-i18n="scInspect">Inspect element</span>
                 <span class="keys"><kbd class="kbd">Alt</kbd><kbd class="kbd">Shift</kbd><kbd class="kbd">I</kbd></span>
               </div>
               <div class="shortcut-row">
-                <span>Cancelar captura</span>
+                <span data-i18n="scCancel">Cancel picking</span>
                 <span class="keys"><kbd class="kbd">Esc</kbd></span>
               </div>
               <div class="shortcut-row">
-                <span>Copiar formato específico</span>
-                <span class="keys"><kbd class="kbd">1</kbd><span class="muted">–</span><kbd class="kbd">5</kbd><span class="muted shortcut-hint">no conta-gotas</span></span>
+                <span data-i18n="scFormat">Copy a specific format</span>
+                <span class="keys"><kbd class="kbd">1</kbd><span class="muted">–</span><kbd class="kbd">5</kbd><span class="muted shortcut-hint" data-i18n="scInEyedropper">in the eyedropper</span></span>
               </div>
             </div>
           </section>
 
           <section class="section" id="data">
             <div class="section-title">
-              <span class="label">04 · Dados</span>
-              <h2>Sua paleta</h2>
-              <p>Tudo fica salvo localmente, no seu navegador. Nada é enviado para servidores.</p>
+              <span class="label" data-i18n="secData">04 · Data</span>
+              <h2 data-i18n="dataTitle">Your palette</h2>
+              <p data-i18n="dataBody"></p>
             </div>
             <div class="stat-grid">
               <div class="card stat-card">
-                <span class="label">Paleta salva</span>
+                <span class="label" data-i18n="savedPalette">Saved palette</span>
                 <strong class="stat-value mono" id="palette-count">0</strong>
-                <span class="stat-note">cores fixadas</span>
+                <span class="stat-note" data-i18n="pinnedColors">pinned colors</span>
               </div>
               <div class="card stat-card">
-                <span class="label">Recentes</span>
+                <span class="label" data-i18n="recent">Recent</span>
                 <strong class="stat-value mono" id="recent-count">0</strong>
-                <span class="stat-note">últimas capturas</span>
+                <span class="stat-note" data-i18n="latestPicks">latest picks</span>
               </div>
             </div>
             <div class="card data-card">
               <div class="data-row">
                 <div class="setting-text">
-                  <strong>Exportar paleta</strong>
-                  <span>Baixa um arquivo .css com variáveis <span class="mono">--chroma-*</span>.</span>
+                  <strong data-i18n="exportPalette">Export palette</strong>
+                  <span data-i18n-html="exportPaletteBody"></span>
                 </div>
                 <button class="btn btn-secondary btn-sm" id="btn-export">
-                  <svg class="ico ico-sm"><use href="#i-download" /></svg><span>Exportar .css</span>
+                  <svg class="ico ico-sm"><use href="#i-download" /></svg><span data-i18n="exportCss">Export .css</span>
                 </button>
               </div>
               <div class="data-row">
                 <div class="setting-text">
-                  <strong>Limpar paleta</strong>
-                  <span>Remove todas as cores salvas. Os recentes continuam.</span>
+                  <strong data-i18n="clearPalette">Clear palette</strong>
+                  <span data-i18n="clearPaletteBody"></span>
                 </div>
-                <button class="btn btn-danger btn-sm" id="btn-clear-palette">Limpar</button>
+                <button class="btn btn-danger btn-sm" id="btn-clear-palette" data-i18n="clear">Clear</button>
               </div>
               <div class="data-row">
                 <div class="setting-text">
-                  <strong>Limpar recentes</strong>
-                  <span>Remove o histórico de capturas recentes.</span>
+                  <strong data-i18n="clearRecent">Clear recent</strong>
+                  <span data-i18n="clearRecentBody"></span>
                 </div>
-                <button class="btn btn-danger btn-sm" id="btn-clear-recent">Limpar</button>
+                <button class="btn btn-danger btn-sm" id="btn-clear-recent" data-i18n="clear">Clear</button>
               </div>
             </div>
           </section>
 
           <section class="section" id="about">
             <div class="section-title">
-              <span class="label">05 · Sobre</span>
+              <span class="label" data-i18n="secAbout">05 · About</span>
               <h2>Chroma</h2>
-              <p>Um color picker para Chrome com a calma de um painel de administração.</p>
+              <p data-i18n="aboutBody"></p>
             </div>
             <div class="card about-card">
               <div class="about-head">
@@ -231,13 +231,13 @@
                 </span>
                 <div class="about-text">
                   <strong>Chroma <span class="badge mono" id="about-version">1.1.0</span></strong>
-                  <span>Conta-gotas, inspetor de elementos, paleta, gradientes e análise de página.</span>
+                  <span data-i18n="aboutTagline"></span>
                 </div>
               </div>
               <div class="about-meta">
-                <span><span class="muted">Permissões:</span> activeTab, scripting, storage, contextMenus, clipboardWrite</span>
-                <span><span class="muted">Interface:</span> inspirada em shadcn/ui + Dokploy</span>
-                <span><span class="muted">Dados:</span> 100% locais, sem telemetria</span>
+                <span><span class="muted" data-i18n="aboutPermissions">Permissions:</span> activeTab, scripting, storage, contextMenus, clipboardWrite</span>
+                <span><span class="muted" data-i18n="aboutInterface">Interface:</span> <span data-i18n="aboutInterfaceValue"></span></span>
+                <span><span class="muted" data-i18n="aboutData">Data:</span> <span data-i18n="aboutDataValue"></span></span>
               </div>
             </div>
           </section>

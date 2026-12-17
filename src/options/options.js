@@ -1,5 +1,6 @@
 import { FORMATS } from '../shared/color.js';
 import { mountIcons } from '../shared/icons.js';
+import { t, applyI18n } from '../shared/i18n.js';
 
 mountIcons();
 
@@ -99,7 +100,7 @@ function renderFormats() {
     btn.addEventListener('click', () => {
       saveSettings({ format: fmt.id });
       renderFormats();
-      toast(`Formato padrão: ${fmt.label}`, 'info');
+      toast(t('defaultFormatToast', fmt.label), 'info');
     });
     wrap.append(btn);
   }
@@ -141,7 +142,7 @@ function renderAll() {
 
 function exportPalette() {
   if (!state.colors.length) {
-    toast('Sua paleta está vazia', 'info');
+    toast(t('paletteEmpty'), 'info');
     return;
   }
   const lines = state.colors.map((hex, i) => `  --chroma-${i + 1}: ${hex.toUpperCase()};`);
@@ -155,53 +156,53 @@ function exportPalette() {
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  toast('Paleta exportada como chroma-palette.css');
+  toast(t('paletteExportedFile'));
 }
 
 function clearPalette() {
   const btn = $('#btn-clear-palette');
   if (!state.colors.length) {
-    toast('Sua paleta já está vazia', 'info');
+    toast(t('paletteAlreadyEmpty'), 'info');
     return;
   }
   if (!state.confirm.palette) {
     state.confirm.palette = true;
-    btn.textContent = 'Confirmar?';
+    btn.textContent = t('confirmQ');
     setTimeout(() => {
       state.confirm.palette = false;
-      btn.textContent = 'Limpar';
+      btn.textContent = t('clear');
     }, 2600);
     return;
   }
   state.confirm.palette = false;
-  btn.textContent = 'Limpar';
+  btn.textContent = t('clear');
   state.colors = [];
   persist('chroma:colors', []);
   renderCounts();
-  toast('Paleta limpa');
+  toast(t('paletteCleared'));
 }
 
 function clearRecent() {
   const btn = $('#btn-clear-recent');
   if (!state.recent.length) {
-    toast('Nenhuma captura recente', 'info');
+    toast(t('noRecent'), 'info');
     return;
   }
   if (!state.confirm.recent) {
     state.confirm.recent = true;
-    btn.textContent = 'Confirmar?';
+    btn.textContent = t('confirmQ');
     setTimeout(() => {
       state.confirm.recent = false;
-      btn.textContent = 'Limpar';
+      btn.textContent = t('clear');
     }, 2600);
     return;
   }
   state.confirm.recent = false;
-  btn.textContent = 'Limpar';
+  btn.textContent = t('clear');
   state.recent = [];
   persist('chroma:recent', []);
   renderCounts();
-  toast('Recentes limpos');
+  toast(t('recentCleared'));
 }
 
 /* --------------------------------- bindings -------------------------------- */
@@ -220,7 +221,7 @@ function bindEvents() {
       const action = btn.dataset.iconAction === 'panel' ? 'panel' : 'picker';
       saveSettings({ iconAction: action });
       renderIconAction();
-      toast(action === 'panel' ? 'Clique no ícone: abrir painel' : 'Clique no ícone: conta-gotas', 'info');
+      toast(action === 'panel' ? t('iconActionPanelToast') : t('iconActionPickerToast'), 'info');
     });
   });
 
@@ -245,7 +246,7 @@ function bindEvents() {
 
   const openShortcuts = () => {
     if (HAS_CHROME) chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }).catch(() => {});
-    else toast('Atalhos gerenciados pelo Chrome', 'info');
+    else toast(t('shortcutsByChrome'), 'info');
   };
   $('#btn-shortcuts-page').addEventListener('click', openShortcuts);
 
@@ -298,6 +299,7 @@ function bindEvents() {
 /* ---------------------------------- boot ----------------------------------- */
 
 async function init() {
+  applyI18n();
   const stored = await readStore();
   state.settings = stored.settings;
   state.colors = stored.colors;
@@ -319,4 +321,4 @@ async function init() {
   bindEvents();
 }
 
-init().catch(() => toast('Não foi possível carregar as configurações', 'error'));
+init().catch(() => toast(t('cantLoadSettings'), 'error'));

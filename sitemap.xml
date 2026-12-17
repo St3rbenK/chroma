@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://st3rbenk.github.io/chroma/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://st3rbenk.github.io/chroma/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://st3rbenk.github.io/chroma/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://st3rbenk.github.io/chroma/" />
+  </url>
+  <url>
+    <loc>https://st3rbenk.github.io/chroma/pt-br/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://st3rbenk.github.io/chroma/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://st3rbenk.github.io/chroma/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://st3rbenk.github.io/chroma/" />
+  </url>
+  <url>
+    <loc>https://st3rbenk.github.io/chroma/store/privacy-policy.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://st3rbenk.github.io/chroma/store/privacy-policy.html" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://st3rbenk.github.io/chroma/store/privacy-policy.pt-br.html" />
+  </url>
+  <url>
+    <loc>https://st3rbenk.github.io/chroma/store/privacy-policy.pt-br.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://st3rbenk.github.io/chroma/store/privacy-policy.html" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://st3rbenk.github.io/chroma/store/privacy-policy.pt-br.html" />
+  </url>
+</urlset>

@@ -37,17 +37,17 @@ function createMenus() {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: MENU_PICK,
-      title: 'Capturar cor com Chroma',
+      title: chrome.i18n.getMessage('menuPick'),
       contexts: ['page', 'frame', 'selection', 'link', 'image', 'video', 'audio'],
     });
     chrome.contextMenus.create({
       id: MENU_INSPECT,
-      title: 'Inspecionar cores do elemento',
+      title: chrome.i18n.getMessage('menuInspect'),
       contexts: ['page', 'frame', 'selection', 'link', 'image'],
     });
     chrome.contextMenus.create({
       id: MENU_PANEL,
-      title: 'Abrir painel do Chroma',
+      title: chrome.i18n.getMessage('menuPanel'),
       contexts: ['page', 'frame', 'selection', 'link', 'image'],
     });
   });
@@ -58,7 +58,7 @@ async function applyAction() {
   try {
     await chrome.action.setPopup({ popup: '' });
     await chrome.action.setTitle({
-      title: settings.iconAction === 'panel' ? 'Chroma — abrir painel' : 'Chroma — capturar cor',
+      title: chrome.i18n.getMessage(settings.iconAction === 'panel' ? 'actionTitlePanel' : 'actionTitlePick'),
     });
   } catch {
     /* noop */

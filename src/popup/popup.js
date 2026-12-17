@@ -9,6 +9,7 @@ import {
   wcagGrade,
 } from '../shared/color.js';
 import { mountIcons } from '../shared/icons.js';
+import { t, plural, applyI18n } from '../shared/i18n.js';
 
 mountIcons();
 
@@ -58,11 +59,11 @@ const FALLBACK_FAVICON = `data:image/svg+xml;utf8,${encodeURIComponent(
 )}`;
 
 const GRADIENT_PRESETS = [
-  { name: 'Pôr do sol', start: '#f97316', end: '#8b5cf6' },
-  { name: 'Oceano', start: '#22d3ee', end: '#3b82f6' },
-  { name: 'Neon', start: '#a3e635', end: '#22d3ee' },
-  { name: 'Rosé', start: '#f43f5e', end: '#facc15' },
-  { name: 'Menta', start: '#34d399', end: '#facc15' },
+  { name: t('presetSunset'), start: '#f97316', end: '#8b5cf6' },
+  { name: t('presetOcean'), start: '#22d3ee', end: '#3b82f6' },
+  { name: t('presetNeon'), start: '#a3e635', end: '#22d3ee' },
+  { name: t('presetRose'), start: '#f43f5e', end: '#facc15' },
+  { name: t('presetMint'), start: '#34d399', end: '#facc15' },
 ];
 
 const state = {
@@ -135,9 +136,9 @@ async function copyValue(text, { swatch = '', label = '' } = {}) {
   const ok = await copyText(text);
   if (ok) {
     const preview = text.length <= 52 ? ` <span class="mono" style="color:var(--muted)">${text}</span>` : '';
-    toast(`${label || 'Copiado'}${preview}`, 'success', { swatch });
+    toast(`${label || t('copied')}${preview}`, 'success', { swatch });
   } else {
-    toast('Não foi possível copiar', 'error');
+    toast(t('copyFailed'), 'error');
   }
   return ok;
 }
@@ -194,6 +195,7 @@ function applyTheme() {
 /* ---------------------------------- init ---------------------------------- */
 
 async function init() {
+  applyI18n();
   const stored = await readStore();
   state.settings = stored.settings;
   state.colors = stored.colors.map((hex) => rgbToHex(hexToRgb(hex))).filter(Boolean);
@@ -285,7 +287,7 @@ function renderFormats() {
     btn.type = 'button';
     btn.dataset.format = fmt.id;
     btn.textContent = fmt.label;
-    btn.title = `Formato ${fmt.label} (${fmt.key})`;
+    btn.title = t('formatTitle', [fmt.label, fmt.key]);
     btn.setAttribute('aria-pressed', String(fmt.id === state.format));
     if (fmt.id === state.format) btn.classList.add('is-active');
     btn.addEventListener('click', () => setFormat(fmt.id));
@@ -305,7 +307,7 @@ function renderCurrent() {
   const rgb = state.last || { r: 0, g: 0, b: 0 };
   const hex = currentHex();
   $('#current-swatch-fill').style.background = hex;
-  $('#current-swatch').title = `Copiar ${cap(hex)}`;
+  $('#current-swatch').title = t('copyHex', cap(hex));
 
   const value = currentValue();
   const valueEl = $('#current-value');
@@ -317,7 +319,7 @@ function renderCurrent() {
   const saveBtn = $('#btn-save-current');
   saveBtn.disabled = saved;
   saveBtn.classList.toggle('is-saved', saved);
-  saveBtn.title = saved ? 'Salvo na paleta' : 'Salvar na paleta';
+  saveBtn.title = saved ? t('savedToPalette') : t('saveToPalette');
   saveBtn.setAttribute('aria-label', saveBtn.title);
   saveBtn.innerHTML = `<svg class="ico ico-sm"><use href="#${saved ? 'i-check' : 'i-bookmark-plus'}"></use></svg>`;
 
@@ -354,7 +356,7 @@ function addColor(input, { silent = false } = {}) {
   renderPalette();
   renderCurrent();
   if (!silent) {
-    toast(exists ? 'Cor movida para o topo da paleta' : 'Cor adicionada à paleta', 'success', { swatch: hex });
+    toast(exists ? t('colorMovedTop') : t('colorAdded'), 'success', { swatch: hex });
   }
   return !exists;
 }
@@ -364,7 +366,7 @@ function removeColor(hex) {
   saveColors();
   renderPalette();
   renderCurrent();
-  toast('Cor removida', 'info');
+  toast(t('colorRemoved'), 'info');
 }
 
 function paletteCss() {
@@ -383,12 +385,12 @@ function renderPalette() {
     tile.className = 'swatch-tile';
     tile.tabIndex = 0;
     tile.setAttribute('role', 'button');
-    tile.setAttribute('aria-label', `Copiar ${cap(hex)}`);
+    tile.setAttribute('aria-label', t('copyHex', cap(hex)));
     tile.innerHTML = `
       <span class="tile-color" style="background:${hex}"></span>
       <div class="tile-actions">
-        <button type="button" data-act="copy" title="Copiar">${icon('i-copy', 'ico')}</button>
-        <button type="button" data-act="remove" class="is-danger" title="Remover">${icon('i-trash', 'ico')}</button>
+        <button type="button" data-act="copy" title="${t('copy')}">${icon('i-copy', 'ico')}</button>
+        <button type="button" data-act="remove" class="is-danger" title="${t('remove')}">${icon('i-trash', 'ico')}</button>
       </div>`;
     tile.addEventListener('click', (event) => {
       const btn = event.target.closest('button');
@@ -411,7 +413,7 @@ function renderPalette() {
 
   grid.hidden = count === 0;
   empty.hidden = count > 0;
-  $('#palette-count').textContent = `${count} ${count === 1 ? 'cor' : 'cores'}`;
+  $('#palette-count').textContent = plural(count, 'colorsOne', 'colorsMany');
   $('#tab-palette-count').textContent = String(count);
   $('#tab-palette-count').classList.toggle('has-count', count > 0);
 }
@@ -431,8 +433,8 @@ function renderRecents() {
     btn.type = 'button';
     btn.className = 'recent-swatch';
     btn.style.background = hex;
-    btn.title = `Copiar ${cap(hex)}`;
-    btn.setAttribute('aria-label', `Copiar ${cap(hex)}`);
+    btn.title = t('copyHex', cap(hex));
+    btn.setAttribute('aria-label', t('copyHex', cap(hex)));
     btn.addEventListener('click', () => copyHex(hex));
     strip.append(btn);
   }
@@ -452,8 +454,8 @@ function renderPaletteRecents() {
     btn.type = 'button';
     btn.className = 'recent-swatch';
     btn.style.background = hex;
-    btn.title = `Salvar ${cap(hex)} na paleta`;
-    btn.setAttribute('aria-label', `Salvar ${cap(hex)} na paleta`);
+    btn.title = t('saveHexToPalette', cap(hex));
+    btn.setAttribute('aria-label', t('saveHexToPalette', cap(hex)));
     btn.addEventListener('click', () => addColor(hex));
     strip.append(btn);
   }
@@ -538,12 +540,12 @@ async function ensureContent(tabId) {
 
 async function startCapture(mode) {
   if (!HAS_CHROME) {
-    toast('Abra como extensão para capturar', 'info');
+    toast(t('openAsExtension'), 'info');
     return;
   }
   const tab = await getActiveTab();
   if (!tab || isRestricted(tab.url)) {
-    toast('Esta página não permite captura', 'error');
+    toast(t('pageCantCapture'), 'error');
     return;
   }
   try {
@@ -559,7 +561,7 @@ async function startCapture(mode) {
     focusTab(tab);
     if (!PANEL) setTimeout(() => window.close(), 80);
   } catch {
-    toast('Não foi possível iniciar nesta página', 'error');
+    toast(t('cantStartHere'), 'error');
   }
 }
 
@@ -600,14 +602,14 @@ function renderPageInfo() {
     if (btn) btn.disabled = restricted;
   }
   if (restricted) {
-    $('#page-title').textContent = 'Página não acessível';
+    $('#page-title').textContent = t('pageNotAccessible');
     $('#page-host').textContent = 'chrome://';
     $('#page-favicon').src = FALLBACK_FAVICON;
     $('#page-base-colors').hidden = true;
     return;
   }
-  const info = state.pageInfo || (PREVIEW ? DEMO_INFO : { title: 'Carregando…', host: '', favicon: '' });
-  $('#page-title').textContent = info.title || info.host || 'Página';
+  const info = state.pageInfo || (PREVIEW ? DEMO_INFO : { title: t('loading'), host: '', favicon: '' });
+  $('#page-title').textContent = info.title || info.host || t('pageFallback');
   $('#page-host').textContent = info.host || '';
   const img = $('#page-favicon');
   img.src = info.favicon || FALLBACK_FAVICON;
@@ -631,8 +633,8 @@ function renderBaseColors(info) {
     return;
   }
   const entries = [
-    ['Fundo', info.bg],
-    ['Texto', info.fg],
+    [t('background'), info.bg],
+    [t('text'), info.fg],
   ]
     .map(([label, raw]) => [label, hexToRgb(raw)])
     .filter(([, rgb]) => rgb)
@@ -646,15 +648,15 @@ function renderBaseColors(info) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'base-chip';
-    btn.title = `Copiar ${cap(hex)}`;
-    btn.setAttribute('aria-label', `Copiar ${label} ${cap(hex)}`);
+    btn.title = t('copyHex', cap(hex));
+    btn.setAttribute('aria-label', t('copyLabelHex', [label, cap(hex)]));
     btn.innerHTML = `
       <span class="base-swatch" style="background:${hex}"></span>
       <span class="base-meta"><span class="label">${label}</span><span class="mono">${cap(hex)}</span></span>
       ${icon('i-copy', 'ico')}`;
     btn.addEventListener('click', async () => {
       setCurrent(hex);
-      await copyValue(hex, { swatch: hex, label: `${label} copiado` });
+      await copyValue(hex, { swatch: hex, label: t('labelCopied', label) });
     });
     wrap.append(btn);
   }
@@ -667,7 +669,7 @@ function applyPlatformHints() {
   const footer = $('#footer-kbd-pick');
   if (pick) pick.textContent = isMac ? '⌥⇧P' : 'Alt ⇧ P';
   if (footer) footer.textContent = isMac ? '⌥⇧P' : 'Alt+Shift+P';
-  $('#btn-pick').title = `Capturar cor da página (${hint})`;
+  $('#btn-pick').title = t('pickFromPageTitle', hint);
 }
 
 function renderAnalysis() {
@@ -682,8 +684,8 @@ function renderAnalysis() {
   $('#analysis-body').hidden = loading || !analysis;
   $('#btn-analyze').disabled = loading;
   $('#btn-analyze').innerHTML = loading
-    ? '<span class="spinner"></span><span>Lendo…</span>'
-    : `${icon('i-scan')}<span>Analisar</span>`;
+    ? `<span class="spinner"></span><span>${t('reading')}</span>`
+    : `${icon('i-scan')}<span>${t('analyze')}</span>`;
 
   if (!analysis) {
     $('#analysis-badge').hidden = true;
@@ -693,14 +695,14 @@ function renderAnalysis() {
   const colors = analysis.colors || [];
   const max = Math.max(0.0001, ...colors.map((c) => c.weight || c.count || 0));
   $('#analysis-badge').hidden = false;
-  $('#analysis-badge').textContent = `${colors.length} ${colors.length === 1 ? 'cor' : 'cores'}`;
+  $('#analysis-badge').textContent = plural(colors.length, 'colorsOne', 'colorsMany');
 
   const summary = $('#analysis-summary');
   summary.innerHTML = '';
   const info = analysis.info || state.pageInfo || {};
   for (const [label, hex] of [
-    ['Fundo', info.bg],
-    ['Texto', info.fg],
+    [t('background'), info.bg],
+    [t('text'), info.fg],
   ]) {
     const rgb = hexToRgb(hex);
     if (!rgb) continue;
@@ -722,13 +724,13 @@ function renderAnalysis() {
     row.className = 'color-row';
     row.tabIndex = 0;
     row.setAttribute('role', 'button');
-    row.setAttribute('aria-label', `Copiar ${cap(hex)}`);
+    row.setAttribute('aria-label', t('copyHex', cap(hex)));
     row.innerHTML = `
       <span class="row-swatch" style="background:${hex}"></span>
       <span class="row-hex">${cap(hex)}</span>
       <span class="row-bar"><span style="width:${ratio}%;background:${hex}"></span></span>
       <span class="row-count">${item.count}×</span>
-      <button type="button" class="row-add" title="Salvar na paleta" aria-label="Salvar ${cap(hex)}">${icon('i-plus')}</button>`;
+      <button type="button" class="row-add" title="${t('saveToPalette')}" aria-label="${t('saveHex', cap(hex))}">${icon('i-plus')}</button>`;
     row.addEventListener('click', (event) => {
       const add = event.target.closest('.row-add');
       if (add) {
@@ -757,12 +759,12 @@ async function runAnalysis() {
       state.analysisLoading = false;
       state.analysis = DEMO_ANALYSIS;
       renderAnalysis();
-      toast('6 cores encontradas', 'success');
+      toast(t('colorsFound', 6), 'success');
     }, 650);
     return;
   }
   if (!HAS_CHROME || !state.tabId) {
-    toast('Abra um site comum para analisar', 'error');
+    toast(t('openRegularSite'), 'error');
     return;
   }
   state.analysisLoading = true;
@@ -773,9 +775,9 @@ async function runAnalysis() {
     state.analysis = res;
     if (res.info?.host) state.pageInfo = res.info;
     renderPageInfo();
-    toast(`${res.colors?.length || 0} cores encontradas`, 'success', { duration: 1500 });
+    toast(t('colorsFound', res.colors?.length || 0), 'success', { duration: 1500 });
   } catch {
-    toast('Não foi possível analisar esta página', 'error');
+    toast(t('cantAnalyze'), 'error');
   } finally {
     state.analysisLoading = false;
     renderAnalysis();
@@ -827,14 +829,14 @@ function renderPresets() {
     btn.type = 'button';
     btn.className = 'preset-swatch';
     btn.title = preset.name;
-    btn.setAttribute('aria-label', `Gradiente ${preset.name}`);
+    btn.setAttribute('aria-label', t('gradientNamed', preset.name));
     btn.style.background = `linear-gradient(135deg, ${preset.start}, ${preset.end})`;
     btn.addEventListener('click', () => {
       state.gradient.start = preset.start;
       state.gradient.end = preset.end;
       saveGradient();
       renderGradient();
-      toast(`Gradiente ${preset.name}`, 'success', { swatch: preset.start, duration: 1400 });
+      toast(t('gradientNamed', preset.name), 'success', { swatch: preset.start, duration: 1400 });
     });
     wrap.append(btn);
   }
@@ -877,11 +879,11 @@ function bindEvents() {
   $('#btn-open-palette').addEventListener('click', () => activateTab('palette'));
   $('#btn-options').addEventListener('click', () => {
     if (HAS_CHROME) chrome.runtime.openOptionsPage();
-    else toast('Configurações disponíveis na extensão', 'info');
+    else toast(t('settingsInExtension'), 'info');
   });
   $('#btn-shortcuts').addEventListener('click', () => {
     if (HAS_CHROME) chrome.tabs.create({ url: 'chrome://extensions/shortcuts' }).catch(() => {});
-    else toast('Atalhos: ⌥⇧P e ⌥⇧I', 'info');
+    else toast(t('shortcutsHint'), 'info');
   });
 
   /* palette */
@@ -889,14 +891,14 @@ function bindEvents() {
   $('#native-color-input').addEventListener('change', (event) => addColor(event.target.value));
   $('#btn-palette-css').addEventListener('click', async () => {
     if (!state.colors.length) {
-      toast('Sua paleta está vazia', 'info');
+      toast(t('paletteEmpty'), 'info');
       return;
     }
-    await copyValue(paletteCss(), { label: 'CSS copiado' });
+    await copyValue(paletteCss(), { label: t('cssCopied') });
   });
   $('#btn-palette-export').addEventListener('click', () => {
     if (!state.colors.length) {
-      toast('Sua paleta está vazia', 'info');
+      toast(t('paletteEmpty'), 'info');
       return;
     }
     const blob = new Blob([paletteCss()], { type: 'text/css' });
@@ -908,21 +910,21 @@ function bindEvents() {
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast('Paleta exportada', 'success');
+    toast(t('paletteExported'), 'success');
   });
 
   let clearTimer;
   $('#btn-palette-clear').addEventListener('click', () => {
     const btn = $('#btn-palette-clear');
     if (!state.colors.length) {
-      toast('Sua paleta já está vazia', 'info');
+      toast(t('paletteAlreadyEmpty'), 'info');
       return;
     }
     if (!state.confirmClear) {
       state.confirmClear = true;
       btn.style.background = 'color-mix(in srgb, var(--danger) 16%, transparent)';
       btn.style.color = 'var(--danger)';
-      toast('Clique novamente para limpar a paleta', 'info', { duration: 2200 });
+      toast(t('clickAgainToClear'), 'info', { duration: 2200 });
       clearTimer = setTimeout(() => {
         state.confirmClear = false;
         btn.style.background = '';
@@ -938,7 +940,7 @@ function bindEvents() {
     saveColors();
     renderPalette();
     renderCurrent();
-    toast('Paleta limpa', 'success');
+    toast(t('paletteCleared'), 'success');
   });
 
   /* gradient */
@@ -962,10 +964,10 @@ function bindEvents() {
     state.gradient.end = end;
     saveGradient();
     renderGradient();
-    toast('Novo par de cores', 'success', { swatch: start });
+    toast(t('newColorPair'), 'success', { swatch: start });
   });
-  $('#btn-gradient-copy').addEventListener('click', () => copyValue(gradientCss(), { label: 'Gradiente copiado' }));
-  $('#btn-gradient-copy-code').addEventListener('click', () => copyValue(gradientCss(), { label: 'CSS copiado' }));
+  $('#btn-gradient-copy').addEventListener('click', () => copyValue(gradientCss(), { label: t('gradientCopied') }));
+  $('#btn-gradient-copy-code').addEventListener('click', () => copyValue(gradientCss(), { label: t('cssCopied') }));
 
   /* page */
   $('#btn-analyze').addEventListener('click', runAnalysis);
@@ -975,7 +977,7 @@ function bindEvents() {
     state.pageRestricted = false;
     renderAnalysis();
     await requestPageInfo();
-    toast('Página atualizada', 'info', { duration: 1200 });
+    toast(t('pageUpdated'), 'info', { duration: 1200 });
   });
   $('#btn-save-analysis').addEventListener('click', () => {
     const colors = state.analysis?.colors || [];
@@ -986,7 +988,7 @@ function bindEvents() {
     }
     renderPalette();
     renderCurrent();
-    toast(added ? `${added} cores salvas na paleta` : 'Essas cores já estão na paleta', 'success');
+    toast(added ? t('colorsSaved', added) : t('colorsAlreadySaved'), 'success');
   });
 
   document.addEventListener('keydown', (event) => {
@@ -1047,5 +1049,5 @@ init().then(() => {
   const tab = params.get('tab');
   if (tab) activateTab(tab);
 }).catch(() => {
-  toast('Não foi possível carregar o Chroma', 'error');
+  toast(t('cantLoad'), 'error');
 });

@@ -1,0 +1,685 @@
+{
+  "extName": {
+    "message": "Chroma — Color Picker & Eyedropper"
+  },
+  "extShortName": {
+    "message": "Chroma"
+  },
+  "extDescription": {
+    "message": "Eyedropper, color inspector, palette and gradients for any page. Fast, precise and beautiful."
+  },
+  "actionTitlePick": {
+    "message": "Chroma — pick color"
+  },
+  "actionTitlePanel": {
+    "message": "Chroma — open panel"
+  },
+  "cmdOpenPanel": {
+    "message": "Open the Chroma panel"
+  },
+  "cmdStartPicker": {
+    "message": "Pick color from page"
+  },
+  "cmdStartInspector": {
+    "message": "Inspect element colors"
+  },
+  "menuPick": {
+    "message": "Pick color with Chroma"
+  },
+  "menuInspect": {
+    "message": "Inspect element colors"
+  },
+  "menuPanel": {
+    "message": "Open Chroma panel"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "copyHex": {
+    "message": "Copy $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyFailed": {
+    "message": "Couldn't copy"
+  },
+  "cssCopied": {
+    "message": "CSS copied"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "clear": {
+    "message": "Clear"
+  },
+  "confirmQ": {
+    "message": "Confirm?"
+  },
+  "background": {
+    "message": "Background"
+  },
+  "text": {
+    "message": "Text"
+  },
+  "border": {
+    "message": "Border"
+  },
+  "gradient": {
+    "message": "Gradient"
+  },
+  "recent": {
+    "message": "Recent"
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "colorsOne": {
+    "message": "$P1$ color",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "colorsMany": {
+    "message": "$P1$ colors",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "Eyedropper"
+  },
+  "panel": {
+    "message": "Panel"
+  },
+  "paletteEmpty": {
+    "message": "Your palette is empty"
+  },
+  "paletteAlreadyEmpty": {
+    "message": "Your palette is already empty"
+  },
+  "paletteCleared": {
+    "message": "Palette cleared"
+  },
+  "shortcutsByChrome": {
+    "message": "Shortcuts are managed by Chrome"
+  },
+  "shortcuts": {
+    "message": "Shortcuts"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "sections": {
+    "message": "Chroma sections"
+  },
+  "tabCapture": {
+    "message": "Pick"
+  },
+  "tabPalette": {
+    "message": "Palette"
+  },
+  "tabGradient": {
+    "message": "Gradient"
+  },
+  "tabPage": {
+    "message": "Page"
+  },
+  "restrictedBanner": {
+    "message": "This page can't be captured. Open a regular website or allow file access in the extension settings."
+  },
+  "copyColor": {
+    "message": "Copy color"
+  },
+  "copyCurrentColor": {
+    "message": "Copy current color"
+  },
+  "currentColor": {
+    "message": "Current color"
+  },
+  "copyValue": {
+    "message": "Copy value"
+  },
+  "saveToPalette": {
+    "message": "Save to palette"
+  },
+  "savedToPalette": {
+    "message": "Saved to palette"
+  },
+  "colorFormat": {
+    "message": "Color format"
+  },
+  "formatTitle": {
+    "message": "$P1$ format ($P2$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "wcagContrast": {
+    "message": "WCAG contrast"
+  },
+  "onBlack": {
+    "message": "on black"
+  },
+  "onWhite": {
+    "message": "on white"
+  },
+  "pickFromPage": {
+    "message": "Pick from page"
+  },
+  "pickFromPageTitle": {
+    "message": "Pick color from page ($P1$)",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "inspectElement": {
+    "message": "Inspect element"
+  },
+  "analyzePage": {
+    "message": "Analyze page"
+  },
+  "viewPalette": {
+    "message": "View palette"
+  },
+  "recentEmpty": {
+    "message": "Colors you pick show up here."
+  },
+  "tipTitle": {
+    "message": "Formats at your fingertips"
+  },
+  "tipBody": {
+    "message": "With the eyedropper open, press <kbd class=\"kbd\">1</kbd>–<kbd class=\"kbd\">5</kbd> to copy as HEX, RGB, HSL, OKLCH or CMYK."
+  },
+  "yourPalette": {
+    "message": "Your palette"
+  },
+  "copyCss": {
+    "message": "Copy CSS"
+  },
+  "copyPaletteCss": {
+    "message": "Copy palette as CSS"
+  },
+  "exportCss": {
+    "message": "Export .css"
+  },
+  "exportPalette": {
+    "message": "Export palette"
+  },
+  "clearPalette": {
+    "message": "Clear palette"
+  },
+  "noSavedColors": {
+    "message": "No saved colors"
+  },
+  "noSavedColorsBody": {
+    "message": "Pick a color with the eyedropper or add one manually below."
+  },
+  "addColor": {
+    "message": "Add color"
+  },
+  "paletteFootnote": {
+    "message": "Click a swatch to copy · hover to delete."
+  },
+  "clickToSave": {
+    "message": "click to save"
+  },
+  "paletteRecentEmpty": {
+    "message": "Your latest picks show up here."
+  },
+  "saveHexToPalette": {
+    "message": "Save $P1$ to palette",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "saveHex": {
+    "message": "Save $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "colorMovedTop": {
+    "message": "Color moved to the top of the palette"
+  },
+  "colorAdded": {
+    "message": "Color added to palette"
+  },
+  "colorRemoved": {
+    "message": "Color removed"
+  },
+  "presets": {
+    "message": "Presets"
+  },
+  "type": {
+    "message": "Type"
+  },
+  "gradientType": {
+    "message": "Gradient type"
+  },
+  "angle": {
+    "message": "Angle"
+  },
+  "startColor": {
+    "message": "Start color"
+  },
+  "endColor": {
+    "message": "End color"
+  },
+  "start": {
+    "message": "Start"
+  },
+  "end": {
+    "message": "End"
+  },
+  "random": {
+    "message": "Random"
+  },
+  "gradientCopied": {
+    "message": "Gradient copied"
+  },
+  "gradientNamed": {
+    "message": "Gradient $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "newColorPair": {
+    "message": "New color pair"
+  },
+  "presetSunset": {
+    "message": "Sunset"
+  },
+  "presetOcean": {
+    "message": "Ocean"
+  },
+  "presetNeon": {
+    "message": "Neon"
+  },
+  "presetRose": {
+    "message": "Rosé"
+  },
+  "presetMint": {
+    "message": "Mint"
+  },
+  "reload": {
+    "message": "Reload"
+  },
+  "reloadPage": {
+    "message": "Reload page"
+  },
+  "pageNotAccessible": {
+    "message": "Page not accessible"
+  },
+  "pageNotAccessibleBody": {
+    "message": "Chrome doesn't allow analyzing internal pages, the Chrome Web Store or PDFs."
+  },
+  "pageColors": {
+    "message": "Page colors"
+  },
+  "analyze": {
+    "message": "Analyze"
+  },
+  "reading": {
+    "message": "Reading…"
+  },
+  "readingStyles": {
+    "message": "Reading page styles…"
+  },
+  "discoverTitle": {
+    "message": "Discover the site's palette"
+  },
+  "discoverBody": {
+    "message": "Chroma reads the computed colors of every element and ranks the most used ones."
+  },
+  "saveTopColors": {
+    "message": "Save top colors to palette"
+  },
+  "readyToPick": {
+    "message": "Ready to pick"
+  },
+  "pickLower": {
+    "message": "pick"
+  },
+  "cancelLower": {
+    "message": "cancel"
+  },
+  "openAsExtension": {
+    "message": "Open as an extension to pick colors"
+  },
+  "pageCantCapture": {
+    "message": "This page can't be captured"
+  },
+  "cantStartHere": {
+    "message": "Couldn't start on this page"
+  },
+  "pageFallback": {
+    "message": "Page"
+  },
+  "labelCopied": {
+    "message": "$P1$ copied",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyLabelHex": {
+    "message": "Copy $P1$ $P2$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      },
+      "p2": {
+        "content": "$2"
+      }
+    }
+  },
+  "colorsFound": {
+    "message": "$P1$ colors found",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "openRegularSite": {
+    "message": "Open a regular website to analyze"
+  },
+  "cantAnalyze": {
+    "message": "Couldn't analyze this page"
+  },
+  "settingsInExtension": {
+    "message": "Settings are available in the extension"
+  },
+  "shortcutsHint": {
+    "message": "Shortcuts: ⌥⇧P and ⌥⇧I"
+  },
+  "paletteExported": {
+    "message": "Palette exported"
+  },
+  "clickAgainToClear": {
+    "message": "Click again to clear the palette"
+  },
+  "pageUpdated": {
+    "message": "Page updated"
+  },
+  "colorsSaved": {
+    "message": "$P1$ colors saved to palette",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "colorsAlreadySaved": {
+    "message": "These colors are already in your palette"
+  },
+  "cantLoad": {
+    "message": "Couldn't load Chroma"
+  },
+  "optionsTitle": {
+    "message": "Chroma — Settings"
+  },
+  "sectionsNav": {
+    "message": "Sections"
+  },
+  "navAppearance": {
+    "message": "Appearance"
+  },
+  "navCapture": {
+    "message": "Capture"
+  },
+  "navShortcuts": {
+    "message": "Shortcuts"
+  },
+  "navData": {
+    "message": "Data"
+  },
+  "navAbout": {
+    "message": "About"
+  },
+  "extensionActive": {
+    "message": "Extension active"
+  },
+  "crumbSettings": {
+    "message": "settings"
+  },
+  "editShortcuts": {
+    "message": "Edit shortcuts"
+  },
+  "optionsHeroTitle": {
+    "message": "Settings"
+  },
+  "optionsHeroBody": {
+    "message": "Adjust how Chroma picks, saves and displays colors. Changes apply instantly."
+  },
+  "secAppearance": {
+    "message": "01 · Appearance"
+  },
+  "themeTitle": {
+    "message": "Interface theme"
+  },
+  "themeBody": {
+    "message": "Choose how the popup, the inspector and this page look."
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "themeDarkNote": {
+    "message": "Dokploy default"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeLightNote": {
+    "message": "for bright rooms"
+  },
+  "themeSystem": {
+    "message": "System"
+  },
+  "themeSystemNote": {
+    "message": "follows your OS"
+  },
+  "secCapture": {
+    "message": "02 · Capture"
+  },
+  "behaviorTitle": {
+    "message": "Behavior"
+  },
+  "behaviorBody": {
+    "message": "Set the default format, the zoom and what happens after each pick."
+  },
+  "iconActionTitle": {
+    "message": "Icon click action"
+  },
+  "iconActionBody": {
+    "message": "What happens when you click the Chroma icon in the Chrome toolbar."
+  },
+  "defaultFormat": {
+    "message": "Default format"
+  },
+  "defaultFormatBody": {
+    "message": "Value copied when you click with the eyedropper."
+  },
+  "defaultFormatToast": {
+    "message": "Default format: $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "initialZoom": {
+    "message": "Initial zoom"
+  },
+  "initialZoomBody": {
+    "message": "Magnifier zoom when the eyedropper opens. You can also adjust it with the scroll wheel."
+  },
+  "autoCopy": {
+    "message": "Copy automatically"
+  },
+  "autoCopyBody": {
+    "message": "Copies the value as soon as you pick a color."
+  },
+  "autoSave": {
+    "message": "Save to palette automatically"
+  },
+  "autoSaveBody": {
+    "message": "Every pick is added to your palette. Inspector copies are not included."
+  },
+  "iconActionPanelToast": {
+    "message": "Icon click: open panel"
+  },
+  "iconActionPickerToast": {
+    "message": "Icon click: eyedropper"
+  },
+  "secShortcuts": {
+    "message": "03 · Shortcuts"
+  },
+  "hotkeysTitle": {
+    "message": "Hotkeys"
+  },
+  "hotkeysBody": {
+    "message": "Pick without opening the panel. Shortcuts can be changed in Chrome."
+  },
+  "scOpenPanel": {
+    "message": "Open the Chroma panel"
+  },
+  "scPick": {
+    "message": "Pick color from page"
+  },
+  "scInspect": {
+    "message": "Inspect element"
+  },
+  "scCancel": {
+    "message": "Cancel picking"
+  },
+  "scFormat": {
+    "message": "Copy a specific format"
+  },
+  "scInEyedropper": {
+    "message": "in the eyedropper"
+  },
+  "secData": {
+    "message": "04 · Data"
+  },
+  "dataTitle": {
+    "message": "Your palette"
+  },
+  "dataBody": {
+    "message": "Everything is stored locally in your browser. Nothing is sent to any server."
+  },
+  "savedPalette": {
+    "message": "Saved palette"
+  },
+  "pinnedColors": {
+    "message": "pinned colors"
+  },
+  "latestPicks": {
+    "message": "latest picks"
+  },
+  "exportPaletteBody": {
+    "message": "Downloads a .css file with <span class=\"mono\">--chroma-*</span> variables."
+  },
+  "clearPaletteBody": {
+    "message": "Removes every saved color. Recent picks stay."
+  },
+  "clearRecent": {
+    "message": "Clear recent"
+  },
+  "clearRecentBody": {
+    "message": "Removes the history of recent picks."
+  },
+  "paletteExportedFile": {
+    "message": "Palette exported as chroma-palette.css"
+  },
+  "noRecent": {
+    "message": "No recent picks"
+  },
+  "recentCleared": {
+    "message": "Recent picks cleared"
+  },
+  "secAbout": {
+    "message": "05 · About"
+  },
+  "aboutBody": {
+    "message": "A color picker for Chrome with the calm of an admin dashboard."
+  },
+  "aboutTagline": {
+    "message": "Eyedropper, element inspector, palette, gradients and page analysis."
+  },
+  "aboutPermissions": {
+    "message": "Permissions:"
+  },
+  "aboutInterface": {
+    "message": "Interface:"
+  },
+  "aboutInterfaceValue": {
+    "message": "inspired by shadcn/ui + Dokploy"
+  },
+  "aboutData": {
+    "message": "Data:"
+  },
+  "aboutDataValue": {
+    "message": "100% local, no telemetry"
+  },
+  "cantLoadSettings": {
+    "message": "Couldn't load settings"
+  },
+  "ovCopied": {
+    "message": "Copied"
+  },
+  "ovCantCapture": {
+    "message": "— this page can't be captured"
+  },
+  "ovReadFailed": {
+    "message": "— couldn't read the capture"
+  },
+  "ovEyedropper": {
+    "message": "Eyedropper"
+  },
+  "ovMagHint": {
+    "message": "<b>Click</b> copies · <b>scroll</b> zooms"
+  },
+  "ovInspectHint": {
+    "message": "Clicking the element copies its background color"
+  },
+  "ovNoColors": {
+    "message": "No visible colors on this element"
+  },
+  "ovGradientCss": {
+    "message": "Gradient CSS"
+  },
+  "ovNoBackground": {
+    "message": "— element has no background color"
+  },
+  "ovCantOpenPicker": {
+    "message": "— couldn't open the eyedropper"
+  },
+  "ovCantOpenInspector": {
+    "message": "— couldn't open the inspector"
+  }
+}
